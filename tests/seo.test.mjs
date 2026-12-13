@@ -89,7 +89,7 @@ test('_redirects leitet alte Sitemaps und yoga-online per 301 um', () => {
   const r = readFileSync(join(DIST, '_redirects'), 'utf8');
   assert.match(r, /^\/sitemap\.xml\s+\/sitemap-index\.xml\s+301$/m);
   assert.match(r, /^\/sitemap_index\.xml\s+\/sitemap-index\.xml\s+301$/m);
-  assert.match(r, /^\/webinare-ueber-zoom-online\/yoga-online\/?\s+\/webinare-ueber-zoom-online\/\s+301$/m);
+  assert.match(r, /^\/webinare-ueber-zoom-online\/yoga-online\/?\s+\/webinare-ueber-zoom-online\/\s+301!?$/m);
 });
 
 test('keine externen Ressourcen beim Laden', () => {
