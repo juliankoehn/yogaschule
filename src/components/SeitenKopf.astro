@@ -31,6 +31,7 @@ const { h1, lead, bild, bildAlt = '', breadcrumb = [] } = Astro.props;
 </div>
 <style>
   .seitenkopf { background: var(--apricot); padding-block: var(--space-l); }
+  .seitenkopf__raster > * { min-width: 0; }
   .seitenkopf__raster { display: grid; gap: var(--space-l); align-items: center; }
   @media (min-width: 56rem) {
     .seitenkopf__raster[data-mit-bild] { grid-template-columns: 1.25fr 1fr; }
@@ -44,6 +45,6 @@ const { h1, lead, bild, bildAlt = '', breadcrumb = [] } = Astro.props;
   }
   .krumen ol { display: flex; flex-wrap: wrap; gap: 0.2rem 0.5rem; list-style: none; padding: 0; margin: 0 0 var(--space-m); font-size: var(--step--1); }
   .krumen li + li::before { content: '›'; margin-right: 0.5rem; color: var(--tinte-leise); }
-  .krumen a { color: var(--tinte); }
+  .krumen a { color: var(--tinte); display: inline-flex; align-items: center; min-height: 1.75rem; }
   .krumen [aria-current] { color: var(--tinte-leise); }
 </style>
