@@ -6,24 +6,26 @@ import Presse from '../../../components/Presse.astro';
 import Fragen from '../../../components/Fragen.astro';
 import KontaktBand from '../../../components/KontaktBand.astro';
 import bild from '../../../assets/fotos/monika-seitdehnung.jpg';
-import { kurse, ortVon, type Kurs } from '../../../data/schule';
+import { kurse, kurseNachTag, ortVon, tageAdverb, type Kurs } from '../../../data/schule';
 import { fragenSenioren } from '../../../data/fragen';
 import { faqLd, kursLd } from '../../../lib/jsonld';
-const istSenioren = (k: Kurs) => !!k.titel?.includes('Senior');
-const senioren = kurse.find(istSenioren)!;
-const ort = ortVon(senioren.ortId)!;
-const fragen = fragenSenioren(senioren);
+const istSenioren = (k: Kurs) => !!k.senioren && ortVon(k.ortId)?.stadt === 'Eckernförde';
+const gruppen = kurseNachTag().filter(istSenioren);
+const abend = kurse.find((k) => k.senioren && k.ortId === 'rabel');
+const ort = ortVon(gruppen[0].ortId)!;
+const tage = tageAdverb(gruppen);
+const fragen = fragenSenioren(gruppen, abend);
 ---
 <Base
   bild={bild}
   krumen={[{ name: 'Yoga in Eckernförde', path: '/yoga-eckernfoerde/' }, { name: 'Yoga für Senioren', path: '/yoga-eckernfoerde/senioren/' }]}
   title="Yoga für Senioren in Eckernförde – sanft und in kleiner Gruppe"
-  description={`Seniorenyoga in Eckernförde: jeden ${senioren.tag} ${senioren.von}–${senioren.bis} Uhr in der ${ort.name}. Sanft, im eigenen Tempo, mit einer Diplom-Gesundheitspädagogin.`}
-  ld={[kursLd('Yoga für aktive Senior:innen in Eckernförde', 'Sanftes Yoga für Menschen, die bewusst älter werden möchten – liegend, sitzend oder stehend.', [senioren]), faqLd(fragen)]}
+  description={`Seniorenyoga in Eckernförde: ${tage} vormittags in der ${ort.name}. Sanft, im eigenen Tempo, mit einer Diplom-Gesundheitspädagogin.`}
+  ld={[kursLd('Yoga für aktive Senior:innen in Eckernförde', 'Sanftes Yoga für Menschen, die bewusst älter werden möchten – liegend, sitzend oder stehend.', gruppen), faqLd(fragen)]}
 >
   <SeitenKopf
     h1="Yoga für Senioren in Eckernförde"
-    lead={`Jeden ${senioren.tag} übt in der ${ort.name} eine Gruppe, die bewusst älter werden möchte – im eigenen Tempo, ohne Leistungsdruck.`}
+    lead={`${tage.charAt(0).toUpperCase() + tage.slice(1)} vormittags üben in der ${ort.name} zwei Gruppen, die bewusst älter werden möchten – im eigenen Tempo, ohne Leistungsdruck.`}
     bild={bild}
     bildAlt="Monika Dia-Schübel in einer sanften Seitdehnung im Sitzen"
     breadcrumb={[{ name: 'Yoga in Eckernförde', path: '/yoga-eckernfoerde/' }]}
@@ -31,7 +33,8 @@ const fragen = fragenSenioren(senioren);
   <div class="huelle abschnitte">
     <section aria-labelledby="zeit">
       <h2 id="zeit">Wann und wo?</h2>
-      <Kurszeiten nur={[senioren.ortId]} kursFilter={istSenioren} />
+      <Kurszeiten nur={[gruppen[0].ortId]} kursFilter={istSenioren} />
+      {abend && <p class="abend">{abend.tag}s abends gibt es außerdem eine Gruppe im Yogaraum in Rabel – die meisten dort sind ab 45, mitmachen kannst du auch online. Mehr unter <a href="/yoga-kappeln/">Yoga in Kappeln/Rabel</a>.</p>}
     </section>
 
     <section aria-labelledby="ueben" class="zwei">
@@ -57,6 +60,7 @@ const fragen = fragenSenioren(senioren);
 <style>
   .abschnitte { display: grid; gap: var(--space-xl); padding-top: var(--space-l); }
   .abschnitte h2 { font-size: var(--step-3); color: var(--smaragd); }
+  .abend { margin-top: var(--space-m); max-width: var(--measure); }
   .zwei { display: grid; gap: var(--space-l); align-items: start; }
   @media (min-width: 56rem) { .zwei { grid-template-columns: 1.3fr 1fr; } }
 </style>

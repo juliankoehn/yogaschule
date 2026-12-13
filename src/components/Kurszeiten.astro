@@ -34,6 +34,7 @@ const osm = (q: string) => `https://www.openstreetmap.org/search?query=${encodeU
             {(k.titel || k.online) && (
               <span class="zeit__info">{[k.titel, k.online && 'auch online möglich'].filter(Boolean).join(' · ')}</span>
             )}
+            {k.gruppe && <span class="zeit__info">{k.gruppe}</span>}
           </li>
         ))}
       </ul>

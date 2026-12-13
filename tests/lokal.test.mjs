@@ -32,8 +32,6 @@ test('Eckernförder Kurse stehen als Course mit wöchentlichem Termin in den str
     assert.equal(i.courseSchedule.repeatFrequency, 'P1W');
     assert.equal(i.location.address.addressLocality, 'Eckernförde');
   }
-  const seniorenKurs = graph(SENIOREN).find((n) => n['@type'] === 'Course');
-  assert.equal(seniorenKurs.hasCourseInstance.length, 1);
 });
 
 test('Fragen und Antworten: strukturierte Daten stimmen mit dem sichtbaren Text überein', () => {
@@ -48,11 +46,20 @@ test('Fragen und Antworten: strukturierte Daten stimmen mit dem sichtbaren Text 
   }
 });
 
-test('Seniorenseite zeigt nur die Seniorengruppe mit Zeit aus den Daten', () => {
-  const s = kurse.find((k) => k.titel?.includes('Senior'));
+test('Seniorenseite zeigt dienstags und freitags in Eckernförde und verweist auf den Dienstagabend in Rabel', () => {
   const t = text(SENIOREN);
-  assert.match(t, new RegExp(`${s.tag} ${s.von}\\s*–\\s*${s.bis}`));
-  assert.doesNotMatch(t, /Freitag \d/);
+  const ecke = kurse.filter((k) => k.senioren && k.ortId === 'eckernfoerde-tanzschule');
+  assert.deepEqual(ecke.map((k) => k.tag).sort(), ['Dienstag', 'Freitag']);
+  for (const k of ecke) {
+    assert.match(t, new RegExp(`${k.tag} ${k.von}\\s*–\\s*${k.bis}`));
+    assert.ok(t.includes(k.gruppe), `Hinweis zur Gruppe fehlt: ${k.gruppe}`);
+  }
+  const abend = kurse.find((k) => k.senioren && k.ortId === 'rabel');
+  assert.equal(abend.tag, 'Dienstag');
+  assert.match(t, /ab 45/);
+  assert.match(html(SENIOREN), /href="\/yoga-kappeln\/"/);
+  assert.equal(graph(SENIOREN).find((n) => n['@type'] === 'Course').hasCourseInstance.length, 2);
+  assert.doesNotMatch(t, /Mittwoch \d/);
 });
 
 test('Mitbringen: Eckernförde eigene Matte, Rabel stellt Matten', () => {

@@ -7,6 +7,7 @@ export type Frage = { frage: string; antwort: string };
 const preis = (name: string) => preise.find((p) => p.bezeichnung.startsWith(name))?.betrag;
 const ort = (id: Parameters<typeof ortVon>[0]) => ortVon(id)!;
 const zeit = (k: Kurs) => `${k.tag}s von ${k.von} bis ${k.bis} Uhr`;
+const gross = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 const kosten: Frage = {
   frage: 'Was kostet Yoga bei dir?',
@@ -47,18 +48,19 @@ export function fragenEckernfoerde(): Frage[] {
   ];
 }
 
-export function fragenSenioren(senioren: Kurs): Frage[] {
-  const t = ort(senioren.ortId);
+export function fragenSenioren(gruppen: Kurs[], abend?: Kurs): Frage[] {
+  const t = ort(gruppen[0].ortId);
   return [
     {
       frage: 'Bin ich zu alt oder zu unbeweglich für Yoga?',
       antwort: 'Nein. In meinen Gruppen üben auch Menschen über 80 mit. Es spielt keine Rolle, ob du ein paar Pfunde mehr hast oder dich unbeweglich fühlst – wir üben liegend, sitzend oder stehend, so wie es für dich passt.',
     },
     {
-      frage: 'Wann und wo trifft sich die Seniorengruppe?',
-      antwort: `${zeit(senioren)} in der ${t.name}, ${t.strasse}, ${t.plz} ${t.ort}. ${t.hinweis}`,
+      frage: 'Wann und wo treffen sich die Seniorengruppen?',
+      antwort: `${gross(gruppen.map(zeit).join(' und ').toLowerCase().replace(/ uhr/g, ' Uhr'))} in der ${t.name}, ${t.strasse}, ${t.plz} ${t.ort}. ${t.hinweis}`
+        + (abend ? ` In Rabel gibt es ${abend.tag.toLowerCase()}s abends eine weitere Gruppe; die meisten dort sind ab 45.` : ''),
     },
-    mitbringen(senioren.ortId!),
+    mitbringen(gruppen[0].ortId!),
     erkrankungen,
     kosten,
     anmeldung,
