@@ -3,3 +3,10 @@
 /page-sitemap.xml                         /sitemap-index.xml              301
 /webinare-ueber-zoom-online/yoga-online/  /webinare-ueber-zoom-online/    301
 /webinare-ueber-zoom-online/yoga-online   /webinare-ueber-zoom-online/    301
+/post-sitemap.xml                         /sitemap-index.xml              301
+/category-sitemap.xml                     /sitemap-index.xml              301
+/author-sitemap.xml                       /sitemap-index.xml              301
+/hello-world/                             /                               301
+/author/spirulina/                        /ueber-mich/                    301
+/https%3A/yoga-kappeln-eckernfoerde.de/%C3%BCberyoga/uncategorized/  /ueber-yoga/  301
+/feed/                                    /                               301

@@ -99,3 +99,24 @@ test('keine externen Ressourcen beim Laden', () => {
   }
   assert.ok(existsSync(join(DIST, 'robots.txt')));
 });
+
+// Everything else the old WordPress sitemaps listed (post, category, author) and the old sub-sitemaps
+const ALTE_WEITERLEITUNGEN = [
+  ['/hello-world/', '/'],
+  ['/author/spirulina/', '/ueber-mich/'],
+  ['/https%3A/yoga-kappeln-eckernfoerde.de/%C3%BCberyoga/uncategorized/', '/ueber-yoga/'],
+  ['/feed/', '/'],
+  ['/post-sitemap.xml', '/sitemap-index.xml'],
+  ['/category-sitemap.xml', '/sitemap-index.xml'],
+  ['/author-sitemap.xml', '/sitemap-index.xml'],
+];
+
+test('übrige alte WordPress-Adressen leiten per 301 um', () => {
+  const r = readFileSync(join(DIST, '_redirects'), 'utf8');
+  for (const [von, nach] of ALTE_WEITERLEITUNGEN) {
+    const zeile = r.split('\n').find((z) => z.split(/\s+/)[0] === von);
+    assert.ok(zeile, `${von} fehlt`);
+    assert.deepEqual(zeile.trim().split(/\s+/).slice(1), [nach, '301'], von);
+    assert.ok(nach.endsWith('.xml') || existsSync(join(DIST, nach, 'index.html')), `Ziel ${nach} existiert nicht`);
+  }
+});
