@@ -6,6 +6,8 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: rgb(168 33 90 / 0.18);
+  touch-action: manipulation;
   text-size-adjust: 100%;
   scroll-padding-top: 1rem;
 }
@@ -40,6 +42,8 @@ h3 { font-size: var(--step-2); }
 p { margin: 0; text-wrap: pretty; }
 
 img, svg { max-width: 100%; height: auto; }
+
+[id] { scroll-margin-top: 1.5rem; }
 
 a { color: var(--link); text-decoration-thickness: 0.08em; text-underline-offset: 0.18em; }
 a:hover { text-decoration-thickness: 0.16em; }
