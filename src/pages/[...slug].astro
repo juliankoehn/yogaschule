@@ -1,6 +1,8 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import SeitenKopf from '../components/SeitenKopf.astro';
+import KontaktBand from '../components/KontaktBand.astro';
 
 export async function getStaticPaths() {
   const seiten = await getCollection('seiten');
@@ -11,8 +13,16 @@ export async function getStaticPaths() {
 }
 const { seite } = Astro.props;
 const { Content } = await render(seite);
+const d = seite.data;
+const rechtlich = ['/impressum/', '/datenschutz/'].includes(d.path);
 ---
-<Base title={seite.data.title} description={seite.data.description}>
-  <h1>{seite.data.h1}</h1>
-  <Content />
+<Base title={d.title} description={d.description}>
+  <SeitenKopf h1={d.h1} lead={d.lead} bild={d.bild} bildAlt={d.bildAlt} breadcrumb={d.breadcrumb} />
+  <article class="huelle inhalt">
+    <div class="prose"><Content /></div>
+  </article>
+  {!rechtlich && <KontaktBand />}
 </Base>
+<style>
+  .inhalt { padding-top: var(--space-l); }
+</style>

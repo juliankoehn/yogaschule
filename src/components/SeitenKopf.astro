@@ -1,0 +1,49 @@
+---
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props {
+  h1: string;
+  lead?: string;
+  bild?: ImageMetadata;
+  bildAlt?: string;
+  breadcrumb?: { name: string; path: string }[];
+}
+const { h1, lead, bild, bildAlt = '', breadcrumb = [] } = Astro.props;
+---
+<div class="seitenkopf">
+  <div class="huelle seitenkopf__raster" data-mit-bild={bild ? '' : undefined}>
+    <div class="seitenkopf__text">
+      <nav aria-label="Brotkrümelnavigation" class="krumen">
+        <ol>
+          <li><a href="/">Startseite</a></li>
+          {breadcrumb.map((b) => <li><a href={b.path}>{b.name}</a></li>)}
+          <li aria-current="page">{h1}</li>
+        </ol>
+      </nav>
+      <h1>{h1}</h1>
+      {lead && <p class="seitenkopf__lead">{lead}</p>}
+    </div>
+    {bild && (
+      <Picture src={bild} alt={bildAlt} formats={['avif', 'webp']} widths={[360, 560, 800, 1100]}
+        sizes="(min-width: 56rem) 38vw, 100vw" loading="eager" fetchpriority="high" class="seitenkopf__bild" />
+    )}
+  </div>
+</div>
+<style>
+  .seitenkopf { background: var(--apricot); padding-block: var(--space-l); }
+  .seitenkopf__raster { display: grid; gap: var(--space-l); align-items: center; }
+  @media (min-width: 56rem) {
+    .seitenkopf__raster[data-mit-bild] { grid-template-columns: 1.25fr 1fr; }
+  }
+  .seitenkopf h1 { font-size: var(--step-4); color: var(--tinte); }
+  .seitenkopf__lead { margin-top: var(--space-m); font-size: var(--step-1); line-height: 1.5; max-width: 40ch; }
+  .seitenkopf :global(.seitenkopf__bild img) {
+    display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+    border-radius: var(--radius); box-shadow: var(--shadow);
+    border: 0.45rem solid var(--grund);
+  }
+  .krumen ol { display: flex; flex-wrap: wrap; gap: 0.2rem 0.5rem; list-style: none; padding: 0; margin: 0 0 var(--space-m); font-size: var(--step--1); }
+  .krumen li + li::before { content: '›'; margin-right: 0.5rem; color: var(--tinte-leise); }
+  .krumen a { color: var(--tinte); }
+  .krumen [aria-current] { color: var(--tinte-leise); }
+</style>

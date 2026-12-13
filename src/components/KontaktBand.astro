@@ -1,0 +1,30 @@
+---
+import Icon from './Icon.astro';
+import { kontakt } from '../data/schule';
+interface Props { titel?: string; text?: string }
+const {
+  titel = 'Lust auf eine Probestunde?',
+  text = 'Die erste Stunde ist kostenlos. Ruf mich an – wir besprechen kurz, was dir guttut und welche Gruppe passt.',
+} = Astro.props;
+---
+<section class="kontaktband auf-farbe" aria-labelledby="kontaktband-titel">
+  <div class="huelle kontaktband__innen">
+    <div>
+      <h2 id="kontaktband-titel">{titel}</h2>
+      <p>{text}</p>
+    </div>
+    <div class="kontaktband__wege">
+      <a class="knopf knopf--safran" href={kontakt.telefonHref}><Icon name="telefon" />{kontakt.telefonAnzeige}</a>
+      <a class="kontaktband__mail" href={`mailto:${kontakt.email}`}><Icon name="mail" />E-Mail schreiben</a>
+    </div>
+  </div>
+</section>
+<style>
+  .kontaktband { background: var(--magenta); color: var(--weiss); margin-top: var(--space-xl); padding-block: var(--space-l); }
+  .kontaktband__innen { display: grid; gap: var(--space-m); align-items: center; }
+  @media (min-width: 52rem) { .kontaktband__innen { grid-template-columns: 1.4fr 1fr; } }
+  h2 { font-size: var(--step-3); }
+  p { margin-top: var(--space-s); font-size: var(--step-1); max-width: 42ch; }
+  .kontaktband__wege { display: grid; gap: var(--space-s); justify-items: start; }
+  .kontaktband__mail { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; color: var(--weiss); font-weight: 600; }
+</style>

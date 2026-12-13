@@ -1,0 +1,55 @@
+---
+import Mosaik from './Mosaik.astro';
+import Icon from './Icon.astro';
+import { hauptnavigation, weitereSeiten, kontakt, schule } from '../data/schule';
+const jahr = new Date().getFullYear();
+---
+<footer class="fuss auf-farbe">
+  <Mosaik seed={29} />
+  <div class="huelle fuss__raster">
+    <section aria-labelledby="fuss-kontakt">
+      <h2 id="fuss-kontakt">Kontakt</h2>
+      <address>
+        <strong>{schule.name}</strong><br />
+        {schule.lehrerin}<br />
+        {kontakt.strasse}<br />
+        {kontakt.plz} {kontakt.ort} bei Kappeln
+      </address>
+      <p class="fuss__wege">
+        <a href={kontakt.telefonHref}><Icon name="telefon" />{kontakt.telefonAnzeige}</a>
+        <a href={`mailto:${kontakt.email}`}><Icon name="mail" />{kontakt.email}</a>
+      </p>
+    </section>
+    <nav aria-labelledby="fuss-seiten">
+      <h2 id="fuss-seiten">Seiten</h2>
+      <ul>
+        <li><a href="/">Startseite</a></li>
+        {[...hauptnavigation, ...weitereSeiten].map((e) => <li><a href={e.href}>{e.text}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+  <div class="huelle fuss__recht">
+    <p>© {jahr} {schule.lehrerin}</p>
+    <p><a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></p>
+  </div>
+</footer>
+<style>
+  .fuss { background: var(--smaragd-tief); color: var(--weiss); margin-top: var(--space-xl); --fuge: var(--smaragd-tief); }
+  .fuss a { color: var(--weiss); }
+  .fuss h2 { font-size: var(--step-2); margin-bottom: var(--space-s); color: var(--safran); }
+  .fuss__raster {
+    display: grid; gap: var(--space-l); padding-block: var(--space-l);
+    grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+  }
+  address { font-style: normal; }
+  .fuss__wege { display: grid; gap: 0.5rem; margin-top: var(--space-s); }
+  .fuss__wege a { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; font-weight: 600; }
+  .fuss__wege svg { color: var(--safran); }
+  ul { list-style: none; margin: 0; padding: 0; columns: 2 12rem; column-gap: var(--space-m); }
+  li a { display: inline-block; padding-block: 0.45rem; }
+  .fuss__recht {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-s);
+    padding-block: var(--space-m); border-top: 1px solid rgb(255 255 255 / 0.25);
+    font-size: var(--step--1);
+  }
+</style>

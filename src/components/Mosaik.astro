@@ -1,0 +1,29 @@
+---
+// Mosaic-glass band like Monika's lotus lamps. Deterministic, decorative.
+interface Props { hoehe?: number; seed?: number; class?: string }
+const { hoehe = 22, seed = 7, class: klasse } = Astro.props;
+const FARBEN = ['var(--smaragd)', 'var(--glas)', 'var(--safran)', 'var(--magenta)', 'var(--apricot)', 'var(--rot)', 'var(--rose)'];
+let s = seed;
+const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+const breite = 1200;
+const kacheln: { d: string; f: string; o: number }[] = [];
+let x = 0;
+const j = () => (rnd() - 0.5) * 5;
+let linksOben = 0 + j(), linksUnten = 0 + j();
+while (x < breite) {
+  const w = 18 + rnd() * 34;
+  const ro = x + w + j(), ru = x + w + j();
+  const mitte = hoehe * (0.35 + rnd() * 0.3);
+  // split each column into an upper and a lower tile at a slanted seam
+  const m1 = mitte + j(), m2 = mitte + j();
+  kacheln.push({ d: `M${linksOben},0 L${ro},0 L${ro},${m2} L${linksOben},${m1} Z`, f: FARBEN[Math.floor(rnd() * FARBEN.length)], o: 0.82 + rnd() * 0.18 });
+  kacheln.push({ d: `M${linksUnten},${m1} L${ru},${m2} L${ru},${hoehe} L${linksUnten},${hoehe} Z`, f: FARBEN[Math.floor(rnd() * FARBEN.length)], o: 0.82 + rnd() * 0.18 });
+  linksOben = ro; linksUnten = ru; x += w;
+}
+---
+<svg class:list={['mosaik', klasse]} viewBox={`0 0 ${breite} ${hoehe}`} preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  {kacheln.map((k) => <path d={k.d} fill={k.f} fill-opacity={k.o} stroke="var(--fuge, #fffaf4)" stroke-width="1.6" />)}
+</svg>
+<style>
+  .mosaik { display: block; width: 100%; height: var(--mosaik-hoehe, 1.1rem); }
+</style>
