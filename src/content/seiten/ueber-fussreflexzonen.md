@@ -6,6 +6,7 @@ h1: Über Fußreflexzonen
 lead: Die Füße tragen uns durch das ganze Leben – und spiegeln unseren ganzen Körper. Eine achtsame Fußreflexzonen-Massage kann zu tiefer Entspannung beitragen.
 bild: ../../assets/fotos/fussreflexzonen-massage.jpg
 bildAlt: Hände massieren eine Fußsohle, der Fuß liegt auf einem weißen Handtuch
+kontaktband: massage
 ---
 
 ## Was ist die Fußreflexzonenmassage?

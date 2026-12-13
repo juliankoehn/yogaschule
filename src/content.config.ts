@@ -16,6 +16,8 @@ const seiten = defineCollection({
       noindex: z.boolean().default(false),
       presse: z.boolean().default(false),
       /** places whose course times are rendered below the text, from src/data/schule.ts */
+      /** variant of the contact band at the end of the page */
+      kontaktband: z.enum(['probestunde', 'massage']).default('probestunde'),
       kurszeiten: z.array(z.enum(['rabel', 'eckernfoerde-impulse', 'eckernfoerde-tanzschule', 'online'])).optional(),
     }).refine((d) => !d.bild || (d.bildAlt && d.bildAlt.trim().length > 0), { message: 'bild braucht bildAlt', path: ['bildAlt'] }),
 });

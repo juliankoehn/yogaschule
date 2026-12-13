@@ -62,3 +62,9 @@ test('Bilder im Fließtext sind responsiv (srcset)', () => {
   assert.ok(imgs.length > 0);
   for (const t of imgs) assert.match(t, /srcset=/, t.slice(0, 100));
 });
+
+test('Fußreflexzonen-Seite verspricht nichts Kostenloses und nennt den Massagepreis', () => {
+  const t = sichtbar(html('/ueber-fussreflexzonen/'));
+  assert.doesNotMatch(t, /Probestunde|kostenlos/i);
+  assert.match(t, /Wellnessmassage[^.]*60 €/);
+});
