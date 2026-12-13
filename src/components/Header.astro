@@ -38,21 +38,23 @@ const istAktiv = (href: string) => aktuell === href || (href !== '/' && aktuell.
 <style>
   .kopf { background: var(--grund); border-bottom: 1px solid color-mix(in oklab, var(--apricot) 70%, transparent); }
   .kopf__leiste {
-    display: flex; align-items: center; gap: var(--space-m);
+    display: flex; align-items: center; gap: var(--space-s) var(--space-m);
     padding-block: 0.9rem; flex-wrap: wrap;
+    width: min(100% - 2.5rem, 86rem);
   }
   .marke { display: grid; text-decoration: none; color: var(--tinte); line-height: 1.1; margin-right: auto; }
   .marke__name { font-family: var(--font-display); font-weight: 800; font-size: var(--step-1); color: var(--smaragd); }
   .marke__zusatz { font-size: var(--step--1); color: var(--tinte-leise); }
   .hauptnav ul { display: flex; flex-wrap: wrap; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
   .hauptnav a {
-    display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.3rem 0.8rem;
+    display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.3rem 0.65rem;
     border-radius: 999px; color: var(--tinte); text-decoration: none; font-weight: 600;
   }
   .hauptnav a:hover { background: color-mix(in oklab, var(--apricot) 55%, transparent); }
   .hauptnav a[aria-current='page'] { background: var(--smaragd); color: var(--weiss); }
   .kopf__anruf { font-size: var(--step-0); min-height: 2.9rem; padding-inline: 1.1rem; }
   .kopf__nummer { white-space: nowrap; }
+  @media (max-width: 92rem) { .kopf__nummer { display: none; } }
 
   .mobilnav { display: none; }
   .mobilnav summary {
@@ -69,10 +71,9 @@ const istAktiv = (href: string) => aktuell === href || (href !== '/' && aktuell.
   }
   .mobilnav a[aria-current='page'] { background: var(--smaragd); color: var(--weiss); }
 
-  @media (max-width: 68rem) {
+  @media (max-width: 78rem) {
     .hauptnav { display: none; }
     .mobilnav { display: block; }
     .mobilnav[open] { flex-basis: 100%; order: 3; }
-    .kopf__nummer { display: none; }
   }
 </style>

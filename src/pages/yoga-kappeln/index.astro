@@ -1,0 +1,58 @@
+---
+import Base from '../../layouts/Base.astro';
+import SeitenKopf from '../../components/SeitenKopf.astro';
+import Kurszeiten from '../../components/Kurszeiten.astro';
+import KontaktBand from '../../components/KontaktBand.astro';
+import { Picture } from 'astro:assets';
+import { kontakt, schule } from '../../data/schule';
+import bild from '../../assets/fotos/yogaraum-rabel-abendlicht.jpg';
+import sofa from '../../assets/fotos/yogaraum-rabel-sofa.jpg';
+---
+<Base
+  title="Yoga in Kappeln – im Yogaraum in Rabel | Monika Dia-Schübel"
+  description="Yoga bei Kappeln: kleine Gruppen im eigenen Yogaraum in Rabel, Dorfstraße 4 – dienstags, mittwochs und donnerstags, auch online. Erste Stunde kostenlos."
+>
+  <SeitenKopf
+    h1="Yoga in Kappeln – im Yogaraum in Rabel"
+    lead="Drei Kilometer hinter Kappeln liegt mein kleiner, bunter Yogaraum. Hier üben wir in kleinen Gruppen – sanft, achtsam und in deinem Tempo."
+    bild={bild}
+    bildAlt="Yogaraum in Rabel im warmen Abendlicht mit Matte, Lampen und Wandtuch"
+  />
+  <div class="huelle abschnitte">
+    <section aria-labelledby="zeiten">
+      <h2 id="zeiten">Kurszeiten in Rabel</h2>
+      <p class="einleitung">Alle drei Gruppen kannst du auch von zu Hause aus <a href="/webinare-ueber-zoom-online/">online über Zoom</a> mitmachen – zum Beispiel, wenn du krank bist oder der Weg zu weit ist.</p>
+      <Kurszeiten nur={['rabel']} />
+    </section>
+
+    <section aria-labelledby="raum" class="zwei">
+      <div class="prose">
+        <h2 id="raum">Der Yogaraum</h2>
+        <p>2007 habe ich in Rabel ein Haus gekauft und mir dort einen eigenen Yogaraum eingerichtet: Holzboden, warme Farben, Matten, Decken und Kissen für alle. Hier finden die Wochengruppen, Einzelstunden, Fußreflexzonen-Behandlungen und die Seminare statt.</p>
+        <h3>Anfahrt</h3>
+        <p>
+          {schule.name}<br />
+          {kontakt.strasse}, {kontakt.plz} {kontakt.ort}<br />
+          3 km hinter Kappeln, die Bushaltestelle ist zu Fuß erreichbar.
+        </p>
+        <p><a href={`https://www.openstreetmap.org/search?query=${encodeURIComponent(`${kontakt.strasse}, ${kontakt.plz} ${kontakt.ort}`)}`} rel="external">Anfahrt auf OpenStreetMap ansehen</a></p>
+      </div>
+      <Picture src={sofa} alt="Sitzecke im Yogaraum Rabel mit einem bunten Sofa unter einem Wandtuch" formats={['avif', 'webp']} widths={[360, 560, 800]} sizes="(min-width: 56rem) 34vw, 100vw" class="zwei__bild" />
+    </section>
+
+    <section aria-labelledby="wer" class="prose">
+      <h2 id="wer">Für wen?</h2>
+      <p>Für alle, die in Kappeln, Rabel und Umgebung sanftes Yoga suchen: Einsteiger und Fortgeschrittene, ältere Menschen, Menschen mit Handicap, Schwangere und junge Mütter – und gerne auch Feriengäste in Angeln. Mehr dazu unter <a href="/mein-unterricht/">Mein Unterricht</a>.</p>
+      <p>Neben den Gruppen biete ich <a href="/termine-und-preise/#einzel">Einzelstunden</a> und eine <a href="/ueber-fussreflexzonen/">Fußreflexzonen-Wellnessmassage</a> an. Alle Preise findest du unter <a href="/termine-und-preise/">Termine und Preise</a>.</p>
+    </section>
+  </div>
+  <KontaktBand />
+</Base>
+<style>
+  .abschnitte { display: grid; gap: var(--space-xl); padding-top: var(--space-l); }
+  .abschnitte h2 { font-size: var(--step-3); color: var(--smaragd); }
+  .einleitung { margin-block: var(--space-s) var(--space-m); max-width: var(--measure); }
+  .zwei { display: grid; gap: var(--space-l); align-items: start; }
+  @media (min-width: 56rem) { .zwei { grid-template-columns: 1.3fr 1fr; } }
+  .zwei :global(.zwei__bild img) { display: block; width: 100%; height: auto; border-radius: var(--radius); box-shadow: var(--shadow); border: 0.45rem solid var(--apricot); }
+</style>

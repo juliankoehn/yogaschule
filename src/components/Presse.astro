@@ -1,0 +1,31 @@
+---
+import Icon from './Icon.astro';
+import { presse } from '../data/schule';
+interface Props { variante?: 'karte' | 'zeile' }
+const { variante = 'karte' } = Astro.props;
+const datum = (iso: string) => new Date(iso + 'T12:00:00Z').toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+{presse.map((a) => (
+  <figure class:list={['presse', `presse--${variante}`]}>
+    <figcaption class="presse__kopf">Aus der Presse · {a.quelle}, <time datetime={a.datum}>{datum(a.datum)}</time></figcaption>
+    <blockquote cite={a.url}>
+      <p class="presse__titel">„{a.titel}“</p>
+    </blockquote>
+    {variante === 'karte' && <p class="presse__teaser">{a.teaser}</p>}
+    <p><a href={a.url} rel="external noopener" target="_blank">Artikel lesen <Icon name="extern" /><span class="visually-hidden"> (shz.de, öffnet in neuem Fenster)</span></a></p>
+  </figure>
+))}
+<style>
+  .presse {
+    margin: 0; padding: var(--space-m); border-radius: var(--radius);
+    background: var(--weiss); color: var(--tinte); box-shadow: var(--shadow);
+    border: 3px solid var(--safran); max-width: 36rem;
+  }
+  .presse__kopf { font-size: var(--step--1); color: var(--tinte-leise); font-weight: 600; }
+  blockquote { margin: 0.6rem 0 0; }
+  .presse__titel { font-family: var(--font-display); font-weight: 700; font-size: var(--step-2); line-height: 1.2; text-wrap: balance; }
+  .presse--zeile .presse__titel { font-size: var(--step-1); }
+  .presse__teaser { margin-top: 0.6rem; }
+  .presse a { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.75rem; margin-top: 0.4rem; font-weight: 700; color: var(--link); }
+  .presse a svg { width: 1em; height: 1em; }
+</style>

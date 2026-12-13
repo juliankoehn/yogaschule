@@ -1,0 +1,50 @@
+---
+import Base from '../../layouts/Base.astro';
+import SeitenKopf from '../../components/SeitenKopf.astro';
+import Kurszeiten from '../../components/Kurszeiten.astro';
+import Presse from '../../components/Presse.astro';
+import KontaktBand from '../../components/KontaktBand.astro';
+import bild from '../../assets/fotos/monika-baumhaltung-yogaraum.jpg';
+---
+<Base
+  title="Yoga in Eckernförde – sanftes Yoga in kleinen Gruppen"
+  description="Yoga in Eckernförde: Seniorengruppe dienstags und Gruppe freitags in der Tanzschule Michele Böhmer, mittwochs im Seminarhaus ImPulse. Probestunde kostenlos."
+>
+  <SeitenKopf
+    h1="Yoga in Eckernförde"
+    lead="Seit 2002 unterrichte ich in Eckernförde – heute in der Tanzschule Michele Böhmer und im Seminarhaus ImPulse. Sanft, achtsam und in kleinen Gruppen."
+    bild={bild}
+    bildAlt="Monika Dia-Schübel in der Baumhaltung in einem hellen Übungsraum mit roten Matten"
+  />
+  <div class="huelle abschnitte">
+    <section aria-labelledby="zeiten">
+      <h2 id="zeiten">Kurszeiten in Eckernförde</h2>
+      <p class="einleitung">Dienstags und freitags üben wir in der Tanzschule Michele Böhmer, mittwochs im Seminarhaus ImPulse.</p>
+      <Kurszeiten nur={['eckernfoerde-tanzschule', 'eckernfoerde-impulse']} />
+    </section>
+
+    <section aria-labelledby="senioren" class="zwei">
+      <div class="prose">
+        <h2 id="senioren">Yoga für aktive Senior:innen</h2>
+        <p>Jeden Dienstag von 10:30 bis 12:00 Uhr trifft sich in der Tanzschule Michele Böhmer eine Gruppe, die bewusst älter werden möchte. Wir üben im Liegen, Sitzen, Stehen oder auf dem Stuhl – so, wie es der eigene Körper heute zulässt. Parkplätze gibt es direkt vor dem Studio.</p>
+        <p>Die Eckernförder Zeitung hat diese Gruppe besucht.</p>
+        <p><a href="/ueber-yoga/yoga-im-aelterwerden/">Mehr über Yoga im Älterwerden</a></p>
+      </div>
+      <Presse />
+    </section>
+
+    <section aria-labelledby="geschichte" class="prose">
+      <h2 id="geschichte">Meine Yogaschule in Eckernförde</h2>
+      <p>2002 habe ich meine erste Yogaschule in Eckernförde gegründet. Später zog sie als Inklusionsprojekt in die Werkstatt für behinderte Menschen um, wo ich 15 Jahre lang körpertherapeutisch mit Menschen mit Handicap gearbeitet habe. Heute unterrichte ich in Eckernförde wieder offene Gruppen. Mehr über mich erfährst du unter <a href="/ueber-mich/">Über mich</a>.</p>
+      <p>Alle Preise und weitere Gruppen in <a href="/yoga-kappeln/">Rabel bei Kappeln</a> und <a href="/webinare-ueber-zoom-online/">online</a> findest du unter <a href="/termine-und-preise/">Termine und Preise</a>.</p>
+    </section>
+  </div>
+  <KontaktBand />
+</Base>
+<style>
+  .abschnitte { display: grid; gap: var(--space-xl); padding-top: var(--space-l); }
+  .abschnitte h2 { font-size: var(--step-3); color: var(--smaragd); }
+  .einleitung { margin-block: var(--space-s) var(--space-m); max-width: var(--measure); }
+  .zwei { display: grid; gap: var(--space-l); align-items: start; }
+  @media (min-width: 56rem) { .zwei { grid-template-columns: 1.3fr 1fr; } }
+</style>

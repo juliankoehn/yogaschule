@@ -6,6 +6,7 @@ h1: Yoga im Älterwerden
 lead: Im Älterwerden haben wir Zeit, die Dinge bewusster wahrzunehmen – und Yoga hilft, diese Lebensphase mit Leichtigkeit und Gleichmut zu gestalten.
 bild: ../../assets/fotos/monika-seitdehnung.jpg
 bildAlt: Monika Dia-Schübel zeigt eine sanfte Seitdehnung im Sitzen
+presse: true
 breadcrumb:
   - { name: Über Yoga, path: /ueber-yoga/ }
 ---
@@ -29,6 +30,6 @@ Durch ein gezieltes Yogatraining können wir die Veränderungsprozesse wahrnehme
 
 ## Yoga für aktive Senior:innen
 
-**Jeden Dienstag von 10:30 bis 12:00 Uhr** in der Ballettschule Eckernförde, Marienthaler Straße 7 (neben Reifen Andersch). Parkplätze gibt es direkt vor dem Studio.
+**Jeden Dienstag von 10:30 bis 12:00 Uhr** in der Tanzschule Michele Böhmer, Marienthaler Straße 7, Eckernförde (neben Reifen Andersch). Parkplätze gibt es direkt vor dem Studio.
 
 Alle Kurszeiten findest du unter [Termine und Preise](/termine-und-preise/), alles zum Standort unter [Yoga in Eckernförde](/yoga-eckernfoerde/).

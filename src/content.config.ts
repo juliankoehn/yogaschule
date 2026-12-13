@@ -14,6 +14,7 @@ const seiten = defineCollection({
       bildAlt: z.string().optional(),
       breadcrumb: z.array(z.object({ name: z.string(), path: z.string() })).default([]),
       noindex: z.boolean().default(false),
+      presse: z.boolean().default(false),
     }),
 });
 
