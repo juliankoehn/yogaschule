@@ -47,3 +47,13 @@ eintragen (`src/content/seiten/datenschutz.md`, Abschnitt „Hosting“).
 ## Offene Fragen
 
 Siehe `docs/offene-fragen.md`.
+
+## Vorschau auf GitHub Pages
+
+https://juliankoehn.github.io/yogaschule/ – zum Zeigen, für Suchmaschinen gesperrt
+(`noindex`, eigene robots.txt), Canonical zeigt auf die echte Domain.
+
+```bash
+pnpm build:pages   # baut dist/ für den Pfad /yogaschule/
+# dist/ als einzigen Commit auf den Branch gh-pages pushen
+```
