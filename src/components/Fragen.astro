@@ -1,0 +1,20 @@
+---
+// Questions and answers; the same strings go into the FAQPage structured data (faqLd).
+import type { Frage } from '../data/fragen';
+interface Props { fragen: Frage[]; titel?: string }
+const { fragen, titel = 'Häufige Fragen' } = Astro.props;
+// times in an answer come from the course data; mark them up like everywhere else
+const teile = (t: string) => t.split(/(\b\d{1,2}:\d{2}\b)/);
+---
+<section aria-labelledby="fragen" class="fragen">
+  <h2 id="fragen">{titel}</h2>
+  <dl>
+    {fragen.map((f) => (<div><dt>{f.frage}</dt><dd>{teile(f.antwort).map((t, i) => (i % 2 ? <time>{t}</time> : t))}</dd></div>))}
+  </dl>
+</section>
+<style>
+  h2 { font-size: var(--step-3); color: var(--smaragd); }
+  dl { display: grid; gap: var(--space-m); margin-top: var(--space-m); max-width: var(--measure); }
+  dt { font-family: var(--font-display); font-weight: 700; font-size: var(--step-1); color: var(--tinte); }
+  dd { margin: var(--space-2xs, 0.35rem) 0 0; }
+</style>

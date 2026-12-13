@@ -26,7 +26,10 @@ die als Heilversprechen gelesen werden könnten (Arthrose, Herz-Kreislauf, Immun
 „Giftstoffe“, „übersäuern“, Kinderyoga „fördert die Gehirnleistung“, „Beratung zu
 Krankheitsbildern“). Bitte einmal lesen, ob die neuen Formulierungen für dich stimmen.
 
-## 10. Was liegt im Yogaraum bereit?
+## 10. Was liegt im Yogaraum bereit? – beantwortet
+
+**Antwort (14.12.2026):** In Eckernförde bringen alle eine eigene Yogamatte, bequeme Kleidung und warme Socken mit; in Rabel werden Matten gestellt. Steht in `src/data/schule.ts` unter `orte[].mitbringen`.
+
 
 Muss man Matte, Decke und Kissen mitbringen, oder ist alles da? Das gehört auf die
 Seite „Yoga in Kappeln“ und in die Anmeldehinweise – im Moment steht dort nichts dazu.

@@ -4,7 +4,7 @@ import SeitenKopf from '../../components/SeitenKopf.astro';
 import Kurszeiten from '../../components/Kurszeiten.astro';
 import KontaktBand from '../../components/KontaktBand.astro';
 import { Picture } from 'astro:assets';
-import { kontakt, schule, kurseAn, zahlwort } from '../../data/schule';
+import { kontakt, schule, kurseAn, ortVon, zahlwort } from '../../data/schule';
 const rabelOnline = kurseAn('rabel').filter((k) => k.online);
 const alleOnline = rabelOnline.length === kurseAn('rabel').length;
 import bild from '../../assets/fotos/yogaraum-rabel-abendlicht.jpg';
@@ -32,7 +32,7 @@ import sofa from '../../assets/fotos/yogaraum-rabel-sofa.jpg';
     <section aria-labelledby="raum" class="zwei">
       <div class="prose">
         <h2 id="raum">Der Yogaraum</h2>
-        <p>2007 habe ich in Rabel ein Haus gekauft und mir dort einen eigenen Yogaraum eingerichtet: Holzboden, warme Farben und viel Licht. Hier finden die Wochengruppen, Einzelstunden, Fußreflexzonen-Behandlungen und die Seminare statt.</p>
+        <p>2007 habe ich in Rabel ein Haus gekauft und mir dort einen eigenen Yogaraum eingerichtet: Holzboden, warme Farben und viel Licht. Hier finden die Wochengruppen, Einzelstunden, Fußreflexzonen-Behandlungen und die Seminare statt. {ortVon('rabel')!.mitbringen}</p>
         <h3>Anfahrt</h3>
         <p>
           {schule.name}<br />

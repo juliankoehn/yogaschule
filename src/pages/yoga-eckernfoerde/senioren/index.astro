@@ -1,0 +1,62 @@
+---
+import Base from '../../../layouts/Base.astro';
+import SeitenKopf from '../../../components/SeitenKopf.astro';
+import Kurszeiten from '../../../components/Kurszeiten.astro';
+import Presse from '../../../components/Presse.astro';
+import Fragen from '../../../components/Fragen.astro';
+import KontaktBand from '../../../components/KontaktBand.astro';
+import bild from '../../../assets/fotos/monika-seitdehnung.jpg';
+import { kurse, ortVon, type Kurs } from '../../../data/schule';
+import { fragenSenioren } from '../../../data/fragen';
+import { faqLd, kursLd } from '../../../lib/jsonld';
+const istSenioren = (k: Kurs) => !!k.titel?.includes('Senior');
+const senioren = kurse.find(istSenioren)!;
+const ort = ortVon(senioren.ortId)!;
+const fragen = fragenSenioren(senioren);
+---
+<Base
+  bild={bild}
+  krumen={[{ name: 'Yoga in Eckernförde', path: '/yoga-eckernfoerde/' }, { name: 'Yoga für Senioren', path: '/yoga-eckernfoerde/senioren/' }]}
+  title="Yoga für Senioren in Eckernförde – sanft und in kleiner Gruppe"
+  description={`Seniorenyoga in Eckernförde: jeden ${senioren.tag} ${senioren.von}–${senioren.bis} Uhr in der ${ort.name}. Sanft, im eigenen Tempo, mit einer Diplom-Gesundheitspädagogin.`}
+  ld={[kursLd('Yoga für aktive Senior:innen in Eckernförde', 'Sanftes Yoga für Menschen, die bewusst älter werden möchten – liegend, sitzend oder stehend.', [senioren]), faqLd(fragen)]}
+>
+  <SeitenKopf
+    h1="Yoga für Senioren in Eckernförde"
+    lead={`Jeden ${senioren.tag} übt in der ${ort.name} eine Gruppe, die bewusst älter werden möchte – im eigenen Tempo, ohne Leistungsdruck.`}
+    bild={bild}
+    bildAlt="Monika Dia-Schübel in einer sanften Seitdehnung im Sitzen"
+    breadcrumb={[{ name: 'Yoga in Eckernförde', path: '/yoga-eckernfoerde/' }]}
+  />
+  <div class="huelle abschnitte">
+    <section aria-labelledby="zeit">
+      <h2 id="zeit">Wann und wo?</h2>
+      <Kurszeiten nur={[senioren.ortId]} kursFilter={istSenioren} />
+    </section>
+
+    <section aria-labelledby="ueben" class="zwei">
+      <div class="prose">
+        <h2 id="ueben">So üben wir</h2>
+        <p>Ab etwa 50 verändert sich vieles im Körper: Kraft, Beweglichkeit, Gleichgewicht. Im Yoga nehmen wir diese Veränderungen wahr und gehen freundlich mit ihnen um – gemeinsam mit anderen, die Ähnliches erleben.</p>
+        <ul>
+          <li>Wir üben liegend, sitzend oder stehend, so wie es für dich heute passt.</li>
+          <li>Atem- und Entspannungsübungen gehören in jede Stunde.</li>
+          <li>Ich bin Diplom-Gesundheitspädagogin, habe eine Ausbildung zur Altenpflegerin und unterrichte seit über 35 Jahren Yoga.</li>
+        </ul>
+        <p><a href="/ueber-yoga/yoga-im-aelterwerden/">Mehr über Yoga im Älterwerden</a></p>
+      </div>
+      <Presse />
+    </section>
+
+    <Fragen fragen={fragen} />
+
+    <p class="prose">Weitere Gruppen in Eckernförde findest du unter <a href="/yoga-eckernfoerde/">Yoga in Eckernförde</a>, alle Preise unter <a href="/termine-und-preise/">Termine und Preise</a>.</p>
+  </div>
+  <KontaktBand />
+</Base>
+<style>
+  .abschnitte { display: grid; gap: var(--space-xl); padding-top: var(--space-l); }
+  .abschnitte h2 { font-size: var(--step-3); color: var(--smaragd); }
+  .zwei { display: grid; gap: var(--space-l); align-items: start; }
+  @media (min-width: 56rem) { .zwei { grid-template-columns: 1.3fr 1fr; } }
+</style>

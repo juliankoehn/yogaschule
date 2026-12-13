@@ -44,14 +44,19 @@ export type Ort = {
   plz?: string;
   ort?: string;
   hinweis?: string;
+  /** what participants bring along; one sentence */
+  mitbringen?: string;
 };
 
 export const orte: Ort[] = [
   { id: 'rabel', name: 'Yogaraum in Rabel', stadt: 'Rabel', strasse: 'Dorfstraße 4', plz: '24376', ort: 'Rabel',
-    hinweis: '3 km hinter Kappeln, die Bushaltestelle ist zu Fuß erreichbar.' },
-  { id: 'eckernfoerde-impulse', name: 'Seminarhaus ImPulse', stadt: 'Eckernförde', strasse: 'Gasstraße 5', plz: '24340', ort: 'Eckernförde' },
+    hinweis: '3 km hinter Kappeln, die Bushaltestelle ist zu Fuß erreichbar.',
+    mitbringen: 'Bring bequeme Kleidung und warme Socken mit. Matten stelle ich dir im Yogaraum gern.' },
+  { id: 'eckernfoerde-impulse', name: 'Seminarhaus ImPulse', stadt: 'Eckernförde', strasse: 'Gasstraße 5', plz: '24340', ort: 'Eckernförde',
+    mitbringen: 'Bring bitte eine eigene Yogamatte, bequeme Kleidung und warme Socken mit.' },
   { id: 'eckernfoerde-tanzschule', name: 'Tanzschule Michele Böhmer', stadt: 'Eckernförde',
-    strasse: 'Marienthaler Straße 7', plz: '24340', ort: 'Eckernförde', hinweis: 'Neben Reifen Andersch, Parkplätze direkt vor dem Studio.' },
+    strasse: 'Marienthaler Straße 7', plz: '24340', ort: 'Eckernförde', hinweis: 'Neben Reifen Andersch, Parkplätze direkt vor dem Studio.',
+    mitbringen: 'Bring bitte eine eigene Yogamatte, bequeme Kleidung und warme Socken mit.' },
   { id: 'online', name: 'Online über Zoom', stadt: 'Online' },
 ];
 

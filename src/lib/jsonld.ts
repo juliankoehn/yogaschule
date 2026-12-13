@@ -1,4 +1,4 @@
-import { kontakt, orte, presse, schule } from '../data/schule';
+import { kontakt, orte, preise, presse, schule, type Kurs } from '../data/schule';
 
 export const SITE = 'https://yoga-kappeln-eckernfoerde.de';
 const ID = { studio: `${SITE}/#yogaschule`, person: `${SITE}/#monika`, website: `${SITE}/#website` };
@@ -48,6 +48,41 @@ export function yogaStudioLd(bildUrl: string) {
 
 export function websiteLd() {
   return { '@type': 'WebSite', '@id': ID.website, url: `${SITE}/`, name: schule.name, inLanguage: 'de', publisher: { '@id': ID.studio } };
+}
+
+const WOCHENTAG: Record<string, string> = {
+  Montag: 'Monday', Dienstag: 'Tuesday', Mittwoch: 'Wednesday', Donnerstag: 'Thursday',
+  Freitag: 'Friday', Samstag: 'Saturday', Sonntag: 'Sunday',
+};
+
+/** a weekly group class as schema.org Course with one CourseInstance per weekly slot */
+export function kursLd(name: string, beschreibung: string, ks: Kurs[]) {
+  const monat = preise.find((p) => p.bezeichnung === 'Monatsbeitrag');
+  return {
+    '@type': 'Course', name, description: beschreibung, inLanguage: 'de',
+    provider: { '@id': ID.studio },
+    offers: monat && {
+      '@type': 'Offer', category: 'Monatsbeitrag', priceCurrency: 'EUR', price: monat.betrag.replace(/[^\d,]/g, ''),
+    },
+    hasCourseInstance: ks.map((k) => {
+      const o = orte.find((x) => x.id === k.ortId)!;
+      return {
+        '@type': 'CourseInstance', courseMode: 'onsite', instructor: { '@id': ID.person },
+        location: { '@type': 'Place', name: o.name, address: adresse(o.strasse!, o.plz!, o.ort!) },
+        courseSchedule: {
+          '@type': 'Schedule', repeatFrequency: 'P1W', byDay: `https://schema.org/${WOCHENTAG[k.tag]}`,
+          startTime: k.von, endTime: k.bis, scheduleTimezone: 'Europe/Berlin',
+        },
+      };
+    }),
+  };
+}
+
+export function faqLd(fragen: { frage: string; antwort: string }[]) {
+  return {
+    '@type': 'FAQPage',
+    mainEntity: fragen.map((f) => ({ '@type': 'Question', name: f.frage, acceptedAnswer: { '@type': 'Answer', text: f.antwort } })),
+  };
 }
 
 export function breadcrumbLd(krumen: Krume[]) {

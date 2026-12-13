@@ -1,10 +1,10 @@
 ---
 import Icon from './Icon.astro';
-import { orte, kurseNachTag, type OrtId } from '../data/schule';
-interface Props { nur?: (OrtId | null)[]; ueberschrift?: 'h2' | 'h3' }
-const { nur, ueberschrift = 'h3' } = Astro.props;
+import { orte, kurseNachTag, type Kurs, type OrtId } from '../data/schule';
+interface Props { nur?: (OrtId | null)[]; ueberschrift?: 'h2' | 'h3'; kursFilter?: (k: Kurs) => boolean }
+const { nur, ueberschrift = 'h3', kursFilter = () => true } = Astro.props;
 const H = ueberschrift;
-const alle = kurseNachTag();
+const alle = kurseNachTag().filter(kursFilter);
 const gruppen = [
   ...orte.map((o) => ({ ort: o, kurse: alle.filter((k) => k.ortId === o.id) })),
   { ort: undefined, kurse: alle.filter((k) => k.ortId === null) },

@@ -33,4 +33,4 @@ Durch ein gezieltes Yogatraining können wir die Veränderungsprozesse wahrnehme
 
 Die Seniorengruppe trifft sich in der Tanzschule Michele Böhmer in Eckernförde – Zeit und Anfahrt stehen unten.
 
-Alle Kurszeiten findest du unter [Termine und Preise](/termine-und-preise/), alles zum Standort unter [Yoga in Eckernförde](/yoga-eckernfoerde/).
+Alle Kurszeiten findest du unter [Termine und Preise](/termine-und-preise/), alles zur Gruppe unter [Yoga für Senioren in Eckernförde](/yoga-eckernfoerde/senioren/).

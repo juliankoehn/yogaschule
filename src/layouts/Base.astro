@@ -14,14 +14,16 @@ interface Props {
   /** trail below the home page, current page last; omit on the home page */
   krumen?: Krume[];
   noindex?: boolean;
+  /** extra schema.org nodes for this page */
+  ld?: object[];
 }
-const { title, description, bild, krumen, noindex = false } = Astro.props;
+const { title, description, bild, krumen, noindex = false, ld = [] } = Astro.props;
 const pfad = Astro.url.pathname;
 const canonical = SITE + pfad;
 const og = await getImage({ src: bild ?? standardBild, width: 1200, format: 'jpg', quality: 80 });
 const ogUrl = new URL(og.src, SITE).href;
 const studioBild = new URL((await getImage({ src: standardBild, width: 1200, format: 'jpg' })).src, SITE).href;
-const graph = [websiteLd(), yogaStudioLd(studioBild), personLd(), ...(krumen?.length ? [breadcrumbLd(krumen)] : [])];
+const graph = [websiteLd(), yogaStudioLd(studioBild), personLd(), ...(krumen?.length ? [breadcrumbLd(krumen)] : []), ...ld];
 const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
 ---
 <!doctype html>

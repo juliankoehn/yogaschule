@@ -4,17 +4,23 @@ import SeitenKopf from '../../components/SeitenKopf.astro';
 import Kurszeiten from '../../components/Kurszeiten.astro';
 import Presse from '../../components/Presse.astro';
 import KontaktBand from '../../components/KontaktBand.astro';
+import Fragen from '../../components/Fragen.astro';
+import { fragenEckernfoerde } from '../../data/fragen';
+import { faqLd, kursLd } from '../../lib/jsonld';
 import bild from '../../assets/fotos/monika-baumhaltung-yogaraum.jpg';
 import { kurseAn, tageAdverb } from '../../data/schule';
 const tanzschule = kurseAn('eckernfoerde-tanzschule');
 const impulse = kurseAn('eckernfoerde-impulse');
 const senioren = tanzschule.find((k) => k.titel?.includes('Senior'));
+const fragen = fragenEckernfoerde();
+const ld = [kursLd('Yoga in Eckernförde', 'Sanftes Yoga in kleinen Gruppen mit Monika Dia-Schübel in Eckernförde.', [...tanzschule, ...impulse]), faqLd(fragen)];
 const ersterBuchstabeGross = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 ---
 <Base
   bild={bild}
   krumen={[{ name: 'Yoga in Eckernförde', path: '/yoga-eckernfoerde/' }]}
   title="Yoga in Eckernförde – sanftes Yoga in kleinen Gruppen"
+  ld={ld}
   description="Yoga in Eckernförde: Seniorengruppe dienstags und Gruppe freitags in der Tanzschule Michele Böhmer, mittwochs im Seminarhaus ImPulse. Probestunde kostenlos."
 >
   <SeitenKopf
@@ -35,10 +41,12 @@ const ersterBuchstabeGross = (s: string) => s.charAt(0).toUpperCase() + s.slice(
         <h2 id="senioren">Yoga für aktive Senior:innen</h2>
         <p>{senioren && <>Jeden {senioren.tag} von <time>{senioren.von}</time> bis <time>{senioren.bis}</time> Uhr trifft sich</>} in der Tanzschule Michele Böhmer eine Gruppe, die bewusst älter werden möchte. Wir üben im Liegen, Sitzen oder Stehen – so, wie es der eigene Körper heute zulässt. Parkplätze gibt es direkt vor dem Studio.</p>
         <p>Die Eckernförder Zeitung hat diese Gruppe besucht.</p>
-        <p><a href="/ueber-yoga/yoga-im-aelterwerden/">Mehr über Yoga im Älterwerden</a></p>
+        <p><a href="/yoga-eckernfoerde/senioren/">Alles zur Seniorengruppe in Eckernförde</a></p>
       </div>
       <Presse />
     </section>
+
+    <Fragen fragen={fragen} />
 
     <section aria-labelledby="geschichte" class="prose">
       <h2 id="geschichte">Meine Yogaschule in Eckernförde</h2>
