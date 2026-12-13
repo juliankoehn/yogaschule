@@ -5,13 +5,15 @@ import Mosaik from '../components/Mosaik.astro';
 import Icon from '../components/Icon.astro';
 import Presse from '../components/Presse.astro';
 import KontaktBand from '../components/KontaktBand.astro';
-import { kontakt, schule, kurseNachTag, ortVon } from '../data/schule';
+import { kontakt, schule, kurseNachTag, ortVon, onlineKurse, tageAdverb, type Kurs } from '../data/schule';
 import raum from '../assets/fotos/yogaraum-rabel-matten.jpg';
 import monika from '../assets/fotos/monika-seitdehnung.jpg';
 import senioren from '../assets/fotos/monika-drehsitz.jpg';
 
 const kurse = kurseNachTag();
-const stadtKurse = (stadt: string) => kurse.filter((k) => ortVon(k.ortId)?.stadt === stadt);
+const stadtKurse = (stadt: string): Kurs[] => (stadt === 'Online' ? onlineKurse() : kurse.filter((k) => ortVon(k.ortId)?.stadt === stadt));
+const info = (k: Kurs, stadt: string) => (stadt === 'Online' && k.ortId !== 'online' ? `Gruppe aus ${ortVon(k.ortId)?.ort}` : k.titel);
+const praesenzOnline = kurse.filter((k) => k.online);
 const orte = [
   { stadt: 'Rabel', titel: 'Kappeln/Rabel', href: '/yoga-kappeln/', zusatz: 'Im eigenen Yogaraum, 3 km hinter Kappeln' },
   { stadt: 'Eckernförde', titel: 'Eckernförde', href: '/yoga-eckernfoerde/', zusatz: 'Tanzschule Michele Böhmer & Seminarhaus ImPulse' },
@@ -55,7 +57,7 @@ const orte = [
   <section class="anders" aria-labelledby="anders-titel">
     <div class="huelle">
       <h2 id="anders-titel">Was meinen Unterricht anders macht</h2>
-      <p class="anders__lead">Ich bin nicht „nur“ Yogalehrerin. Bevor ich Yoga unterrichtet habe, habe ich Menschen gepflegt – und später Gesundheitspädagogik studiert. Dieses Wissen fließt in jede Stunde ein.</p>
+      <p class="anders__lead">Ich bin nicht „nur“ Yogalehrerin. Neben dem Yoga habe ich eine Ausbildung zur Altenpflegerin gemacht und Gesundheitspädagogik studiert. Dieses Wissen fließt in jede Stunde ein.</p>
       <dl class="anders__liste">
         <div><dt>Diplom-Gesundheitspädagogin</dt><dd>Studium mit Medizin, Krankheitslehre, Psychologie und Atemtherapie nach Middendorf. Ich verstehe, was im Körper passiert – und erkläre es auch.</dd></div>
         <div><dt>Staatlich anerkannte Altenpflegerin</dt><dd>Ich weiß, wie sich der Körper im Älterwerden verändert, und passe jede Übung daran an.</dd></div>
@@ -94,13 +96,16 @@ const orte = [
           <p class="wo__zusatz">{o.zusatz}</p>
           <ul class="wo__zeiten">
             {stadtKurse(o.stadt).map((k) => (
-              <li><span>{k.tag}</span> <span class="uhr"><time>{k.von}</time>–<time>{k.bis}</time></span></li>
+              <li>
+                <span>{k.tag}</span> <span class="uhr"><time>{k.von}</time>–<time>{k.bis}</time></span>
+                {info(k, o.stadt) && <span class="wo__info">{info(k, o.stadt)}</span>}
+              </li>
             ))}
           </ul>
         </li>
       ))}
     </ul>
-    <p class="wo__mehr">Die Abendgruppen in Rabel kannst du auch online mitmachen. <a href="/termine-und-preise/">Alle Zeiten, Orte und Preise</a></p>
+    <p class="wo__mehr">Die Gruppen in Rabel ({tageAdverb(praesenzOnline)}) kannst du auch online mitmachen. <a href="/termine-und-preise/">Alle Zeiten, Orte und Preise</a></p>
   </section>
 
   <section class="hilft auf-farbe" aria-labelledby="hilft-titel">
@@ -169,7 +174,8 @@ const orte = [
   .wo__ort h3 a { color: var(--tinte); }
   .wo__zusatz { margin-top: 0.3rem; color: var(--tinte-leise); }
   .wo__zeiten { list-style: none; padding: 0; margin: var(--space-s) 0 0; display: grid; gap: 0.3rem; }
-  .wo__zeiten li { display: flex; justify-content: space-between; gap: 1rem; font-weight: 600; border-bottom: 1px dashed color-mix(in oklab, var(--tinte) 25%, transparent); padding-block: 0.35rem; }
+  .wo__info { flex-basis: 100%; font-weight: 400; font-size: var(--step--1); color: var(--tinte-leise); margin-top: -0.2rem; }
+  .wo__zeiten li { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 1rem; font-weight: 600; border-bottom: 1px dashed color-mix(in oklab, var(--tinte) 25%, transparent); padding-block: 0.35rem; }
   .uhr { font-family: var(--font-display); font-variant-numeric: tabular-nums; }
   .wo__mehr { margin-top: var(--space-m); font-size: var(--step-1); }
 

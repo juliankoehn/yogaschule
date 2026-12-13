@@ -15,7 +15,9 @@ const seiten = defineCollection({
       breadcrumb: z.array(z.object({ name: z.string(), path: z.string() })).default([]),
       noindex: z.boolean().default(false),
       presse: z.boolean().default(false),
-    }),
+      /** places whose course times are rendered below the text, from src/data/schule.ts */
+      kurszeiten: z.array(z.enum(['rabel', 'eckernfoerde-impulse', 'eckernfoerde-tanzschule', 'online'])).optional(),
+    }).refine((d) => !d.bild || (d.bildAlt && d.bildAlt.trim().length > 0), { message: 'bild braucht bildAlt', path: ['bildAlt'] }),
 });
 
 export const collections = { seiten };

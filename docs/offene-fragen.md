@@ -17,3 +17,25 @@ neuen Seite die jeweils markierte Annahme.
 8. **Fußreflexzonen-Texte:** Heilversprechen („Heilmethode“, „Entgiftung“,
    „Selbstheilungskräfte“) wurden entschärft, passend zu Monikas eigenem
    Hinweis „keine Heilversprechen“ (Heilmittelwerbegesetz). Bitte gegenlesen.
+
+## 9. Gesundheitsaussagen auf weiteren Seiten (Review 13.12.2026)
+
+Wie bei den Fußreflexzonen (Punkt 8) habe ich auch auf „Über Yoga“, „Mein Unterricht“,
+„Yoga im Älterwerden“, „Yoga und Prävention“ und der Zoom-Seite Aussagen entschärft,
+die als Heilversprechen gelesen werden könnten (Arthrose, Herz-Kreislauf, Immunabwehr,
+„Giftstoffe“, „übersäuern“, Kinderyoga „fördert die Gehirnleistung“, „Beratung zu
+Krankheitsbildern“). Bitte einmal lesen, ob die neuen Formulierungen für dich stimmen.
+
+## 10. Was liegt im Yogaraum bereit?
+
+Muss man Matte, Decke und Kissen mitbringen, oder ist alles da? Das gehört auf die
+Seite „Yoga in Kappeln“ und in die Anmeldehinweise – im Moment steht dort nichts dazu.
+
+## 11. Idee: Präventionskurse mit Krankenkassen-Zuschuss (§ 20 SGB V)
+
+Yoga Lotusland in Eckernförde (Noorstraße) zieht laut eigener Website zum 01.02.2027
+nach Lüneburg; der Eckernförder Stundenplan läuft bis 31.12.2026. Damit fällt in
+Eckernförde das einzige Studio mit zertifizierten Präventionskursen weg. Als
+Diplom-Gesundheitspädagogin mit Yogaausbildung könntest du bei der Zentralen
+Prüfstelle Prävention (ZPP) prüfen lassen, ob ein Kurs (z. B. „Yoga im Älterwerden“)
+zertifiziert werden kann. Erst wenn das bestätigt ist, kommt es auf die Website.

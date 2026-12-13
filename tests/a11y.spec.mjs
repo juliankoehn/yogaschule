@@ -32,6 +32,9 @@ test('320px Breite: kein horizontales Scrollen', async () => {
     await page.goto(BASE + p);
     const zuBreit = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
     assert.equal(zuBreit, false, p);
+    await page.evaluate(() => { document.querySelector('.mobilnav').open = true; });
+    const offenZuBreit = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
+    assert.equal(offenZuBreit, false, `${p} mit offenem Menü`);
   }
   await page.close();
 });

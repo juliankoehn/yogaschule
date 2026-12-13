@@ -5,6 +5,11 @@ import Kurszeiten from '../../components/Kurszeiten.astro';
 import Presse from '../../components/Presse.astro';
 import KontaktBand from '../../components/KontaktBand.astro';
 import bild from '../../assets/fotos/monika-baumhaltung-yogaraum.jpg';
+import { kurseAn, tageAdverb } from '../../data/schule';
+const tanzschule = kurseAn('eckernfoerde-tanzschule');
+const impulse = kurseAn('eckernfoerde-impulse');
+const senioren = tanzschule.find((k) => k.titel?.includes('Senior'));
+const ersterBuchstabeGross = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 ---
 <Base
   bild={bild}
@@ -14,21 +19,21 @@ import bild from '../../assets/fotos/monika-baumhaltung-yogaraum.jpg';
 >
   <SeitenKopf
     h1="Yoga in Eckernförde"
-    lead="Seit 2002 unterrichte ich in Eckernförde – heute in der Tanzschule Michele Böhmer und im Seminarhaus ImPulse. Sanft, achtsam und in kleinen Gruppen."
+    lead="2002 habe ich meine erste Yogaschule in Eckernförde gegründet. Heute unterrichte ich in der Tanzschule Michele Böhmer und im Seminarhaus ImPulse – sanft, achtsam und in kleinen Gruppen."
     bild={bild}
     bildAlt="Monika Dia-Schübel in der Baumhaltung in einem hellen Übungsraum mit roten Matten"
   />
   <div class="huelle abschnitte">
     <section aria-labelledby="zeiten">
       <h2 id="zeiten">Kurszeiten in Eckernförde</h2>
-      <p class="einleitung">Dienstags und freitags üben wir in der Tanzschule Michele Böhmer, mittwochs im Seminarhaus ImPulse.</p>
+      <p class="einleitung">{ersterBuchstabeGross(tageAdverb(tanzschule))} üben wir in der Tanzschule Michele Böhmer, {tageAdverb(impulse)} im Seminarhaus ImPulse.</p>
       <Kurszeiten nur={['eckernfoerde-tanzschule', 'eckernfoerde-impulse']} />
     </section>
 
     <section aria-labelledby="senioren" class="zwei">
       <div class="prose">
         <h2 id="senioren">Yoga für aktive Senior:innen</h2>
-        <p>Jeden Dienstag von 10:30 bis 12:00 Uhr trifft sich in der Tanzschule Michele Böhmer eine Gruppe, die bewusst älter werden möchte. Wir üben im Liegen, Sitzen oder Stehen – so, wie es der eigene Körper heute zulässt. Parkplätze gibt es direkt vor dem Studio.</p>
+        <p>{senioren && <>Jeden {senioren.tag} von <time>{senioren.von}</time> bis <time>{senioren.bis}</time> Uhr trifft sich</>} in der Tanzschule Michele Böhmer eine Gruppe, die bewusst älter werden möchte. Wir üben im Liegen, Sitzen oder Stehen – so, wie es der eigene Körper heute zulässt. Parkplätze gibt es direkt vor dem Studio.</p>
         <p>Die Eckernförder Zeitung hat diese Gruppe besucht.</p>
         <p><a href="/ueber-yoga/yoga-im-aelterwerden/">Mehr über Yoga im Älterwerden</a></p>
       </div>
@@ -37,7 +42,7 @@ import bild from '../../assets/fotos/monika-baumhaltung-yogaraum.jpg';
 
     <section aria-labelledby="geschichte" class="prose">
       <h2 id="geschichte">Meine Yogaschule in Eckernförde</h2>
-      <p>2002 habe ich meine erste Yogaschule in Eckernförde gegründet. Später zog sie als Inklusionsprojekt in die Werkstatt für behinderte Menschen um, wo ich 15 Jahre lang körpertherapeutisch mit Menschen mit Handicap gearbeitet habe. Heute unterrichte ich in Eckernförde wieder offene Gruppen. Mehr über mich erfährst du unter <a href="/ueber-mich/">Über mich</a>.</p>
+      <p>2002 habe ich meine erste Yogaschule in Eckernförde gegründet. Später zog sie als Inklusionsprojekt in die Werkstatt für behinderte Menschen um, wo ich 15 Jahre lang körpertherapeutisch mit Menschen mit Handicap gearbeitet habe. Heute unterrichte ich in Eckernförde offene Gruppen. Mehr über mich erfährst du unter <a href="/ueber-mich/">Über mich</a>.</p>
       <p>Alle Preise und weitere Gruppen in <a href="/yoga-kappeln/">Rabel bei Kappeln</a> und <a href="/webinare-ueber-zoom-online/">online</a> findest du unter <a href="/termine-und-preise/">Termine und Preise</a>.</p>
     </section>
   </div>

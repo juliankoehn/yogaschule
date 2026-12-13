@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import SeitenKopf from '../components/SeitenKopf.astro';
 import KontaktBand from '../components/KontaktBand.astro';
 import Presse from '../components/Presse.astro';
+import Kurszeiten from '../components/Kurszeiten.astro';
 
 export async function getStaticPaths() {
   const seiten = await getCollection('seiten');
@@ -17,15 +18,22 @@ const { Content } = await render(seite);
 const d = seite.data;
 const rechtlich = ['/impressum/', '/datenschutz/'].includes(d.path);
 ---
-<Base title={d.title} description={d.description} bild={d.bild} krumen={[...d.breadcrumb, { name: d.h1, path: d.path }]}>
+<Base title={d.title} description={d.description} bild={d.bild} noindex={d.noindex} krumen={[...d.breadcrumb, { name: d.h1, path: d.path }]}>
   <SeitenKopf h1={d.h1} lead={d.lead} bild={d.bild} bildAlt={d.bildAlt} breadcrumb={d.breadcrumb} />
   <article class="huelle inhalt">
     <div class="prose"><Content /></div>
+    {d.kurszeiten && (
+      <section class="inhalt__zeiten" aria-labelledby="zeiten-titel">
+        <h2 id="zeiten-titel">Wann und wo?</h2>
+        <Kurszeiten nur={d.kurszeiten} />
+      </section>
+    )}
     {d.presse && <div class="inhalt__presse"><Presse /></div>}
   </article>
   {!rechtlich && <KontaktBand />}
 </Base>
 <style>
   .inhalt { padding-top: var(--space-l); }
-  .inhalt__presse { margin-top: var(--space-l); }
+  .inhalt__presse, .inhalt__zeiten { margin-top: var(--space-l); }
+  .inhalt__zeiten h2 { font-size: var(--step-2); margin-bottom: var(--space-s); }
 </style>

@@ -24,19 +24,20 @@ export function personLd() {
 }
 
 export function yogaStudioLd(bildUrl: string) {
-  const eckernfoerde = orte.filter((o) => o.stadt === 'Eckernförde');
   return {
     '@type': ['YogaStudio', 'LocalBusiness'], '@id': ID.studio,
     name: schule.name, alternateName: 'Yoga in Kappeln/Rabel & Eckernförde',
     description: 'Sanftes, individuelles Yoga in kleinen Gruppen in Rabel bei Kappeln, Eckernförde und online – mit Diplom-Gesundheitspädagogin Monika Dia-Schübel.',
     url: `${SITE}/`, telephone: kontakt.telefon, email: kontakt.email, image: bildUrl,
-    priceRange: '20–60 €', currenciesAccepted: 'EUR',
+    priceRange: '20–140 €', currenciesAccepted: 'EUR',
     address: adresse(kontakt.strasse, kontakt.plz, kontakt.ort),
-    areaServed: ['Kappeln', 'Rabel', 'Angeln', 'Eckernförde'].map((name) => ({ '@type': 'City', name })),
+    areaServed: [
+      ...['Kappeln', 'Rabel', 'Eckernförde'].map((name) => ({ '@type': 'City', name })),
+      { '@type': 'Place', name: 'Angeln' },
+    ],
     founder: { '@id': ID.person }, employee: { '@id': ID.person },
-    department: eckernfoerde.map((o) => ({
-      '@type': 'YogaStudio', name: `${schule.name} – ${o.name}`, telephone: kontakt.telefon,
-      address: adresse(o.strasse!, o.plz!, o.ort!), url: `${SITE}/yoga-eckernfoerde/`,
+    location: orte.filter((o) => o.strasse).map((o) => ({
+      '@type': 'Place', name: o.name, address: adresse(o.strasse!, o.plz!, o.ort!),
     })),
     subjectOf: presse.map((a) => ({
       '@type': 'NewsArticle', headline: a.titel, datePublished: a.datum, url: a.url,

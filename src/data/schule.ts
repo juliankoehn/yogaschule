@@ -83,6 +83,21 @@ export const kurseNachTag = () =>
 
 export const ortVon = (id: OrtId | null) => orte.find((o) => o.id === id);
 
+/** courses of the given places, in weekday order */
+export const kurseAn = (...ids: OrtId[]) => kurseNachTag().filter((k) => k.ortId !== null && ids.includes(k.ortId));
+
+/** courses that can be joined online: online-only groups and in-person groups with online option */
+export const onlineKurse = () => kurseNachTag().filter((k) => k.ortId === 'online' || k.online);
+
+/** "dienstags und freitags" from the weekdays of the given courses */
+export function tageAdverb(ks: Kurs[]): string {
+  const tage = TAGE.filter((t) => ks.some((k) => k.tag === t)).map((t) => `${t.toLowerCase()}s`);
+  return tage.length < 2 ? (tage[0] ?? '') : `${tage.slice(0, -1).join(', ')} und ${tage.at(-1)}`;
+}
+
+const ZAHLWORT = ['keine', 'eine', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn'];
+export const zahlwort = (n: number) => ZAHLWORT[n] ?? String(n);
+
 export type Preis = { bezeichnung: string; betrag: string; zusatz?: string };
 
 export const preise: Preis[] = [

@@ -7,6 +7,7 @@ lead: Im Älterwerden haben wir Zeit, die Dinge bewusster wahrzunehmen – und Y
 bild: ../../assets/fotos/monika-seitdehnung.jpg
 bildAlt: Monika Dia-Schübel zeigt eine sanfte Seitdehnung im Sitzen
 presse: true
+kurszeiten: ['eckernfoerde-tanzschule']
 breadcrumb:
   - { name: Über Yoga, path: /ueber-yoga/ }
 ---
@@ -24,12 +25,12 @@ Alles verlangsamt sich. Der Vorteil dieser neuen Lebensphase ist, dass wir Zeit 
 Durch ein gezieltes Yogatraining können wir die Veränderungsprozesse wahrnehmen und annehmen – gerade auch im Austausch mit anderen. Dabei spielt es keine Rolle, ob wir ein paar Pfunde mehr haben, schlank sind oder uns unbeweglich fühlen.
 
 - Individuell angepasste Yoga-, Atem- und Energieübungen schenken wieder ein Wohlgefühl und mehr Leichtigkeit im Körper – und wirken auf unseren Geist zurück.
-- Auch Erkrankungen können eine deutliche Verbesserung erfahren, indem wir lernen, sie zu verstehen und anzunehmen.
+- Auch mit Erkrankungen kann es leichter werden, gut für sich zu sorgen, wenn wir lernen, den eigenen Körper zu verstehen und anzunehmen.
 - Wir üben liegend, sitzend oder stehend – so, wie es für dich passt.
 - Die Übungen können sanft, langsam, meditativ oder auch dynamisch sein – so, wie unser eigener Zustand es ermöglicht.
 
 ## Yoga für aktive Senior:innen
 
-**Jeden Dienstag von 10:30 bis 12:00 Uhr** in der Tanzschule Michele Böhmer, Marienthaler Straße 7, Eckernförde (neben Reifen Andersch). Parkplätze gibt es direkt vor dem Studio.
+Die Seniorengruppe trifft sich in der Tanzschule Michele Böhmer in Eckernförde – Zeit und Anfahrt stehen unten.
 
 Alle Kurszeiten findest du unter [Termine und Preise](/termine-und-preise/), alles zum Standort unter [Yoga in Eckernförde](/yoga-eckernfoerde/).

@@ -10,7 +10,7 @@ bildAlt: Gemütliche Ecke im Yogaraum Rabel mit rosa-gelbem Sofa unter einem Wan
 
 Fortlaufende Gruppen und Wochenendseminare gibt es in der [Yogaschule in Rabel bei Kappeln](/yoga-kappeln/) und in [Eckernförde](/yoga-eckernfoerde/). Im Krankheitsfall kannst du auch [online teilnehmen](/webinare-ueber-zoom-online/) – ruf mich einfach an. Ich arbeite auch online nur in kleinen, vertrauten Gruppen und biete Einzelarbeit für den persönlichen Bedarf an.
 
-Dabei verbinden sich Bewegung, Atem und Nervensystem zu einem ganzheitlichen Erfahrungsraum. Yoga stärkt insbesondere unsere Immunkraft und wirkt intensiv auf Herz und Lunge, den Blutkreislauf sowie das Hormon- und Nervensystem.
+Dabei verbinden sich Bewegung, Atem und Nervensystem zu einem ganzheitlichen Erfahrungsraum. Viele Menschen erleben dabei, wie Atem und Körper ruhiger werden und sie sich insgesamt wohler fühlen.
 
 ## Für wen?
 
@@ -39,4 +39,4 @@ Der Unterricht besteht aus der eigentlichen Praxis und einem theoretischen Teil,
 
 Wir lernen, die Atmung in den unterschiedlichen Bewegungsabläufen wahrzunehmen, sodass wir die Atembewegung immer mehr in unseren Alltag integrieren können.
 
-Jede unserer Bewegungen, bewusst wahrgenommen, ist im Prinzip Yoga – sodass wir in jeder Sekunde unseres Lebens Einfluss auf Krankheit und Gesundung haben und auf ein freies, erfülltes Lebensgefühl.
+Jede unserer Bewegungen, bewusst wahrgenommen, ist im Prinzip Yoga – sodass wir in jeder Sekunde unseres Lebens etwas für unser Wohlbefinden und ein freies, erfülltes Lebensgefühl tun können.

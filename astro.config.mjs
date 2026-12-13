@@ -4,6 +4,7 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://yoga-kappeln-eckernfoerde.de',
   trailingSlash: 'always',
+  image: { layout: 'constrained' },
   build: { format: 'directory', inlineStylesheets: 'always' },
   redirects: {
     // near-duplicate of the Zoom page; 301 via public/_redirects on the host

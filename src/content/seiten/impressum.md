@@ -16,7 +16,7 @@ E-Mail: [schuebel.monika@gmail.com](mailto:schuebel.monika@gmail.com)
 Dipl.-Päd. Monika Dia-Schübel
 
 **Verantwortlich i. S. d. § 18 MStV:**\
-Dipl.-Päd. Monika Dia-Schübel
+Dipl.-Päd. Monika Dia-Schübel\
 Dorfstraße 4\
 24376 Rabel
 

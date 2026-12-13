@@ -14,9 +14,9 @@ Im Westen hat man entdeckt, dass die Körper- und Atemübungen des Hatha-Yoga ei
 
 Vielen Menschen ist kaum bewusst, wie sie stehen, gehen, sitzen oder liegen, was sie hier und jetzt tun. Durch das „Sich-bewusster-Werden“ des Körpers können eine Bewusstseinserweiterung und ein neues Lebensgefühl gewonnen werden. Jeder, der die Yogaübungen mit innerer Anteilnahme vollzieht, merkt bald, wie vielseitig und tiefgreifend ihre Wirkungen sind. Sie wecken schlummernde Energien, sammeln den Geist, vertiefen das Bewusstsein, erfrischen das Gemüt, stärken den Willen und durchgeistigen den Körper.
 
-Durch seelische und körperliche Belastungen entstehen Blockaden und Verspannungen im Körper. Diese können zu unterschiedlichen Erkrankungen führen. Die Yoga-Körper- und Atemübungen wirken, auf sanfte Art ausgeführt, ganzheitlich harmonisierend auf Körper, Geist und Seele.
+Durch seelische und körperliche Belastungen entstehen Blockaden und Verspannungen im Körper. Sie können sich als Unwohlsein, Anspannung oder Schmerzen bemerkbar machen. Die Yoga-Körper- und Atemübungen wirken, auf sanfte Art ausgeführt, ganzheitlich harmonisierend auf Körper, Geist und Seele.
 
-Probleme des Bewegungsapparates, insbesondere der Wirbelsäule, der Bandscheiben, Haltungsschäden, ein verspannter Nacken und beginnende Arthrosen können günstig beeinflusst werden. Ebenso wirkt Yoga ausgleichend auf unser Nerven- und Hormondrüsensystem und bewirkt durch eine gezielte Durchblutung eine Verbesserung von Beschwerden des Herz-Kreislauf-Systems und von Stresssymptomen – um hier nur einige Beispiele zu nennen.
+Sanfte Bewegung kann zu mehr Beweglichkeit, einer aufrechteren Haltung und einem entspannteren Nacken beitragen. Viele Menschen erleben Yoga außerdem als ausgleichend bei Stress und Anspannung. Yoga ersetzt keine ärztliche Behandlung – bei Beschwerden sprich bitte vorher mit deiner Ärztin oder deinem Arzt.
 
 ## Yoga ist so individuell, wie es Menschen gibt
 
@@ -28,7 +28,7 @@ Ein bewegter, sportlicher Mensch braucht vielleicht die Erfahrung mit dem dynami
 
 ## Yoga ist für jeden Menschen geeignet
 
-- **Kinderyoga** verbessert auf spielerische Art die Lernfähigkeit, sorgt für eine sensomotorische Integration des Nervensystems und fördert die Gehirnleistung.
+- **Kinderyoga** bringt Kinder auf spielerische Art in Bewegung, schult Körpergefühl und Konzentration und hilft, zur Ruhe zu kommen.
 - **Yoga im Arbeitsleben** verhilft zu kreativen Einsichten, Selbstkompetenz und einem entspannten, wertschätzenden Umgang mit Kollegen.
 - **Yoga für Menschen mit Handicap** stärkt Selbstvertrauen und Selbstbewusstsein und lässt uns Dinge in uns entdecken, die wir vielleicht gar nicht für möglich hielten.
 - **Yoga im Älterwerden** – mehr dazu auf der Seite [Yoga im Älterwerden](/ueber-yoga/yoga-im-aelterwerden/).

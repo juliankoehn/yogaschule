@@ -13,8 +13,9 @@ interface Props {
   bild?: ImageMetadata;
   /** trail below the home page, current page last; omit on the home page */
   krumen?: Krume[];
+  noindex?: boolean;
 }
-const { title, description, bild, krumen } = Astro.props;
+const { title, description, bild, krumen, noindex = false } = Astro.props;
 const pfad = Astro.url.pathname;
 const canonical = SITE + pfad;
 const og = await getImage({ src: bild ?? standardBild, width: 1200, format: 'jpg', quality: 80 });
@@ -32,6 +33,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:type" content={pfad === '/' ? 'website' : 'article'} />

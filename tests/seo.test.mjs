@@ -38,8 +38,8 @@ test('jedes Bild hat einen sprechenden Alt-Text', () => {
     for (const [tag] of html(p).matchAll(/<img\b[^>]*>/g)) {
       const alt = attr(tag, /alt="([^"]*)"/);
       assert.ok(alt !== undefined, `${p}: img ohne alt`);
-      if (alt === '') continue; // decorative, allowed only with aria-hidden parent — none expected
-      assert.doesNotMatch(alt, /\.(jpe?g|png|webp|avif)$/i, `${p}: alt ist Dateiname`);
+      assert.ok(alt.trim().length > 0, `${p}: leeres alt bei ${tag.slice(0, 80)}`);
+      assert.doesNotMatch(alt, /\.(jpe?g|png|webp|avif)$|^(img|dsc|photo|bild)[-_ ]?\d/i, `${p}: alt ist Dateiname: ${alt}`);
     }
     assert.doesNotMatch(html(p), /<img\b(?![^>]*alt=)[^>]*>/, `${p}: img ohne alt-Attribut`);
   }

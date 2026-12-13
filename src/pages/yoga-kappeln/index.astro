@@ -4,7 +4,9 @@ import SeitenKopf from '../../components/SeitenKopf.astro';
 import Kurszeiten from '../../components/Kurszeiten.astro';
 import KontaktBand from '../../components/KontaktBand.astro';
 import { Picture } from 'astro:assets';
-import { kontakt, schule } from '../../data/schule';
+import { kontakt, schule, kurseAn, zahlwort } from '../../data/schule';
+const rabelOnline = kurseAn('rabel').filter((k) => k.online);
+const alleOnline = rabelOnline.length === kurseAn('rabel').length;
 import bild from '../../assets/fotos/yogaraum-rabel-abendlicht.jpg';
 import sofa from '../../assets/fotos/yogaraum-rabel-sofa.jpg';
 ---
@@ -23,14 +25,14 @@ import sofa from '../../assets/fotos/yogaraum-rabel-sofa.jpg';
   <div class="huelle abschnitte">
     <section aria-labelledby="zeiten">
       <h2 id="zeiten">Kurszeiten in Rabel</h2>
-      <p class="einleitung">Alle drei Gruppen kannst du auch von zu Hause aus <a href="/webinare-ueber-zoom-online/">online über Zoom</a> mitmachen – zum Beispiel, wenn du krank bist oder der Weg zu weit ist.</p>
+      <p class="einleitung">{alleOnline ? `Alle ${zahlwort(rabelOnline.length)} Gruppen` : `${zahlwort(rabelOnline.length)} der Gruppen`} kannst du auch von zu Hause aus <a href="/webinare-ueber-zoom-online/">online über Zoom</a> mitmachen – zum Beispiel, wenn du krank bist oder der Weg zu weit ist.</p>
       <Kurszeiten nur={['rabel']} />
     </section>
 
     <section aria-labelledby="raum" class="zwei">
       <div class="prose">
         <h2 id="raum">Der Yogaraum</h2>
-        <p>2007 habe ich in Rabel ein Haus gekauft und mir dort einen eigenen Yogaraum eingerichtet: Holzboden, warme Farben, Matten, Decken und Kissen für alle. Hier finden die Wochengruppen, Einzelstunden, Fußreflexzonen-Behandlungen und die Seminare statt.</p>
+        <p>2007 habe ich in Rabel ein Haus gekauft und mir dort einen eigenen Yogaraum eingerichtet: Holzboden, warme Farben und viel Licht. Hier finden die Wochengruppen, Einzelstunden, Fußreflexzonen-Behandlungen und die Seminare statt.</p>
         <h3>Anfahrt</h3>
         <p>
           {schule.name}<br />
