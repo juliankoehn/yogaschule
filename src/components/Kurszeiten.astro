@@ -1,0 +1,68 @@
+---
+import Icon from './Icon.astro';
+import { orte, kurseNachTag, type OrtId } from '../data/schule';
+interface Props { nur?: (OrtId | null)[]; ueberschrift?: 'h2' | 'h3' }
+const { nur, ueberschrift = 'h3' } = Astro.props;
+const H = ueberschrift;
+const alle = kurseNachTag();
+const gruppen = [
+  ...orte.map((o) => ({ ort: o, kurse: alle.filter((k) => k.ortId === o.id) })),
+  { ort: undefined, kurse: alle.filter((k) => k.ortId === null) },
+].filter((g) => g.kurse.length && (!nur || nur.includes(g.ort?.id ?? null)));
+const osm = (q: string) => `https://www.openstreetmap.org/search?query=${encodeURIComponent(q)}`;
+---
+<div class="kurszeiten">
+  {gruppen.map(({ ort, kurse }) => (
+    <section class="ortkarte" data-stadt={ort?.stadt ?? 'offen'}>
+      <H class="ortkarte__titel">{ort ? ort.name : 'Weitere Gruppe'}</H>
+      {ort?.strasse ? (
+        <p class="ortkarte__adresse">
+          {ort.strasse}, {ort.plz} {ort.ort}
+          {ort.hinweis && <><br /><span class="leise">{ort.hinweis}</span></>}
+          <br /><a href={osm(`${ort.strasse}, ${ort.plz} ${ort.ort}`)} rel="external">
+            <Icon name="ort" /> Auf der Karte ansehen<span class="visually-hidden"> (OpenStreetMap, öffnet externe Seite)</span>
+          </a>
+        </p>
+      ) : !ort ? <p class="ortkarte__adresse leise">Ort auf Anfrage – ruf mich gerne an.</p> : (
+        <p class="ortkarte__adresse leise">Live über Zoom – Zugangsdaten bekommst du nach dem Vorgespräch.</p>
+      )}
+      <ul class="ortkarte__zeiten">
+        {kurse.map((k) => (
+          <li>
+            <span class="zeit__tag">{k.tag}</span>
+            <span class="zeit__uhr"><time>{k.von}</time>–<time>{k.bis}</time> Uhr</span>
+            {(k.titel || k.online) && (
+              <span class="zeit__info">{[k.titel, k.online && 'auch online möglich'].filter(Boolean).join(' · ')}</span>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</div>
+<style>
+  .kurszeiten { display: grid; gap: var(--space-m); grid-template-columns: repeat(auto-fit, minmax(min(21rem, 100%), 1fr)); }
+  .ortkarte {
+    --akzent: var(--smaragd);
+    background: var(--weiss); border-radius: var(--radius); padding: var(--space-m);
+    border: 3px solid var(--akzent); box-shadow: var(--shadow);
+  }
+  .ortkarte[data-stadt='Eckernförde'] { --akzent: var(--magenta); }
+  .ortkarte[data-stadt='Online'] { --akzent: var(--safran); }
+  .ortkarte[data-stadt='offen'] { --akzent: var(--apricot); }
+  .ortkarte__titel { font-size: var(--step-1); color: var(--tinte); }
+  .ortkarte__adresse { margin-top: 0.5rem; }
+  .ortkarte__adresse a { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 2.75rem; }
+  .ortkarte__adresse svg { width: 1.1em; height: 1.1em; }
+  .leise { color: var(--tinte-leise); }
+  .ortkarte__zeiten { list-style: none; padding: 0; margin: var(--space-s) 0 0; display: grid; gap: 0.5rem; }
+  .ortkarte__zeiten li {
+    display: grid; grid-template-columns: 7.5rem 1fr; gap: 0 0.75rem;
+    padding: 0.6rem 0.8rem; border-radius: var(--radius-s);
+    background: color-mix(in oklab, var(--akzent) 14%, var(--weiss));
+  }
+  .zeit__tag { font-family: var(--font-display); font-weight: 700; }
+  .zeit__uhr { font-family: var(--font-display); font-variant-numeric: tabular-nums; font-weight: 600; font-size: 1.08em; }
+  .zeit__info { grid-column: 1 / -1; font-size: var(--step--1); color: var(--tinte-leise); }
+  @media (max-width: 22rem) { .ortkarte__zeiten li { grid-template-columns: 1fr; } }
+</style>

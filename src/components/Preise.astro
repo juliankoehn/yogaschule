@@ -1,0 +1,25 @@
+---
+import type { Preis } from '../data/schule';
+interface Props { liste: Preis[] }
+const { liste } = Astro.props;
+---
+<dl class="preise">
+  {liste.map((p) => (
+    <div class="preis">
+      <dt>{p.bezeichnung}</dt>
+      <dd class="preis__betrag">{p.betrag}</dd>
+      {p.zusatz && <dd class="preis__zusatz">{p.zusatz}</dd>}
+    </div>
+  ))}
+</dl>
+<style>
+  .preise { margin: 0; display: grid; gap: 0; max-width: var(--measure); }
+  .preis {
+    display: grid; grid-template-columns: 1fr auto; gap: 0.2rem var(--space-m);
+    padding-block: 0.9rem; border-bottom: 2px dotted color-mix(in oklab, var(--tinte) 30%, transparent);
+  }
+  dt { font-weight: 700; }
+  dd { margin: 0; }
+  .preis__betrag { font-family: var(--font-display); font-weight: 800; font-size: var(--step-1); color: var(--smaragd); text-align: right; white-space: nowrap; }
+  .preis__zusatz { grid-column: 1 / -1; color: var(--tinte-leise); }
+</style>

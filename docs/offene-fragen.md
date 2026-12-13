@@ -3,9 +3,9 @@
 Beim Übernehmen der alten Seite aufgefallen. Bis zur Klärung steht auf der
 neuen Seite die jeweils markierte Annahme.
 
-1. **Freitagsgruppe:** „Termine und Preise“ sagt Freitag 10:30–12:00 (Präsenz),
-   die Zoom-Seite sagt Freitag 10:00–11:30 (online). Wo findet sie statt, und
-   welche Uhrzeit stimmt? *Annahme: 10:30–12:00, Ort offen, ohne Ortsangabe.*
+1. **Freitagsgruppe:** Sie findet in Eckernförde statt (von Julian bestätigt). In welchem Raum,
+   Ballettschule oder Seminarhaus ImPulse? Und welche Uhrzeit stimmt: 10:30–12:00 („Termine“)
+   oder 10:00–11:30 (Zoom-Seite)? *Annahme: Ballettschule, 10:30–12:00.*
 2. **Mittwoch Eckernförde 16:15–17:45:** Seminarhaus ImPulse (Gasstraße 5) oder
    Ballettschule (Marienthaler Str. 7)? *Annahme: Seminarhaus ImPulse.*
 3. **Monatliche Fußreflexzonen-Vertiefung:** 60 € („Termine und Preise“) oder

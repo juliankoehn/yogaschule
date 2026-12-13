@@ -1,6 +1,71 @@
 ---
 import Base from '../../layouts/Base.astro';
+import SeitenKopf from '../../components/SeitenKopf.astro';
+import Kurszeiten from '../../components/Kurszeiten.astro';
+import Preise from '../../components/Preise.astro';
+import KontaktBand from '../../components/KontaktBand.astro';
+import { preise, seminare, kontakt } from '../../data/schule';
+import bild from '../../assets/fotos/lotus-windlichter.jpg';
 ---
-<Base title="Termine und Preise – Yoga in Rabel bei Kappeln & Eckernförde" description="Kurszeiten und Preise">
-  <h1>Termine und Preise</h1>
+<Base
+  title="Termine und Preise – Yoga in Rabel bei Kappeln & Eckernförde"
+  description="Alle Yogakurse mit Uhrzeiten und Orten in Rabel bei Kappeln, Eckernförde und online. Monatsbeitrag 60 €, die erste Stunde ist eine kostenlose Probestunde."
+>
+  <SeitenKopf
+    h1="Termine und Preise"
+    lead="Fortlaufende Wochengruppen in kleiner Runde. Du kannst jederzeit einsteigen – die erste Stunde ist eine kostenlose Probestunde."
+    bild={bild}
+    bildAlt="Bunte Windlichter in Form von Lotusblüten"
+  />
+  <div class="huelle abschnitte">
+    <section aria-labelledby="kurse">
+      <h2 id="kurse">Kurse auf einen Blick</h2>
+      <p class="einleitung">Die Abendgruppen und die Mittwochvormittagsgruppe in Rabel kannst du auch <a href="/webinare-ueber-zoom-online/">online über Zoom</a> mitmachen.</p>
+      <Kurszeiten />
+    </section>
+
+    <section aria-labelledby="preise" class="prose">
+      <h2 id="preise">Preise</h2>
+      <Preise liste={preise} />
+      <p>Individuelle Angebote und Ermäßigungen sind auf Anfrage möglich. Auf Wunsch kann die Praxis durch vertiefende Gespräche ergänzt werden.</p>
+    </section>
+
+    <section aria-labelledby="anmeldung" class="prose">
+      <h2 id="anmeldung">So meldest du dich an</h2>
+      <p>Bitte ruf mich vorher kurz an unter <a href={kontakt.telefonHref}>{kontakt.telefonAnzeige}</a> oder schreib mir an <a href={`mailto:${kontakt.email}`}>{kontakt.email}</a>. Im Vorgespräch klären wir deine körperlichen und persönlichen Voraussetzungen.</p>
+      <ul>
+        <li>Bitte sprich bestehende Erkrankungen vor der Teilnahme mit mir ab.</li>
+        <li>Jede Teilnehmerin und jeder Teilnehmer achtet auf die eigenen körperlichen Grenzen und handelt eigenverantwortlich.</li>
+        <li>Die Wochengruppen laufen fortlaufend; die Kündigungsfrist beträgt 6 Wochen zum Quartalsende.</li>
+      </ul>
+      <p>Ich arbeite in kleinen Gruppen und gehe individuell auf jeden Menschen ein. Es gibt keinen Leistungsdruck – jeder wird dort abgeholt, wo er gerade steht.</p>
+    </section>
+
+    <section aria-labelledby="einzel" class="prose">
+      <h2 id="einzel">Individuelle Begleitung</h2>
+      <p>Erlebe eine individuell abgestimmte Yoga-Einheit, die Körper, Geist und Seele in Einklang bringt. Aus der Tiefenentspannung begleite ich dich durch achtsames Handauflegen und das bewusste Erspüren der Atembewegung in den verschiedenen Körperübungen. Gemeinsam finden wir Wege zu einem tiefen Loslassen.</p>
+      <h3>Fußreflexzonen-Wellnessmassage</h3>
+      <p>Eine wohltuende Behandlung zur Entspannung: Durch achtsame Berührung werden die Füße als Spiegel des Körpers angesprochen. Sie kann unterstützend zu den Yogaeinheiten oder unabhängig davon gebucht werden. Mehr dazu unter <a href="/ueber-fussreflexzonen/">Fußreflexzonen</a>.</p>
+    </section>
+
+    <section aria-labelledby="seminare" class="prose">
+      <h2 id="seminare">Seminare</h2>
+      <p>Die nächsten Seminartermine erfährst du telefonisch. Ab 3 Interessierten vereinbaren wir gerne einen eigenen Termin.</p>
+      <Preise liste={seminare} />
+      <p>Ich bitte um eine verbindliche Zusage bis 4 Wochen vor Seminarbeginn; für eine verbindliche Anmeldung ist eine Anzahlung erforderlich. Bei einer Absage aus gesundheitlichen Gründen bitte ich um ein ärztliches Attest, ansonsten um Mitteilung bis 14 Tage vor Seminarbeginn. Danach wird aus organisatorischen Gründen die komplette Seminargebühr fällig.</p>
+    </section>
+
+    <aside class="prose hinweis" aria-labelledby="hinweis">
+      <h2 id="hinweis">Wichtiger Hinweis</h2>
+      <p>Die angebotenen Anwendungen dienen ausschließlich der Entspannung und dem allgemeinen Wohlbefinden. Sie sind keine medizinische oder therapeutische Behandlung und ersetzen nicht die Diagnose oder Behandlung durch einen Arzt oder Heilpraktiker. Es werden keine Diagnosen gestellt und keine Heilversprechen gegeben. Bei bestehenden Erkrankungen sprich bitte vorab mit deiner Ärztin oder deinem Arzt.</p>
+    </aside>
+  </div>
+  <KontaktBand />
 </Base>
+<style>
+  .abschnitte { display: grid; gap: var(--space-xl); padding-top: var(--space-l); }
+  .abschnitte h2 { font-size: var(--step-3); color: var(--smaragd); }
+  .einleitung { margin-block: var(--space-s) var(--space-m); max-width: var(--measure); }
+  .hinweis { background: var(--rose); padding: var(--space-m); border-radius: var(--radius); }
+  .hinweis h2 { font-size: var(--step-1); color: var(--tinte); }
+</style>
