@@ -20,7 +20,7 @@ The website of the Yogaschule „Kraft aus der Stille“ of Monika Dia-Schübel.
 
 ## Positioning
 
-A single, very experienced teacher (yoga since 1983, teaching since 1988, Dipl.-Gesundheitspädagogin and trained elder-care nurse, 15 years of inclusion work) who teaches small groups individually, without performance pressure, in her own colourful yoga room in Rabel and in Eckernförde. Featured in the local press for yoga with people over 80.
+Foremost a Diplom-Gesundheitspädagogin — Monika stresses she is different from other yoga teachers: health education (medicine, pathology, psychology, Middendorf breath therapy), trained elder-care nurse, and a single, very experienced teacher (yoga since 1983, teaching since 1988, Dipl.-Gesundheitspädagogin and trained elder-care nurse, 15 years of inclusion work) who teaches small groups individually, without performance pressure, in her own colourful yoga room in Rabel and in Eckernförde. Featured in the local press for yoga with people over 80.
 
 ## Operating Context
 

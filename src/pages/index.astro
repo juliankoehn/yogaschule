@@ -20,18 +20,18 @@ const orte = [
 ---
 <Base
   title="Yoga in Kappeln/Rabel & Eckernförde – sanft, in kleinen Gruppen"
-  description="Sanftes, individuelles Yoga mit Monika Dia-Schübel in Rabel bei Kappeln, Eckernförde und online – seit über 35 Jahren, besonders auch für ältere Menschen. Probestunde kostenlos."
+  description="Sanftes Yoga in Kappeln/Rabel, Eckernförde und online mit Monika Dia-Schübel, Diplom-Gesundheitspädagogin – seit über 35 Jahren. Probestunde kostenlos."
 >
   <section class="held auf-farbe" aria-labelledby="held-titel">
     <div class="huelle held__raster">
       <div class="held__text">
         <h1 id="held-titel">Yoga in Kappeln/Rabel <span class="und">&amp;</span> Eckernförde</h1>
-        <p class="held__lead">Sanftes, individuelles Yoga in kleinen Gruppen – für Menschen jeden Alters und gerade auch im Älterwerden. Seit über {schule.seitJahren} Jahren begleite ich Menschen auf ihrem ganz eigenen Weg.</p>
+        <p class="held__lead">Sanftes, individuelles Yoga in kleinen Gruppen – mit dem Wissen einer Diplom-Gesundheitspädagogin und über {schule.seitJahren} Jahren Erfahrung. Für Menschen jeden Alters und gerade auch im Älterwerden.</p>
         <div class="held__aktion">
           <a class="knopf knopf--safran" href={kontakt.telefonHref}><Icon name="telefon" /><span>Probestunde: <span class="nowrap">{kontakt.telefonAnzeige}</span></span></a>
           <a class="held__zweit" href="/termine-und-preise/">Alle Kurszeiten <Icon name="pfeil" /></a>
         </div>
-        <p class="held__klein">Die erste Stunde ist kostenlos. Monika Dia-Schübel, Yogaschule „{schule.kurzname}“</p>
+        <p class="held__klein">Die erste Stunde ist kostenlos. Monika Dia-Schübel, Diplom-Gesundheitspädagogin und Yogalehrerin</p>
       </div>
       <figure class="held__bild">
         <Picture src={raum} alt="Der Yogaraum in Rabel: Matten und Decken auf Holzboden, ein Wandtuch mit Sonnenmandala, Blumen am Fenster" formats={['avif', 'webp']} widths={[400, 640, 900, 1200]} sizes="(min-width: 60rem) 46vw, 100vw" loading="eager" fetchpriority="high" />
@@ -48,6 +48,20 @@ const orte = [
       <p>Ich bin Monika. Seit über {schule.seitJahren} Jahren begleite ich Menschen mit Yoga und Körperarbeit. Dabei geht es nicht um Leistung oder Perfektion, sondern darum, wieder in Kontakt mit sich selbst zu kommen – den eigenen Körper zu spüren, den Atem wahrzunehmen und innere Ruhe zu finden.</p>
       <p>Mein Unterricht ist individuell ausgerichtet – sanft, achtsam und zugleich lebendig. Ich arbeite in kleinen Gruppen oder im Einzelunterricht, sodass ich auf deine Bedürfnisse eingehen kann.</p>
       <p><a href="/ueber-mich/">Mehr über mich und meinen Weg zum Yoga</a></p>
+    </div>
+  </section>
+
+
+  <section class="anders" aria-labelledby="anders-titel">
+    <div class="huelle">
+      <h2 id="anders-titel">Was meinen Unterricht anders macht</h2>
+      <p class="anders__lead">Ich bin nicht „nur“ Yogalehrerin. Bevor ich Yoga unterrichtet habe, habe ich Menschen gepflegt – und später Gesundheitspädagogik studiert. Dieses Wissen fließt in jede Stunde ein.</p>
+      <dl class="anders__liste">
+        <div><dt>Diplom-Gesundheitspädagogin</dt><dd>Studium mit Medizin, Krankheitslehre, Psychologie und Atemtherapie nach Middendorf. Ich verstehe, was im Körper passiert – und erkläre es auch.</dd></div>
+        <div><dt>Staatlich anerkannte Altenpflegerin</dt><dd>Ich weiß, wie sich der Körper im Älterwerden verändert, und passe jede Übung daran an – bis hin zum Üben auf dem Stuhl.</dd></div>
+        <div><dt>15 Jahre Inklusionsarbeit</dt><dd>In einer Werkstatt für behinderte Menschen habe ich körpertherapeutisch gearbeitet. Bei mir ist jeder willkommen, so wie er ist.</dd></div>
+        <div><dt>Yoga seit 1983</dt><dd>Gelernt bei Johannes Jäger und Gerda Rahlff in der Tradition von Selvarajan Yesudian, unterrichtet seit 1988.</dd></div>
+      </dl>
     </div>
   </section>
 
@@ -132,6 +146,13 @@ const orte = [
     border: 0.5rem solid var(--rose); box-shadow: var(--shadow);
   }
 
+  .anders { background: var(--apricot); padding-block: var(--space-xl); }
+  .anders h2 { font-size: var(--step-3); color: var(--tinte); }
+  .anders__lead { margin-top: var(--space-m); font-size: var(--step-1); max-width: 52ch; }
+  .anders__liste { margin: var(--space-l) 0 0; display: grid; gap: var(--space-m); grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); }
+  .anders__liste > div { background: var(--grund); border-radius: var(--radius); padding: var(--space-m); box-shadow: var(--shadow); }
+  .anders__liste dt { font-family: var(--font-display); font-weight: 700; font-size: var(--step-1); line-height: 1.2; color: var(--smaragd); }
+  .anders__liste dd { margin: 0.5rem 0 0; }
   .aelter { background: var(--rose); padding-block: var(--space-xl); }
   .aelter h2 { color: var(--tinte); }
   .aelter__raster { display: grid; gap: var(--space-l); align-items: start; }
@@ -153,6 +174,7 @@ const orte = [
   .wo__mehr { margin-top: var(--space-m); font-size: var(--step-1); }
 
   .hilft { background: var(--safran); color: var(--tinte); padding-block: var(--space-xl); margin-top: var(--space-xl); }
+  .hilft + :global(.kontaktband) { margin-top: 0; }
   .hilft h2 { font-size: var(--step-3); }
   .hilft__liste { list-style: none; padding: 0; margin: var(--space-l) 0 0; display: grid; gap: var(--space-m); grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); }
   .hilft__liste li { font-family: var(--font-display); font-weight: 700; font-size: var(--step-2); line-height: 1.2; padding-top: var(--space-s); border-top: 4px solid var(--tinte); }

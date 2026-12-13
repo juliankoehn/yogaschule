@@ -1,0 +1,101 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { DIST, LEGACY_PATHS, allPages, html } from './helpers.mjs';
+
+const SITE = 'https://yoga-kappeln-eckernfoerde.de';
+const REDIRECTS = ['/webinare-ueber-zoom-online/yoga-online/'];
+const seiten = allPages().filter((p) => !REDIRECTS.includes(p));
+const attr = (s, re) => s.match(re)?.[1];
+const decode = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+
+test('Title 30–65 Zeichen, Description 70–160 Zeichen', () => {
+  for (const p of seiten) {
+    const s = html(p);
+    const t = decode(attr(s, /<title>([^<]*)<\/title>/) ?? '');
+    const d = decode(attr(s, /<meta name="description" content="([^"]*)"/) ?? '');
+    assert.ok(t.length >= 30 && t.length <= 65, `${p} title ${t.length}: ${t}`);
+    assert.ok(d.length >= 70 && d.length <= 160, `${p} description ${d.length}`);
+  }
+});
+
+test('Canonical zeigt auf die eigene URL', () => {
+  for (const p of seiten) assert.equal(attr(html(p), /<link rel="canonical" href="([^"]*)"/), SITE + p, p);
+});
+
+test('Open-Graph-Titel, -Bild und -URL vorhanden', () => {
+  for (const p of seiten) {
+    const s = html(p);
+    assert.match(s, /<meta property="og:title" content="[^"]+"/, p);
+    assert.match(s, /<meta property="og:image" content="https:\/\/[^"]+"/, p);
+    assert.match(s, /<meta property="og:url" content="[^"]+"/, p);
+  }
+});
+
+test('jedes Bild hat einen sprechenden Alt-Text', () => {
+  for (const p of seiten) {
+    for (const [tag] of html(p).matchAll(/<img\b[^>]*>/g)) {
+      const alt = attr(tag, /alt="([^"]*)"/);
+      assert.ok(alt !== undefined, `${p}: img ohne alt`);
+      if (alt === '') continue; // decorative, allowed only with aria-hidden parent — none expected
+      assert.doesNotMatch(alt, /\.(jpe?g|png|webp|avif)$/i, `${p}: alt ist Dateiname`);
+    }
+    assert.doesNotMatch(html(p), /<img\b(?![^>]*alt=)[^>]*>/, `${p}: img ohne alt-Attribut`);
+  }
+});
+
+test('alle JSON-LD-Blöcke sind gültiges JSON', () => {
+  for (const p of seiten) {
+    for (const [, json] of html(p).matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+      assert.doesNotThrow(() => JSON.parse(json), p);
+    }
+  }
+});
+
+test('Startseite beschreibt das Yogastudio als LocalBusiness', () => {
+  const blocks = [...html('/').matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+  const graph = blocks.flatMap((b) => b['@graph'] ?? [b]);
+  const studio = graph.find((n) => [].concat(n['@type']).includes('YogaStudio'));
+  assert.ok(studio, 'YogaStudio fehlt');
+  assert.equal(studio.telephone, '+49 4642 965668');
+  assert.equal(studio.address.postalCode, '24376');
+  assert.ok(studio.areaServed.some((a) => (a.name ?? a) === 'Eckernförde'));
+});
+
+test('Unterseiten haben BreadcrumbList', () => {
+  for (const p of seiten.filter((x) => x !== '/')) assert.match(html(p), /"BreadcrumbList"/, p);
+});
+
+test('Telefonlinks international, E-Mail als mailto', () => {
+  for (const p of seiten) {
+    const s = html(p);
+    for (const [, href] of s.matchAll(/href="(tel:[^"]*)"/g)) assert.match(href, /^tel:\+49\d+$/, p);
+    assert.doesNotMatch(s, /href="schuebel\.monika@gmail\.com"/, `${p}: Mail ohne mailto`);
+  }
+});
+
+test('Sitemap enthält alle Legacy-Pfade außer der Weiterleitung', () => {
+  const xml = readFileSync(join(DIST, 'sitemap-0.xml'), 'utf8');
+  for (const p of LEGACY_PATHS.filter((x) => !REDIRECTS.includes(x))) assert.ok(xml.includes(`<loc>${SITE}${p}</loc>`), p);
+  assert.ok(!xml.includes('/yoga-online/'));
+});
+
+test('robots.txt verweist auf die Sitemap', () => {
+  assert.match(readFileSync(join(DIST, 'robots.txt'), 'utf8'), /Sitemap: https:\/\/yoga-kappeln-eckernfoerde\.de\/sitemap-index\.xml/);
+});
+
+test('_redirects leitet alte Sitemaps und yoga-online per 301 um', () => {
+  const r = readFileSync(join(DIST, '_redirects'), 'utf8');
+  assert.match(r, /^\/sitemap\.xml\s+\/sitemap-index\.xml\s+301$/m);
+  assert.match(r, /^\/sitemap_index\.xml\s+\/sitemap-index\.xml\s+301$/m);
+  assert.match(r, /^\/webinare-ueber-zoom-online\/yoga-online\/?\s+\/webinare-ueber-zoom-online\/\s+301$/m);
+});
+
+test('keine externen Ressourcen beim Laden', () => {
+  for (const p of seiten) {
+    const s = html(p);
+    assert.doesNotMatch(s, /<(link|script|img)\b[^>]*(href|src)="https?:\/\/(?!yoga-kappeln-eckernfoerde\.de)[^"]*"[^>]*>/, `${p}: externe Ressource`);
+  }
+  assert.ok(existsSync(join(DIST, 'robots.txt')));
+});

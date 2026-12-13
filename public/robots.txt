@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yoga-kappeln-eckernfoerde.de/sitemap-index.xml

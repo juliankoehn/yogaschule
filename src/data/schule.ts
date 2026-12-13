@@ -107,6 +107,6 @@ export const presse: Presseartikel[] = [
     quelle: 'Eckernförder Zeitung / shz.de',
     datum: '2025-10-22',
     url: 'https://www.shz.de/lokales/eckernfoerde/artikel/yoga-in-eckernfoerde-darum-sind-senioren-auch-noch-im-alter-fit-49424678',
-    teaser: 'Die Zeitung hat meine Seniorengruppe in Eckernförde besucht – Teilnehmende über 80 erzählen, warum Yoga ihnen im Alltag hilft.',
+    teaser: 'Die Zeitung hat meine Seniorengruppe in Eckernförde besucht – eine 80-jährige Teilnehmerin erzählt, warum Yoga ihr im Alltag hilft.',
   },
 ];

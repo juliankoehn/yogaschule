@@ -17,7 +17,7 @@ const { Content } = await render(seite);
 const d = seite.data;
 const rechtlich = ['/impressum/', '/datenschutz/'].includes(d.path);
 ---
-<Base title={d.title} description={d.description}>
+<Base title={d.title} description={d.description} bild={d.bild} krumen={[...d.breadcrumb, { name: d.h1, path: d.path }]}>
   <SeitenKopf h1={d.h1} lead={d.lead} bild={d.bild} bildAlt={d.bildAlt} breadcrumb={d.breadcrumb} />
   <article class="huelle inhalt">
     <div class="prose"><Content /></div>

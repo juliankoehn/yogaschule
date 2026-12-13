@@ -3,7 +3,7 @@ path: /ueber-mich/
 title: Über mich – Monika Dia-Schübel, Yogalehrerin seit 1988
 description: Monika Dia-Schübel begleitet Menschen seit über 35 Jahren mit Yoga – Diplom-Gesundheitspädagogin und Yogalehrerin in Rabel bei Kappeln und Eckernförde.
 h1: Über mich
-lead: Ich begleite Menschen seit über 35 Jahren durch Yoga – achtsam, individuell und mit einem tiefen Verständnis für Körper, Seele und Lebensgeschichte.
+lead: Ich bin Diplom-Gesundheitspädagogin, Altenpflegerin und Yogalehrerin – und begleite Menschen seit über 35 Jahren achtsam und individuell durch Yoga.
 bild: ../../assets/fotos/monika-portrait.jpg
 bildAlt: Porträt von Monika Dia-Schübel, lächelnd, mit lockigem Haar
 ---

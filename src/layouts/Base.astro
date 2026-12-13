@@ -1,12 +1,27 @@
 ---
 import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { SITE, breadcrumbLd, personLd, websiteLd, yogaStudioLd, type Krume } from '../lib/jsonld';
+import standardBild from '../assets/fotos/yogaraum-rabel-matten.jpg';
+
 interface Props {
   title: string;
   description: string;
+  bild?: ImageMetadata;
+  /** trail below the home page, current page last; omit on the home page */
+  krumen?: Krume[];
 }
-const { title, description } = Astro.props;
+const { title, description, bild, krumen } = Astro.props;
+const pfad = Astro.url.pathname;
+const canonical = SITE + pfad;
+const og = await getImage({ src: bild ?? standardBild, width: 1200, format: 'jpg', quality: 80 });
+const ogUrl = new URL(og.src, SITE).href;
+const studioBild = new URL((await getImage({ src: standardBild, width: 1200, format: 'jpg' })).src, SITE).href;
+const graph = [websiteLd(), yogaStudioLd(studioBild), personLd(), ...(krumen?.length ? [breadcrumbLd(krumen)] : [])];
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
 ---
 <!doctype html>
 <html lang="de">
@@ -16,7 +31,20 @@ const { title, description } = Astro.props;
     <meta name="theme-color" content="#0d5a4b" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <slot name="head" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content={pfad === '/' ? 'website' : 'article'} />
+    <meta property="og:locale" content="de_DE" />
+    <meta property="og:site_name" content="Yogaschule „Kraft aus der Stille“" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="geo.region" content="DE-SH" />
+    <meta name="geo.placename" content="Rabel bei Kappeln" />
+    <script type="application/ld+json" set:html={jsonLd} />
   </head>
   <body>
     <a class="sprunglink" href="#inhalt">Zum Inhalt springen</a>
@@ -31,6 +59,8 @@ const { title, description } = Astro.props;
       }
       .sprunglink:focus { top: 1rem; }
       main:focus { outline: none; }
+      main { padding-bottom: var(--space-xl); }
+      main:has(> .kontaktband:last-child) { padding-bottom: 0; }
     </style>
   </body>
 </html>
