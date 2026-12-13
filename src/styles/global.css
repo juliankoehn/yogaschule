@@ -2,6 +2,15 @@
 @import '@fontsource-variable/baloo-2';
 @import './tokens.css';
 
+/* Atkinson's zero is slashed and has no alternate; digits come from Baloo 2 instead */
+@font-face {
+  font-family: 'Ziffern';
+  src: url('../assets/fonts/ziffern-baloo-2.woff2') format('woff2-variations');
+  font-weight: 400 800;
+  font-display: swap;
+  unicode-range: U+0030-0039;
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 
 html {

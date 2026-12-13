@@ -1,157 +1,83 @@
 ---
 path: /datenschutz/
 title: Datenschutzerklärung – Yogaschule „Kraft aus der Stille“
-description: Datenschutz der Yogaschule „Kraft aus der Stille“ in Rabel – diese Website setzt keine Cookies und kein Tracking ein. Hinweise zu Kontakt und Zoom-Treffen.
+description: Datenschutz der Yogaschule „Kraft aus der Stille“ in Rabel – keine Cookies, kein Tracking. Hinweise zu Hosting, Kontakt, Kursen und Zoom-Treffen.
 h1: Datenschutzerklärung
 ---
 
-**Datenschutzerklärung**
+Mit dieser Datenschutzerklärung informieren wir Sie darüber, welche personenbezogenen Daten wir verarbeiten, wenn Sie diese Website besuchen, mit uns Kontakt aufnehmen oder an unseren Kursen teilnehmen, und welche Rechte Sie haben. Begriffe wie „personenbezogene Daten“ oder „Verarbeitung“ verwenden wir im Sinne von Art. 4 der Datenschutz-Grundverordnung (DSGVO).
 
-Diese Datenschutzerklärung klärt Sie über die Art, den Umfang und Zweck der Verarbeitung von personenbezogenen Daten (nachfolgend kurz „Daten“). Im Hinblick auf die verwendeten Begrifflichkeiten, wie z.B. „Verarbeitung“ oder „Verantwortlicher“ verweisen wir auf die Definitionen im Art. 4 der Datenschutzgrundverordnung (DSGVO).  
-## Datenschutz auf einen Blick
+## 1. Verantwortliche
 
-### Allgemeine Hinweise
+Monika Dia-Schübel\
+Yogaschule „Kraft aus der Stille“\
+Dorfstraße 4, 24376 Rabel, Deutschland\
+Telefon: [04642 965668](tel:+494642965668)\
+E-Mail: [schuebel.monika@gmail.com](mailto:schuebel.monika@gmail.com)
 
-Die folgenden Hinweise geben einen einfachen Überblick darüber, was mit Ihren personenbezogenen Daten passiert, wenn Sie unsere Website besuchen. Personenbezogene Daten sind alle Daten, mit denen Sie persönlich identifiziert werden können. Ausführliche Informationen zum Thema Datenschutz entnehmen Sie unserer unter diesem Text aufgeführten Datenschutzerklärung.
+## 2. Externer Datenschutzbeauftragter
 
-## Allgemeine Hinweise und Pflichtinformationen
+Kopexa GmbH\
+Data Privacy Office\
+Schauenburgerstraße 116, 24118 Kiel, Deutschland\
+E-Mail: [dataprivacy@kopexa.com](mailto:dataprivacy@kopexa.com)\
+Web: [kopexa.com](https://kopexa.com)
 
-### Datenschutz
+Sie können sich mit allen Fragen zum Datenschutz und zur Ausübung Ihrer Rechte direkt an den Datenschutzbeauftragten wenden.
 
-Die Betreiber dieser Seiten nehmen den Schutz Ihrer persönlichen Daten sehr ernst. Wir behandeln Ihre personenbezogenen Daten vertraulich und entsprechend der Datenschutzgrundverordnung und des neuen Bundesdatenschutzgesetzes.
+## 3. Keine Cookies, kein Tracking
 
-Wenn Sie diese Website benutzen, werden verschiedene personenbezogene Daten erhoben. Personenbezogene Daten sind Daten, mit denen Sie persönlich identifiziert werden können. Die vorliegende Datenschutzerklärung erläutert, welche Daten wir erheben und wofür wir sie nutzen. Sie erläutert auch, wie und zu welchem Zweck das geschieht.
+Diese Website setzt keine Cookies, verwendet keine Analyse- oder Tracking-Werkzeuge und lädt keine Inhalte von anderen Anbietern nach. Schriften und Bilder liegen auf demselben Server wie die Website. Links zu anderen Websites (zum Beispiel OpenStreetMap, Zoom oder einem Zeitungsartikel) führen erst dann zu einer Verbindung mit dem jeweiligen Anbieter, wenn Sie sie anklicken.
 
-Wir weisen darauf hin, dass die Datenübertragung im Internet (z.B. bei der Kommunikation per E-Mail) Sicherheitslücken aufweisen kann. Ein lückenloser Schutz der Daten vor dem Zugriff durch Dritte ist nicht möglich.
+## 4. Hosting und Server-Logfiles
 
-### Hinweis zur verantwortlichen Stelle
+Diese Website wird bei Netlify gehostet: Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, USA. Beim Aufruf einer Seite verarbeitet Netlify technisch notwendige Daten, die Ihr Browser übermittelt, insbesondere IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, übertragene Datenmenge, Browsertyp und Betriebssystem. Das ist nötig, um die Website auszuliefern und sie vor Angriffen zu schützen.
 
-Die verantwortliche Stelle für die Datenverarbeitung auf dieser Website ist:
+Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse liegt in einer sicheren und zuverlässigen Bereitstellung der Website. Mit Netlify besteht ein Vertrag über die Auftragsverarbeitung nach Art. 28 DSGVO. Netlify, Inc. ist nach dem EU-US Data Privacy Framework zertifiziert; die Übermittlung in die USA stützt sich auf den Angemessenheitsbeschluss der EU-Kommission vom 10. Juli 2023 (Art. 45 DSGVO). Wie lange Netlify die Logdaten speichert, beschreibt Netlify in seiner [Datenschutzerklärung](https://www.netlify.com/privacy/).
 
-**Verantwortlicher**
+## 5. Kontakt per E-Mail und Telefon
 
-Monika Dia-Schübel
+Wenn Sie uns per E-Mail oder Telefon kontaktieren, verarbeiten wir Ihre Angaben (zum Beispiel Name, Telefonnummer, E-Mail-Adresse und Ihr Anliegen), um Ihre Anfrage zu beantworten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn Ihre Anfrage auf eine Kursteilnahme oder einen Termin zielt, sonst Art. 6 Abs. 1 lit. f DSGVO (Beantwortung Ihrer Anfrage). Wir löschen die Daten, wenn sie dafür nicht mehr gebraucht werden, sofern keine gesetzlichen Aufbewahrungspflichten bestehen.
 
-Dorfstraße 4
+Für E-Mails nutzen wir Gmail von Google (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland). Dabei kann es zu einer Übermittlung in die USA kommen; Google LLC ist nach dem EU-US Data Privacy Framework zertifiziert.
 
-24376 Rabel Deutschland
+## 6. Teilnahme an Kursen, Einzelstunden und Seminaren
 
-schuebel.monika@gmail.com
+Für die Anmeldung und Durchführung von Kursen verarbeiten wir Ihre Kontaktdaten, die gebuchten Termine und Zahlungsinformationen (Art. 6 Abs. 1 lit. b DSGVO). Rechnungs- und Zahlungsunterlagen bewahren wir so lange auf, wie es das Steuer- und Handelsrecht vorschreibt (Art. 6 Abs. 1 lit. c DSGVO).
 
- Verantwortliche Stelle ist die natürliche oder juristische Person, die allein oder gemeinsam mit anderen über die Zwecke und Mittel der Verarbeitung von personenbezogenen Daten (z.B. Namen, E-Mail-Adressen o. Ä.) entscheidet.
+Damit die Übungen zu Ihnen passen, können Sie uns freiwillig von Beschwerden oder Erkrankungen erzählen. Das sind Gesundheitsdaten im Sinne von Art. 9 DSGVO. Wir verarbeiten sie nur mit Ihrer Einwilligung (Art. 9 Abs. 2 lit. a DSGVO), nur für die Gestaltung Ihres Unterrichts und geben sie nicht weiter. Sie können die Einwilligung jederzeit widerrufen.
 
-**Arten der verarbeiteten Daten:**
+## 7. Online-Kurse über Zoom
 
-– Bestandsdaten (z.B., Namen, Adressen).  
-– Kontaktdaten (z.B., E-Mail, Telefonnummern).  
-– Inhaltsdaten (z.B., Texteingaben, Fotografien, Videos).  
-– Nutzungsdaten (z.B., besuchte Webseiten, Interesse an Inhalten, Zugriffszeiten).  
-– Meta-/Kommunikationsdaten (z.B., Geräte-Informationen, IP-Adressen).
+Für Online-Kurse und Einzeltermine nutzen wir Zoom, einen Dienst der Zoom Communications, Inc., 55 Almaden Boulevard, Suite 600, San Jose, CA 95113, USA. Dabei werden verarbeitet: Ihr angezeigter Name, gegebenenfalls Ihre E-Mail-Adresse, Meeting-Daten (Zeitpunkt, Dauer, IP-Adresse, Geräteinformationen) sowie Bild und Ton, solange Kamera und Mikrofon eingeschaltet sind. Kamera und Mikrofon können Sie jederzeit selbst ausschalten. Wir zeichnen Kurse nicht auf.
 
-Kontaktaufnahme Bei der Kontaktaufnahme mit uns per E-Mail werden Ihre Angaben nur zur Bearbeitung der Anfrage sowie für den Fall gespeichert, dass Anschlussfragen entstehen. Sie werden nicht an Dritte weitergegeben.
+Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, weil Zoom für die Durchführung des gebuchten Online-Kurses nötig ist. Mit Zoom besteht ein Vertrag über die Auftragsverarbeitung. Zoom ist nach dem EU-US Data Privacy Framework zertifiziert; die Übermittlung in die USA stützt sich auf den Angemessenheitsbeschluss der EU-Kommission (Art. 45 DSGVO). Wenn Sie die Website von Zoom aufrufen oder die Zoom-App herunterladen, ist Zoom selbst verantwortlich; Hinweise dazu finden Sie in der [Datenschutzerklärung von Zoom](https://explore.zoom.us/de/privacy/).
 
-### Widerruf Ihrer Einwilligung zur Datenverarbeitung
+## 8. Ihre Rechte
 
-Viele Datenverarbeitungsvorgänge sind nur mit Ihrer ausdrücklichen Einwilligung möglich. Sie können eine bereits erteilte Einwilligung jederzeit widerrufen. Dazu reicht eine formlose Mitteilung per E-Mail an uns. Die Rechtmäßigkeit der bis zum Widerruf erfolgten Datenverarbeitung bleibt vom Widerruf unberührt.
+Sie haben das Recht auf
 
-### Beschwerderecht bei der zuständigen Aufsichtsbehörde
+- Auskunft über Ihre gespeicherten Daten (Art. 15 DSGVO),
+- Berichtigung unrichtiger Daten (Art. 16 DSGVO),
+- Löschung (Art. 17 DSGVO),
+- Einschränkung der Verarbeitung (Art. 18 DSGVO),
+- Datenübertragbarkeit (Art. 20 DSGVO) und
+- Widerruf einer erteilten Einwilligung mit Wirkung für die Zukunft (Art. 7 Abs. 3 DSGVO).
 
-Im Falle datenschutzrechtlicher Verstöße steht dem Betroffenen ein Beschwerderecht bei der zuständigen Aufsichtsbehörde zu. Zuständige Aufsichtsbehörde in datenschutzrechtlichen Fragen ist der Landesdatenschutzbeauftragte des Bundeslandes, der Landesdatenschutzbeauftragter des Landes Schleswig-Holstein bzw. das Unabhängnige Landeszentrum für Datenschutz Schleswig-Holstein (ULD).
+**Widerspruchsrecht (Art. 21 DSGVO):** Soweit wir Daten auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO verarbeiten, können Sie aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit widersprechen. Wir verarbeiten die Daten dann nicht mehr, es sei denn, es gibt zwingende schutzwürdige Gründe, die Ihre Interessen überwiegen, oder die Verarbeitung dient der Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen.
 
-### Recht auf Datenübertragbarkeit
+Eine formlose Nachricht an uns oder an den Datenschutzbeauftragten genügt.
 
-Sie haben das Recht, Daten, die wir auf Grundlage Ihrer Einwilligung oder in Erfüllung eines Vertrags automatisiert verarbeiten, an sich oder an einen Dritten in einem gängigen, maschinenlesbaren Format aushändigen zu lassen. Sofern Sie die direkte Übertragung der Daten an einen anderen Verantwortlichen verlangen, erfolgt dies nur, soweit es technisch machbar ist.
+## 9. Beschwerderecht
 
-### SSL-Verschlüsselung
+Sie können sich bei einer Datenschutz-Aufsichtsbehörde beschweren. Für uns zuständig ist:
 
-Diese Seite nutzt aus Sicherheitsgründen und zum Schutz der Übertragung vertraulicher Inhalte, wie zum Beispiel Bestellungen oder Anfragen, die Sie an uns als Seitenbetreiber senden, eine SSL-Verschlüsselung. Eine verschlüsselte Verbindung erkennen Sie daran, dass die Adresszeile des Browsers von “http://” auf “https://” wechselt und an dem Schloss-Symbol in Ihrer Browserzeile.
+Unabhängiges Landeszentrum für Datenschutz Schleswig-Holstein (ULD)\
+Holstenstraße 98, 24103 Kiel\
+[datenschutzzentrum.de](https://www.datenschutzzentrum.de)
 
-Wenn die SSL-Verschlüsselung aktiviert ist, können die Daten, die Sie an uns übermitteln, nicht von Dritten mitgelesen werden.
+## 10. Pflicht zur Bereitstellung, automatisierte Entscheidungen
 
-### Auskunft, Sperrung, Löschung
+Sie sind nicht verpflichtet, uns Daten zu geben. Ohne Kontaktdaten können wir Ihre Anfrage oder Anmeldung aber nicht bearbeiten. Eine automatisierte Entscheidungsfindung einschließlich Profiling (Art. 22 DSGVO) findet nicht statt.
 
-Sie haben im Rahmen der geltenden gesetzlichen Bestimmungen jederzeit das Recht auf unentgeltliche Auskunft über Ihre gespeicherten personenbezogenen Daten, deren Herkunft und Empfänger und den Zweck der Datenverarbeitung und ggf. ein Recht auf Berichtigung, Sperrung oder Löschung dieser Daten. Hierzu sowie zu weiteren Fragen zum Thema personenbezogene Daten können Sie sich jederzeit unter der im Impressum angegebenen Adresse an uns wenden.
-
-## Datenerfassung auf dieser Website
-
-### Keine Cookies, kein Tracking
-
-Diese Website verwendet keine Cookies, keine Analyse- oder Tracking-Werkzeuge und lädt keine Inhalte von Drittanbietern (Schriften und Bilder liegen auf dem eigenen Server). Kartenlinks öffnen OpenStreetMap erst, wenn Sie sie anklicken.
-
-### Hosting und Server-Logfiles
-
-Diese Website wird bei **[HOSTER EINTRAGEN]** gehostet. Beim Aufruf der Seiten erfasst der Hoster automatisch Informationen in Server-Logfiles, die Ihr Browser übermittelt (z. B. IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Browsertyp). Diese Daten dienen ausschließlich dem sicheren und stabilen Betrieb der Website und werden nach kurzer Zeit gelöscht. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO.
-
-## Haftung und Urheberrecht
-
-### 1\. Warnhinweis zu Inhalten
-
-Die kostenlosen und frei zugänglichen Inhalte dieser Webseite wurden mit größtmöglicher Sorgfalt erstellt. Der Anbieter dieser Webseite übernimmt jedoch keine Gewähr für die Richtigkeit und Aktualität der bereitgestellten kostenlosen und frei zugänglichen journalistischen Ratgeber und Nachrichten. Namentlich gekennzeichnete Beiträge geben die Meinung des jeweiligen Autors und nicht immer die Meinung des Anbieters wieder. Allein durch den Aufruf der kostenlosen und frei zugänglichen Inhalte kommt keinerlei Vertragsverhältnis zwischen dem Nutzer und dem Anbieter zustande, insoweit fehlt es am Rechtsbindungswillen des Anbieters.
-
-### 2\. Externe Links
-
-Diese Website enthält Verknüpfungen zu Websites Dritter („externe Links“). Diese Websites unterliegen der Haftung der jeweiligen Betreiber. Der Anbieter hat bei der erstmaligen Verknüpfung der externen Links die fremden Inhalte daraufhin überprüft, ob etwaige Rechtsverstöße bestehen. Zu dem Zeitpunkt waren keine Rechtsverstöße ersichtlich. Der Anbieter hat keinerlei Einfluss auf die aktuelle und zukünftige Gestaltung und auf die Inhalte der verknüpften Seiten. Das Setzen von externen Links bedeutet nicht, dass sich der Anbieter die hinter dem Verweis oder Link liegenden Inhalte zu Eigen macht. Eine ständige Kontrolle der externen Links ist für den Anbieter ohne konkrete Hinweise auf Rechtsverstöße nicht zumutbar. Bei Kenntnis von Rechtsverstößen werden jedoch derartige externe Links unverzüglich gelöscht.
-
-### 3\. Urheber- und Leistungsschutzrechte
-
-Die auf dieser Website veröffentlichten Inhalte unterliegen dem deutschen Urheber- und Leistungsschutzrecht. Jede vom deutschen Urheber- und Leistungsschutzrecht nicht zugelassene Verwertung bedarf der vorherigen schriftlichen Zustimmung des Anbieters oder jeweiligen Rechteinhabers. Dies gilt insbesondere für Vervielfältigung, Bearbeitung, Übersetzung, Einspeicherung, Verarbeitung bzw. Wiedergabe von Inhalten in Datenbanken oder anderen elektronischen Medien und Systemen. Inhalte und Rechte Dritter sind dabei als solche gekennzeichnet. Die unerlaubte Vervielfältigung oder Weitergabe einzelner Inhalte oder kompletter Seiten ist nicht gestattet und strafbar. Lediglich die Herstellung von Kopien und Downloads für den persönlichen, privaten und nicht kommerziellen Gebrauch ist erlaubt.
-
-Die Darstellung dieser Website in fremden Frames ist nur mit schriftlicher Erlaubnis zulässig.
-
-### 4\. Besondere Nutzungsbedingungen
-
-Soweit besondere Bedingungen für einzelne Nutzungen dieser Website von den vorgenannten Nummern 1. bis 4. abweichen, wird an entsprechender Stelle ausdrücklich darauf hingewiesen. In diesem Falle gelten im jeweiligen Einzelfall die besonderen Nutzungsbedingungen.
-
-Quelle: [Disclaimer Muster von JuraForum.de](https://www.juraforum.de/disclaimer_muster/).
-
-## Datenschutzhinweise für Online-Meetings, Telefonkonferenzen und Webinare via „Zoom“ der Yogaschule Monika Dia-Schübel
-
-Wir möchten Sie nachfolgend über die Verarbeitung personenbezogener Daten im Zusammenhang mit der Nutzung von **„Zoom“** informieren.
-
-### Zweck der Verarbeitung
-
-Wir nutzen das Tool „Zoom“, um Telefonkonferenzen, Online-Meetings, Videokonferenzen und/oder Webinare durchzuführen (nachfolgend: „Online-Meetings“). „Zoom“ ist ein Service der Zoom Video Communications, Inc., die ihren Sitz in den USA hat.
-
-### Verantwortlicher
-
-**Verantwortlicher** für Datenverarbeitung, die im unmittelbaren Zusammenhang mit der Durchführung von „Online-Meetings“ steht, ist die Yogaschule Monika Dia-Schübel
-
-**Hinweis:** Soweit Sie die Internetseite von „Zoom“ aufrufen, ist der Anbieter von „Zoom“ für die Datenverarbeitung verantwortlich. Ein Aufruf der Internetseite ist für die Nutzung von „Zoom“ jedoch nur erforderlich, um sich die Software für die Nutzung von „Zoom“ herunterzuladen.
-
-Sie können „Zoom“ auch nutzen, wenn Sie die jeweilige Meeting-ID und ggf. weitere Zugangsdaten zum Meeting direkt in der „Zoom“-App eingeben.
-
-Wenn Sie die „Zoom“-App nicht nutzen wollen oder können, dann sind die Basisfunktionen auch über eine Browser-Version nutzbar, die Sie ebenfalls auf der Website von „Zoom“ finden.
-
-### Welche Daten werden verarbeitet?
-
-Bei der Nutzung von „Zoom“ werden verschiedene Datenarten verarbeitet. Der Umfang der Daten hängt dabei auch davon ab, welche Daten Sie vor bzw. bei der Teilnahme an einem „Online-Meeting“ machen.
-
-Folgende personenbezogene Daten sind Gegenstand der Verarbeitung:
-
-**Angaben zum Benutzer:** Vorname, Nachname, Telefon (optional), E-Mail-Adresse, Passwort (wenn „Single-Sign-On“ nicht verwendet wird), Profilbild (optional),
-
-Abteilung (optional)
-
-**Meeting-Metadaten:** Thema, Beschreibung (optional), Teilnehmer-IP-Adressen, Geräte-/Hardware-Informationen
-
-**Bei Aufzeichnungen (optional):** MP4-Datei aller Video-, Audio- und Präsentationsaufnahmen, M4A-Datei aller Audioaufnahmen, Textdatei des Online-Meeting-Chats.
-
-**Bei Einwahl mit dem Telefon:** Angabe zur eingehenden und ausgehenden Rufnummer, Ländername, Start- und Endzeit. Ggf. können weitere Verbindungsdaten wie z.B. die IP-Adresse des Geräts gespeichert werden.
-
-**Text-, Audio- und Videodaten:** Sie haben ggf. die Möglichkeit, in einem „Online-Meeting“ die Chat-, Fragen- oder Umfragenfunktionen zu nutzen. Insoweit werden die von Ihnen gemachten Texteingaben verarbeitet, um diese im „Online-Meeting“ anzuzeigen und ggf. zu protokollieren. Um die Anzeige von Video und die Wiedergabe von Audio zu ermöglichen, werden entsprechend während der Dauer des Meetings die Daten vom Mikrofon Ihres Endgeräts sowie von einer etwaigen Videokamera des Endgeräts verarbeitet. Sie können die Kamera oder das Mikrofon jederzeit selbst über die „Zoom“-Applikationen abschalten bzw. stummstellen.
-
-Um an einem „Online-Meeting“ teilzunehmen bzw. den „Meeting-Raum“ zu betreten, müssen Sie zumindest Angaben zu Ihrem Namen machen.
-
-### Umfang der Verarbeitung
-
-Wir verwenden „Zoom“, um „Online-Meetings“ durchzuführen. Wenn wir „Online-Meetings“ aufzeichnen wollen, werden wir Ihnen das im Vorwege transparent mitteilen und – soweit erforderlich – um eine Zustimmung bitten. Die Tatsache der Aufzeichnung wird Ihnen zudem in der „Zoom“-App angezeigt.
-
-Wenn es für die Zwecke der Protokollierung von Ergebnissen eines Online-Meetings erforderlich ist, werden wir die Chatinhalte protokollieren. Das wird jedoch in der Regel nicht der Fall sein.
-
-Im Falle von Webinaren können wir für Zwecke der Aufzeichnung und Nachbereitung von Webinaren auch die gestellten Fragen von Webinar-Teilnehmenden verarbeiten.
-
-Wenn Sie bei „Zoom“ als Benutzer registriert sind, dann können Berichte über „Online-Meetings“ (Meeting-Metadaten, Daten zur Telefoneinwahl, Fragen und Antworten in Webinaren, Umfragefunktion in Webinaren) bis zu einem Monat bei „Zoom“ gespeichert werden.
-
-Die in „Online-Meeting“-Tools wie „Zoom” bestehende Möglichkeit einer softwareseitigen „Aufmerksamkeitsüberwachung“ („Aufmerksamkeitstracking“) ist **deaktiviert.**
-
-Eine automatisierte Entscheidungsfindung i.S.d. Art. 22 DSGVO kommt nicht zum Einsatz.
+Stand: Dezember 2026

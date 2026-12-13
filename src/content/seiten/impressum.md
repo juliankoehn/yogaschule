@@ -5,20 +5,33 @@ description: Impressum der Yogaschule „Kraft aus der Stille“, Monika Dia-Sch
 h1: Impressum
 ---
 
+## Angaben gemäß § 5 DDG
+
+Monika Dia-Schübel\
 Yogaschule „Kraft aus der Stille“\
 Dorfstraße 4\
-24376 Rabel
+24376 Rabel\
+Deutschland
+
+## Kontakt
 
 Telefon: [04642 965668](tel:+494642965668)\
 E-Mail: [schuebel.monika@gmail.com](mailto:schuebel.monika@gmail.com)
 
-**Vertreten durch:**\
-Dipl.-Päd. Monika Dia-Schübel
+## Berufsbezeichnung
 
-**Verantwortlich i. S. d. § 18 MStV:**\
-Dipl.-Päd. Monika Dia-Schübel\
+Diplom-Pädagogin (Gesundheitspädagogik), Yogalehrerin
+
+## Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV
+
+Monika Dia-Schübel\
 Dorfstraße 4\
 24376 Rabel
 
-**Bildrechte:**
+## Datenschutz
+
+Hinweise zum Umgang mit personenbezogenen Daten und zur externen Datenschutzbeauftragten finden Sie in der [Datenschutzerklärung](/datenschutz/).
+
+## Bildnachweis
+
 Eigene Bilder sowie lizenzfreie Bilder von Pixabay und Pexels.

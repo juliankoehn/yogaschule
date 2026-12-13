@@ -40,9 +40,12 @@ Startseite, Ortsseite und „Termine und Preise“ gleichzeitig richtig.
 
 ## Deploy
 
-Der Ordner `dist/` ist die fertige Seite. `public/_redirects` wird von Netlify
-und Cloudflare Pages verstanden. Den Hoster danach in der Datenschutzerklärung
-eintragen (`src/content/seiten/datenschutz.md`, Abschnitt „Hosting“).
+Gehostet wird bei Netlify (`netlify.toml`). `public/_redirects` enthält die 301-Weiterleitungen.
+
+```bash
+pnpm build && pnpm test && pnpm test:launch
+npx netlify-cli deploy --prod --dir dist
+```
 
 ## Offene Fragen
 

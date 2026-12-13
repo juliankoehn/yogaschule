@@ -39,3 +39,11 @@ Eckernförde das einzige Studio mit zertifizierten Präventionskursen weg. Als
 Diplom-Gesundheitspädagogin mit Yogaausbildung könntest du bei der Zentralen
 Prüfstelle Prävention (ZPP) prüfen lassen, ob ein Kurs (z. B. „Yoga im Älterwerden“)
 zertifiziert werden kann. Erst wenn das bestätigt ist, kommt es auf die Website.
+
+## 12. Impressum und Datenschutz (Stand 13.12.2026)
+
+- **USt-ID:** Hast du eine Umsatzsteuer-Identifikationsnummer? Dann muss sie ins Impressum.
+- **Bildnachweis:** Sind noch Fotos von Pixabay/Pexels auf der Seite (Rose, Lotusblüte, Windlichter)? Wenn alle Fotos deine eigenen sind, streichen wir die Zeile.
+- **Datenschutzbeauftragter:** Kopexa GmbH ist als externer Datenschutzbeauftragter eingetragen. Die Benennung bitte schriftlich festhalten und dem ULD melden (Art. 37 Abs. 7 DSGVO).
+- **Auftragsverarbeitung:** Für Netlify gilt der AV-Vertrag über die Nutzungsbedingungen; für Zoom bitte im Zoom-Konto prüfen, dass der Data Processing Addendum akzeptiert ist.
+- **Recht:** Die neue Datenschutzerklärung einmal gegen einen Generator (z. B. Datenschutz-Generator.de) oder anwaltlich prüfen lassen.

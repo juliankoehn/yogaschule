@@ -17,7 +17,7 @@
   --fokus-hell: #ffffff;
 
   --font-display: 'Baloo 2 Variable', 'Baloo 2', ui-rounded, system-ui, sans-serif;
-  --font-text: 'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+  --font-text: 'Ziffern', 'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif;
 
   /* fluid type, base never below 18px */
   --step--1: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
