@@ -1,7 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { kurse } from '../src/data/schule.ts';
-import { allPages, html } from './helpers.mjs';
+import { allPages, html, DIST } from './helpers.mjs';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 const seiten = allPages().filter((p) => !p.includes('/yoga-online/'));
 const sichtbar = (s) => s
@@ -184,4 +186,30 @@ test('Fußreflexzonen: einheitliche Begriffe, kein Spiegel-Versprechen, allgemei
 
 test('Über Yoga: Philosophie und gemeinsame Reflexion', () => {
   assert.match(sichtbar(html('/ueber-yoga/')), /philosophische Gespräche und gemeinsame Reflexion/);
+});
+
+// all CSS of a page: inline <style> plus linked stylesheets
+const cssVon = (p) => {
+  const h = html(p);
+  const inline = [...h.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]);
+  const linked = [...h.matchAll(/<link[^>]+href="(\/[^"]+\.css)"/g)].map((m) => readFileSync(join(DIST, m[1]), 'utf8'));
+  return [...inline, ...linked].join('\n');
+};
+const ohneNoPreference = (css) => {
+  const re = /@media\s*\(prefers-reduced-motion:\s*no-preference\)/;
+  for (let i = css.search(re); i >= 0; i = css.search(re)) {
+    let j = css.indexOf('{', i), tiefe = 0;
+    for (; j < css.length; j++) { if (css[j] === '{') tiefe++; else if (css[j] === '}' && --tiefe === 0) break; }
+    css = css.slice(0, i) + css.slice(j + 1);
+  }
+  return css;
+};
+
+test('Seitenwechsel blenden über, aber nur ohne „Bewegung reduzieren“; der Kopf bleibt stehen', () => {
+  for (const p of ['/', '/termine-und-preise/', '/ueber-mich/']) {
+    const css = cssVon(p);
+    assert.match(css, /@view-transition\s*\{\s*navigation:\s*auto/, `${p}: keine View Transition`);
+    assert.doesNotMatch(ohneNoPreference(css), /@view-transition/, `${p}: View Transition auch bei reduce`);
+    assert.match(css, /\.kopf\s*\{[^}]*view-transition-name:\s*kopf/, `${p}: Kopf nicht benannt`);
+  }
 });

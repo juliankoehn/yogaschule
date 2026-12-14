@@ -22,7 +22,13 @@ html {
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
+  /* gentle cross-fade between pages, browser-native, no JS */
+  @view-transition { navigation: auto; }
+  ::view-transition-group(root) { animation-duration: 200ms; }
 }
+
+/* the header stays put while the content changes */
+.kopf { view-transition-name: kopf; }
 
 body {
   margin: 0;
