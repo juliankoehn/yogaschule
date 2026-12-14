@@ -229,3 +229,7 @@ test('Gruppen werden nach Tempo beschrieben, nie nach Alter', async () => {
   assert.ok(notizen.length >= 3);
   for (const n of notizen) assert.doesNotMatch(n, /älter|jünger|alt\b|jung/i, n);
 });
+
+test('Impressum nennt, wer die Website gebaut hat', () => {
+  assert.match(html('/impressum/'), /href="https:\/\/julian\.pro\/?"/);
+});

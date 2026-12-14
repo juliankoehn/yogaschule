@@ -34,4 +34,8 @@ Hinweise zum Umgang mit personenbezogenen Daten und zur externen Datenschutzbeau
 
 ## Bildnachweis
 
-Eigene Bilder sowie lizenzfreie Bilder von Pixabay und Pexels.
+Eigene Bilder sowie lizenzfreie Bilder von Pixabay und Pexels. Einige eigene Fotos wurden mit Unterstützung künstlicher Intelligenz bearbeitet.
+
+## Website
+
+Gestaltung und Umsetzung: [Julian Köhn](https://julian.pro/)
