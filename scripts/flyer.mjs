@@ -195,7 +195,6 @@ li::before { content: ''; position: absolute; left: 0; top: 1.9mm; width: 2.1mm;
       <p><span>Probestunde</span><span>kostenlos</span></p>
       <p><span>Wochengruppe</span><span>${preis('Monatsbeitrag')} im Monat</span></p>
       <p><span>Einzelstunde in der Gruppe</span><span>${preis('Einzelstunde')}</span></p>
-      <p class="klein">Kündigung 6 Wochen zum Quartalsende. Ermäßigung auf Anfrage.</p>
     </div>
   </div>
 </section>
