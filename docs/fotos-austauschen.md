@@ -9,8 +9,8 @@ Eckernförde, gegebenenfalls Online-Unterricht.
 
 | Stelle | Datei jetzt | Neu gewünscht |
 |---|---|---|
-| „Mein Unterricht“, Titelbild | `yogaraum-rabel-sofa.jpg` | aktuelles Unterrichtsfoto (Gruppe übt, Rabel) |
-| Kappeln/Rabel, Bild neben „Mein Yogaraum“ | `yogaraum-rabel-sofa.jpg` | der Yogaraum in Rabel mit Matten, heute |
+| „Mein Unterricht“, Titelbild | `monika-baumhaltung-yogaraum.jpg` (Sofa ersetzt 12/2026) | aktuelles Unterrichtsfoto (Gruppe übt, Rabel) |
+| Kappeln/Rabel, Bild neben „Mein Yogaraum“ | `yogaraum-rabel-matten.jpg` (Sofa ersetzt 12/2026) | erledigt |
 | Eckernförde, Titelbild | `monika-baumhaltung-yogaraum.jpg` | Tanzschule Böhmer oder ImPulse, aktueller Raum |
 | Startseite, „Was meinen Unterricht anders macht“ | `monika-nieby.jpg` | erledigt für „Über mich“ und Flyer (`monika-portrait.jpg`, neu 12/2026); Startseite noch offen |
 | Online-Seiten | `yogaraum-rabel-abendlicht.jpg`, `lotus-windlichter.jpg` | Online-Unterricht: Monika vor Laptop/Kamera im Yogaraum |

@@ -4,8 +4,8 @@ title: Mein Unterricht – Yoga in Kappeln/Rabel & Eckernförde
 description: Fortlaufende Yogagruppen, Einzelstunden und Seminare in Rabel bei Kappeln und Eckernförde – für Einsteiger, Fortgeschrittene, Ältere und Menschen mit Handicap.
 h1: Mein Unterricht
 lead: Ich arbeite nicht mit festgelegten Übungsfolgen, sondern begleite Prozesse. Die Stunde entwickelt sich aus dem Atem, dem Körper und dem Moment heraus.
-bild: ../../assets/fotos/yogaraum-rabel-sofa.jpg
-bildAlt: Gemütliche Ecke im Yogaraum Rabel mit rosa-gelbem Sofa unter einem Wandtuch mit Sonnenmotiv
+bild: ../../assets/fotos/monika-baumhaltung-yogaraum.jpg
+bildAlt: Monika Dia-Schübel in der Baumhaltung in einem hellen Übungsraum mit roten Matten
 ---
 
 Fortlaufende Gruppen und Wochenendseminare gibt es in der [Yogaschule in Rabel bei Kappeln](/yoga-kappeln/) und in [Eckernförde](/yoga-eckernfoerde/). Wenn du nicht persönlich kommen kannst, kannst du auch [online teilnehmen](/webinare-ueber-zoom-online/) – ruf mich einfach an. Ich arbeite auch online nur in kleinen, vertrauten Gruppen und biete Einzelarbeit für den persönlichen Bedarf an.
@@ -27,7 +27,7 @@ Mein Unterricht setzt seinen Schwerpunkt auf die individuelle Entwicklung der ei
 
 Nach Bedarf biete ich persönliche Beratung zu Gesundheit, Krankheitsprophylaxe, dem täglichen Miteinander und vielen anderen Themen. Ich lege Wert auf eine tiefgreifende Verbindung von Theorie und Praxis.
 
-![Monika Dia-Schübel in der Baumhaltung im Übungsraum](../../assets/fotos/monika-baumhaltung-yogaraum.jpg)
+![Monika Dia-Schübel im Drehsitz auf einer Matte, neben ihr eine Buddha-Figur](../../assets/fotos/monika-drehsitz.jpg)
 
 In den Yogagruppen werden traditionelle Methoden kombiniert, um alle Seiten des Wesens – die körperliche, emotionale, mentale und spirituelle Ebene – harmonisch zu entwickeln. Wir beginnen mit einfachen Techniken und Übungen, die mit der Zeit komplexer und anspruchsvoller werden.
 
