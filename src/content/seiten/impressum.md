@@ -20,7 +20,7 @@ E-Mail: [schuebel.monika@gmail.com](mailto:schuebel.monika@gmail.com)
 
 ## Berufsbezeichnung
 
-Diplom-Pädagogin (Gesundheitspädagogik), Yogalehrerin
+Diplom-Gesundheitspädagogin, Yogalehrerin
 
 ## Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV
 

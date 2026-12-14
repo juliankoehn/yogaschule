@@ -68,3 +68,9 @@ test('Fußreflexzonen-Seite verspricht nichts Kostenloses und nennt den Massagep
   assert.doesNotMatch(t, /Probestunde|kostenlos/i);
   assert.match(t, /Wellnessmassage[^.]*60 €/);
 });
+
+test('Titel überall Diplom-Gesundheitspädagogin, Zusatzstudium genannt', () => {
+  for (const p of ['/', '/ueber-mich/', '/impressum/', '/yoga-eckernfoerde/senioren/']) assert.doesNotMatch(html(p), /Diplom-Pädagogin|Diplom in Gesundheitspädagogik/, p);
+  assert.match(html('/impressum/'), /Diplom-Gesundheitspädagogin/);
+  assert.match(html('/ueber-mich/'), /Zusatzstudium Gesundheitspädagogik/);
+});

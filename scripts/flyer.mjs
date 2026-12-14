@@ -127,7 +127,7 @@ li::before { content: ''; position: absolute; left: 0; top: 1.9mm; width: 2.1mm;
 <section class="seite aussen">
   <div class="p o1">
     <h2>Was meinen Unterricht anders macht</h2>
-    <p>Yoga habe ich über Jahre bei meinen Lehrern gelernt und im Studium der Gesundheitspädagogik wissenschaftlich vertieft.</p>
+    <p>Nach einem schweren Autounfall 1983 habe ich zum Yoga gefunden – es hat mein Leben neu ausgerichtet. Seither lerne ich bei meinen Lehrern und habe es im Studium wissenschaftlich vertieft.</p>
     <dl>
       <dt>Yoga seit 1983, Lehrerin seit 1988</dt><dd>Gelernt bei Johannes Jäger und Gerda Rahlff, einer Schülerin von Selvarajan Yesudian. Über ${schule.seitJahren} Jahre Unterricht, u. a. an Volkshochschulen und in der Rehaklinik Damp.</dd>
       <dt>Diplom-Gesundheitspädagogin</dt><dd>Mit Yoga und Atemtherapie nach Middendorf im Studium. Ich verstehe, was im Körper passiert – und erkläre es auch.</dd>
@@ -173,7 +173,7 @@ li::before { content: ''; position: absolute; left: 0; top: 1.9mm; width: 2.1mm;
     <ul>
       <li>Wir üben liegend, sitzend oder stehend, so wie es für dich heute passt.</li>
       <li>Atem- und Entspannungsübungen gehören in jede Stunde.</li>
-      <li>Es spielt keine Rolle, ob du dich unbeweglich fühlst. Du brauchst keine Vorkenntnisse.</li>
+      <li>Kein Power-Yoga, keine Akrobatik: Es spielt keine Rolle, ob du dich unbeweglich fühlst. Du brauchst keine Vorkenntnisse.</li>
     </ul>
     <div class="bild"></div>
   </div>

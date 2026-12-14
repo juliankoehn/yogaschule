@@ -38,7 +38,7 @@ Seit 1988 unterrichte ich mit zunehmender Erfahrung und Ausbildung – zunächst
 
 - **Yoga seit 1983:** gelernt bei Johannes Jäger an der Neusser Yogaschule und von 1984 bis 1987 bei Gerda Rahlff auf Fehmarn, in der Tradition von Selvarajan Yesudian
 - **Yogalehrerin seit 1988:** unter anderem an Volkshochschulen, in Frauenzentren und in der Rehaklinik Damp, seit 2002 in meiner eigenen Yogaschule
-- **Diplom in Gesundheitspädagogik (2000):** Studium u. a. mit Medizin, Krankheitslehre, Psychologie, Yoga und Atemtherapie nach Middendorf; Diplomarbeit über Körperarbeit und Yoga mit Frauen
+- **Diplom-Gesundheitspädagogin (2000):** Studium der Erziehungswissenschaften mit Zusatzstudium Gesundheitspädagogik (vier Semester), u. a. mit Medizin, Krankheitslehre, Psychologie, Yoga und Atemtherapie nach Middendorf; Diplomarbeit über Körperarbeit und Yoga mit Frauen
 - **Staatlich anerkannte Altenpflegerin**
 - **15 Jahre körpertherapeutische Arbeit** mit Menschen mit Handicap in einer Werkstatt für behinderte Menschen
 - Systemische, konstruktivistische Erwachsenenbildnerin
@@ -56,7 +56,7 @@ Seit 1988 unterrichte ich mit zunehmender Erfahrung und Ausbildung – zunächst
 
 Im Erstberuf bin ich staatlich anerkannte Altenpflegerin und war jahrelang als Gewerkschafterin gegen den bis heute bestehenden Pflegenotstand engagiert. In dieser Zeit engagierte ich mich für Zukunftswerkstätten nach Robert Jungk, dessen pädagogisches System der Kreativitätsforschung und Projektarbeit ich bis heute brillant finde und immer wieder gerne gestalte.
 
-1991 habe ich ein erziehungswissenschaftliches Studium begonnen, das ich 2000 mit dem Diplom in Gesundheitspädagogik abgeschlossen habe. Meine Diplomarbeit habe ich über Körperarbeit, insbesondere Yoga mit Frauen, geschrieben – im historischen Kontext der Frau mit der Entwicklung der Industriegesellschaft seit dem Mittelalter.
+1991 habe ich ein erziehungswissenschaftliches Studium begonnen, das ich mit einem Zusatzstudium in Gesundheitspädagogik 2000 als Diplom-Gesundheitspädagogin abgeschlossen habe. Meine Diplomarbeit habe ich über Körperarbeit, insbesondere Yoga mit Frauen, geschrieben – im historischen Kontext der Frau mit der Entwicklung der Industriegesellschaft seit dem Mittelalter.
 
 Meine Studienschwerpunkte waren:
 

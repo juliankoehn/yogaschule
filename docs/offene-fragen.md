@@ -66,7 +66,9 @@ Unterricht seit 1988 u. a. an der VHS und in der Rehaklinik Damp), dann das Dipl
 Yoga und Middendorf im Studium und deiner Diplomarbeit über Yoga. Ein Zertifikat oder eine
 Stundenzahl steht nirgends, weil wir dazu nichts belegt haben. Bitte beantworte:
 
-1. **Genauer Titel auf der Urkunde:** „Diplom-Gesundheitspädagogin“ oder „Diplom-Pädagogin“
+1. *Beantwortet 14.12.2026:* Titel ist „Diplom-Gesundheitspädagogin“ (Erziehungswissenschaften mit
+   Zusatzstudium Gesundheitspädagogik, 4 Semester). Yoga seit 1983, Lehrerin seit 1988 – bestätigt.
+   Offen bleibt nur: an welcher Hochschule? (Alte Frage:) **Genauer Titel auf der Urkunde:** „Diplom-Gesundheitspädagogin“ oder „Diplom-Pädagogin“
    mit Studienrichtung Gesundheitspädagogik? Das Impressum sagt „Diplom-Pädagogin
    (Gesundheitspädagogik)“, der Rest der Seite „Diplom-Gesundheitspädagogin“. Ein
    akademischer Grad muss genau so geführt werden, wie er verliehen wurde – bitte die
