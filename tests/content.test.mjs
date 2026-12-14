@@ -74,3 +74,8 @@ test('Titel überall Diplom-Gesundheitspädagogin, Zusatzstudium genannt', () =>
   assert.match(html('/impressum/'), /Diplom-Gesundheitspädagogin/);
   assert.match(html('/ueber-mich/'), /Zusatzstudium Gesundheitspädagogik/);
 });
+
+test('Gerda Rahlff steht als Ausbilderin vorn', () => {
+  assert.match(html('/'), /Ausgebildet von Gerda Rahlff/);
+  assert.match(html('/ueber-mich/'), /Yogaausbildung bei Gerda Rahlff/);
+});

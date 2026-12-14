@@ -129,7 +129,7 @@ li::before { content: ''; position: absolute; left: 0; top: 1.9mm; width: 2.1mm;
     <h2>Was meinen Unterricht anders macht</h2>
     <p>Nach einem schweren Autounfall 1983 habe ich zum Yoga gefunden – es hat mein Leben neu ausgerichtet. Seither lerne ich bei meinen Lehrern und habe es im Studium wissenschaftlich vertieft.</p>
     <dl>
-      <dt>Yoga seit 1983, Lehrerin seit 1988</dt><dd>Gelernt bei Johannes Jäger und Gerda Rahlff, einer Schülerin von Selvarajan Yesudian. Über ${schule.seitJahren} Jahre Unterricht, u. a. an Volkshochschulen und in der Rehaklinik Damp.</dd>
+      <dt>Yoga seit 1983, Lehrerin seit 1988</dt><dd>Ausgebildet von Gerda Rahlff, einer Schülerin von Selvarajan Yesudian. Über ${schule.seitJahren} Jahre Unterricht, u. a. an Volkshochschulen und in der Rehaklinik Damp.</dd>
       <dt>Diplom-Gesundheitspädagogin</dt><dd>Mit Yoga und Atemtherapie nach Middendorf im Studium. Ich verstehe, was im Körper passiert – und erkläre es auch.</dd>
       <dt>Staatlich anerkannte Altenpflegerin</dt><dd>Ich weiß, wie sich der Körper im Älterwerden verändert, und passe jede Übung daran an.</dd>
     </dl>

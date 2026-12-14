@@ -30,13 +30,13 @@ Meine Arbeit richtet sich besonders an Menschen, die sich in ihrem Körper wiede
 
 Im Jahr 1983 fand ich durch einen schweren Autounfall und ein abgebrochenes Tanzpädagogikstudium den Weg an die Neusser Yogaschule von Johannes Jäger und erlebte dort eine völlige Neuzentrierung meines Lebens. Der sehr spirituell vermittelte Hatha-Yoga von Johannes Jäger gab mir einen neuen Blick auf Krankheit und Schmerz und half mir dabei, mein Leben zunehmend im Gleichgewicht zu gestalten.
 
-1984 wurde ich Schülerin der bekannten Lehrerin Gerda Rahlff auf Fehmarn, die in direkter Tradition als Schülerin von Selvarajan Yesudian unterrichtete. 1985 zog ich nach Schleswig-Holstein und blieb ihre Schülerin, bis sie 1987 im Kreise ihrer Yogaschüler verstarb.
+Meine Yogaausbildung habe ich ab 1984 bei der bekannten Lehrerin Gerda Rahlff auf Fehmarn gemacht. Sie war meine Meisterin und unterrichtete in direkter Tradition als Schülerin von Selvarajan Yesudian. 1985 zog ich nach Schleswig-Holstein und blieb ihre Schülerin, bis sie 1987 im Kreise ihrer Yogaschüler verstarb.
 
 Seit 1988 unterrichte ich mit zunehmender Erfahrung und Ausbildung – zunächst nebenberuflich drei bis vier Yogagruppen wöchentlich für Frauenzentren, die Rehaklinik in Damp und Volkshochschulen.
 
 ## Ausbildung und Beruf
 
-- **Yoga seit 1983:** gelernt bei Johannes Jäger an der Neusser Yogaschule und von 1984 bis 1987 bei Gerda Rahlff auf Fehmarn, in der Tradition von Selvarajan Yesudian
+- **Yogaausbildung bei Gerda Rahlff (1984–1987):** auf Fehmarn, in direkter Tradition von Selvarajan Yesudian; erste Schritte 1983 bei Johannes Jäger an der Neusser Yogaschule
 - **Yogalehrerin seit 1988:** unter anderem an Volkshochschulen, in Frauenzentren und in der Rehaklinik Damp, seit 2002 in meiner eigenen Yogaschule
 - **Diplom-Gesundheitspädagogin (2000):** Studium der Erziehungswissenschaften mit Zusatzstudium Gesundheitspädagogik (vier Semester), u. a. mit Medizin, Krankheitslehre, Psychologie, Yoga und Atemtherapie nach Middendorf; Diplomarbeit über Körperarbeit und Yoga mit Frauen
 - **Staatlich anerkannte Altenpflegerin**
