@@ -1,7 +1,7 @@
 ---
 path: /ueber-yoga/yoga-im-aelterwerden/
 title: Yoga im Älterwerden – Senioren-Yoga in Eckernförde & Rabel
-description: Sanftes Yoga für Senior:innen in Eckernförde und Rabel bei Kappeln – im Liegen, Sitzen oder Stehen, in deinem Tempo. Für Beweglichkeit und Gelassenheit.
+description: Sanftes Yoga für Senioren in Eckernförde und Rabel bei Kappeln – im Liegen, Sitzen oder Stehen, in deinem Tempo. Für Beweglichkeit und Gelassenheit.
 h1: Yoga im Älterwerden
 lead: Im Älterwerden haben wir Zeit, die Dinge bewusster wahrzunehmen – und Yoga hilft, diese Lebensphase mit Leichtigkeit und Gleichmut zu gestalten.
 bild: ../../assets/fotos/monika-seitdehnung.jpg
@@ -29,7 +29,7 @@ Durch ein gezieltes Yogatraining können wir die Veränderungsprozesse wahrnehme
 - Wir üben liegend, sitzend oder stehend – so, wie es für dich passt.
 - Die Übungen können sanft, langsam, meditativ oder auch dynamisch sein – so, wie unser eigener Zustand es ermöglicht.
 
-## Yoga für aktive Senior:innen
+## Yoga für aktive Senioren
 
 Die Seniorengruppen treffen sich dienstags und freitags vormittags in der Tanzschule Michele Böhmer in Eckernförde; die Dienstagsgruppe ist die ältere. Zeiten und Anfahrt stehen unten. Dienstags abends übt außerdem in [Rabel](/yoga-kappeln/) eine Gruppe, in der die meisten ab 45 sind – auch online.
 

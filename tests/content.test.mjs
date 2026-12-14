@@ -30,19 +30,43 @@ test('Uhrzeiten stehen nur in <time>-Elementen aus den Kursdaten', () => {
   }
 });
 
-test('Online-Kachel der Startseite zeigt alle online möglichen Gruppen mit Namen', () => {
-  const s = html('/');
-  const karte = s.match(/<li class="wo__ort"[^>]*data-stadt="Online"[\s\S]*?<\/li>\s*<\/ul>\s*<\/li>/)?.[0] ?? '';
-  for (const k of kurse.filter((k) => k.online || k.ortId === 'online')) {
-    assert.match(karte, new RegExp(`${k.tag}</span>[\\s\\S]*?<time[^>]*>${k.von}</time>`), `${k.tag} ${k.von} fehlt in der Online-Kachel`);
+test('Wochenplan der Startseite: jede Gruppe einmal, nach Tag, mit Ort; Rabel-Gruppen „auch online“', () => {
+  const plan = html('/').match(/<ol class="plan"[\s\S]*?<\/ol>/)?.[0] ?? '';
+  assert.ok(plan, 'Wochenplan fehlt');
+  assert.doesNotMatch(html('/'), /class="wo__ort"/, 'alte Ortskarten noch da');
+  const zeilen = [...plan.matchAll(/<li class="plan__kurs"[\s\S]*?<\/li>/g)].map((m) => m[0]);
+  assert.equal(zeilen.length, kurse.length, 'jede Gruppe genau einmal');
+  for (const k of kurse) {
+    const z = zeilen.find((z) => new RegExp(`<time[^>]*>${k.von}</time>`).test(z) && z.includes(`data-tag="${k.tag}"`));
+    assert.ok(z, `${k.tag} ${k.von} fehlt`);
+    assert.equal(/auch online/.test(z), Boolean(k.online), `${k.tag} ${k.von}: auch-online-Hinweis`);
   }
-  assert.match(karte, /Stuhl/, 'Titel der Stuhl-Gruppe fehlt');
-  assert.doesNotMatch(sichtbar(s), /Abendgruppen in Rabel kannst du auch online/);
+  assert.match(sichtbar(plan), /Tanzschule/, 'Eckernförder Gruppen nennen ihren Raum');
+  assert.match(sichtbar(plan), /ImPulse/);
 });
 
-test('Senior:innen-Gruppe ist in der Eckernförde-Kachel benannt', () => {
-  const karte = html('/').match(/data-stadt="Eckernförde"[\s\S]*?<\/ul>/)?.[0] ?? '';
-  assert.match(karte, /Senior:innen/);
+test('kein Gender-Doppelpunkt bei Senioren', () => {
+  for (const p of seiten) assert.doesNotMatch(sichtbar(html(p)), /Senior:in/, p);
+});
+
+test('Startseite: Probestunde nicht im Kleingedruckten, Monatsbeitrag genannt, Unfall 1983 erzählt', () => {
+  const s = html('/');
+  assert.match(s, /<p class="held__gratis"[^>]*>[^<]*erste Stunde ist kostenlos/);
+  assert.doesNotMatch(s, /<p class="held__klein"[^>]*>[^<]*kostenlos/);
+  assert.match(sichtbar(s), /60 € im Monat/);
+  assert.match(sichtbar(s), /1983[\s\S]{0,80}Autounfall/);
+});
+
+test('Bewegung nur bei prefers-reduced-motion: no-preference', () => {
+  let css = [...html('/').matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n');
+  // drop every no-preference block (balanced braces), then nothing animated may remain
+  for (let i = css.search(/@media\s*\(prefers-reduced-motion:\s*no-preference\)/); i >= 0; i = css.search(/@media\s*\(prefers-reduced-motion:\s*no-preference\)/)) {
+    let j = css.indexOf('{', i), tiefe = 0;
+    for (; j < css.length; j++) { if (css[j] === '{') tiefe++; else if (css[j] === '}' && --tiefe === 0) break; }
+    css = css.slice(0, i) + css.slice(j + 1);
+  }
+  assert.doesNotMatch(css, /animation-timeline|animation:\s*weg/);
+  assert.match(html('/'), /animation-timeline/, 'Zeitleiste ist animiert');
 });
 
 test('Impressum: Name und Straße der verantwortlichen Person auf eigenen Zeilen', () => {
@@ -76,6 +100,6 @@ test('Titel überall Diplom-Gesundheitspädagogin, Zusatzstudium genannt', () =>
 });
 
 test('Gerda Rahlff steht als Ausbilderin vorn', () => {
-  assert.match(html('/'), /Ausgebildet von Gerda Rahlff/);
+  assert.match(sichtbar(html('/')), /Ausbildung bei Gerda Rahlff/);
   assert.match(html('/ueber-mich/'), /Yogaausbildung bei Gerda Rahlff/);
 });

@@ -49,6 +49,7 @@ h1 { font-size: var(--step-4); font-weight: 800; letter-spacing: -0.015em; }
 h2 { font-size: var(--step-3); }
 h3 { font-size: var(--step-2); }
 p { margin: 0; text-wrap: pretty; }
+li, dd, figcaption { text-wrap: pretty; }
 
 img, svg { max-width: 100%; height: auto; }
 

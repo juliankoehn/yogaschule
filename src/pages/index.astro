@@ -5,19 +5,45 @@ import Mosaik from '../components/Mosaik.astro';
 import Icon from '../components/Icon.astro';
 import Presse from '../components/Presse.astro';
 import KontaktBand from '../components/KontaktBand.astro';
-import { kontakt, schule, kurseNachTag, ortVon, onlineKurse, tageAdverb, type Kurs } from '../data/schule';
+import { kontakt, schule, kurseNachTag, ortVon, preise, TAGE, type Kurs } from '../data/schule';
 import raum from '../assets/fotos/yogaraum-rabel-matten.jpg';
 import monika from '../assets/fotos/monika-seitdehnung.jpg';
 import senioren from '../assets/fotos/monika-drehsitz.jpg';
+import portrait from '../assets/fotos/monika-nieby.jpg';
 
+const monatsbeitrag = preise.find((p) => p.bezeichnung === 'Monatsbeitrag')?.betrag;
 const kurse = kurseNachTag();
-const stadtKurse = (stadt: string): Kurs[] => (stadt === 'Online' ? onlineKurse() : kurse.filter((k) => ortVon(k.ortId)?.stadt === stadt));
-const info = (k: Kurs, stadt: string) => (stadt === 'Online' && k.ortId !== 'online' ? `Gruppe aus ${ortVon(k.ortId)?.ort}` : k.titel);
-const praesenzOnline = kurse.filter((k) => k.online);
-const orte = [
-  { stadt: 'Rabel', titel: 'Kappeln/Rabel', href: '/yoga-kappeln/', zusatz: 'Im eigenen Yogaraum, 3 km hinter Kappeln' },
-  { stadt: 'Eckernförde', titel: 'Eckernförde', href: '/yoga-eckernfoerde/', zusatz: 'Tanzschule Michele Böhmer & Seminarhaus ImPulse' },
-  { stadt: 'Online', titel: 'Online', href: '/webinare-ueber-zoom-online/', zusatz: 'Live über Zoom, mit Hilfe bei der Technik' },
+const plan = TAGE.map((tag) => ({ tag, kurse: kurse.filter((k) => k.tag === tag) })).filter((t) => t.kurse.length);
+
+// colour key per place: emerald = Rabel, magenta = Eckernförde, saffron = online
+const farbe = (k: Kurs) => (k.ortId === 'rabel' ? 'rabel' : k.ortId === 'online' ? 'online' : 'eck');
+const ortText = (k: Kurs) => ({
+  rabel: 'Rabel, im Yogaraum',
+  'eckernfoerde-tanzschule': 'Eckernförde, Tanzschule Böhmer',
+  'eckernfoerde-impulse': 'Eckernförde, Seminarhaus ImPulse',
+  online: 'Online über Zoom',
+} as Record<string, string>)[k.ortId ?? ''] ?? 'Ort auf Anfrage';
+// two glass pieces with a slanted seam, like one tile of her lotus lamps
+const KACHEL: Record<string, [string, string]> = {
+  rabel: ['M3 2 21 4 21.5 11 2.5 13Z', 'M2.5 13 21.5 11 22 21 2 20Z'],
+  eck: ['M2 4 20 2 21 12 3 10Z', 'M3 10 21 12 22 19 4 22Z'],
+  online: ['M4 2 22 3 21 13 3 11Z', 'M3 11 21 13 20 22 2 19Z'],
+};
+const adresse = (id: Parameters<typeof ortVon>[0]) => { const o = ortVon(id); return o ? `${o.strasse}, ${o.plz} ${o.ort}` : ''; };
+const ortsliste = [
+  { f: 'rabel', name: 'Kappeln/Rabel', raum: 'Mein Yogaraum', adresse: adresse('rabel'), hinweis: ortVon('rabel')?.hinweis, href: '/yoga-kappeln/' },
+  { f: 'eck', name: 'Eckernförde', raum: 'Tanzschule Michele Böhmer', adresse: adresse('eckernfoerde-tanzschule'), hinweis: ortVon('eckernfoerde-tanzschule')?.hinweis, href: '/yoga-eckernfoerde/' },
+  { f: 'eck', name: 'Eckernförde', raum: 'Seminarhaus ImPulse', adresse: adresse('eckernfoerde-impulse'), href: '/yoga-eckernfoerde/' },
+  { f: 'online', name: 'Online', raum: 'Live über Zoom', hinweis: 'Ich helfe dir gern bei der Technik.', href: '/webinare-ueber-zoom-online/' },
+];
+
+const weg = [
+  { jahr: '1983', text: 'Nach einem schweren Autounfall komme ich zum Yoga, an die Neusser Yogaschule von Johannes Jäger. Es richtet mein Leben neu aus – und zeigt mir, wie viel ein behutsamer Umgang mit dem eigenen Körper ausmacht.' },
+  { jahr: '1984', text: 'Ausbildung bei Gerda Rahlff auf Fehmarn, einer Schülerin von Selvarajan Yesudian. Sie bleibt meine Lehrerin bis zu ihrem Tod 1987.' },
+  { jahr: '1988', text: 'Meine ersten eigenen Gruppen: an Volkshochschulen, in Frauenzentren und in der Rehaklinik Damp.' },
+  { jahr: '2000', text: 'Diplom-Gesundheitspädagogin, mit Medizin, Krankheitslehre, Psychologie und Atemtherapie nach Middendorf; meine Diplomarbeit habe ich über Yoga geschrieben. Darum erkläre ich dir, was im Körper passiert und warum eine Übung guttut.' },
+  { jahr: '2002', text: 'Meine eigene Yogaschule in Rabel, mit dem Yogaraum, in dem ich bis heute unterrichte.' },
+  { jahr: 'Dazu', text: 'Ich bin staatlich anerkannte Altenpflegerin und habe 15 Jahre körpertherapeutisch mit Menschen mit Handicap gearbeitet. Ich weiß, wie sich der Körper im Älterwerden verändert. Bei mir ist jeder willkommen, so wie er ist.' },
 ];
 ---
 <Base
@@ -28,12 +54,13 @@ const orte = [
     <div class="huelle held__raster">
       <div class="held__text">
         <h1 id="held-titel">Yoga in Kappeln/Rabel <span class="und">&amp;</span> Eckernförde</h1>
-        <p class="held__lead">Sanftes, individuelles Yoga in kleinen Gruppen – mit dem Wissen einer Diplom-Gesundheitspädagogin und über {schule.seitJahren} Jahren Erfahrung. Für Menschen jeden Alters und gerade auch im Älterwerden.</p>
+        <p class="held__lead">Sanftes Yoga in kleinen Gruppen, ohne Leistungsdruck – von einer Diplom-Gesundheitspädagogin, die seit 1988 unterrichtet. Für jedes Alter und gerade auch, wenn du älter wirst.</p>
+        <p class="held__gratis">Die erste Stunde ist kostenlos. Ruf einfach an.</p>
         <div class="held__aktion">
           <a class="knopf knopf--safran" href={kontakt.telefonHref}><Icon name="telefon" /><span>Probestunde: <span class="nowrap">{kontakt.telefonAnzeige}</span></span></a>
           <a class="held__zweit" href="/termine-und-preise/">Alle Kurszeiten <Icon name="pfeil" /></a>
         </div>
-        <p class="held__klein">Die erste Stunde ist kostenlos. Monika Dia-Schübel, Diplom-Gesundheitspädagogin und Yogalehrerin</p>
+        <p class="held__klein">{schule.lehrerin}, Diplom-Gesundheitspädagogin und Yogalehrerin</p>
       </div>
       <figure class="held__bild">
         <Picture src={raum} alt="Der Yogaraum in Rabel: Matten und Decken auf Holzboden, ein Wandtuch mit Sonnenmandala, Blumen am Fenster" formats={['avif', 'webp']} widths={[400, 640, 900, 1200]} sizes="(min-width: 60rem) 46vw, 100vw" loading="eager" fetchpriority="high" />
@@ -46,82 +73,94 @@ const orte = [
   <section class="huelle willkommen" aria-labelledby="willkommen-titel">
     <Picture src={monika} alt="Monika Dia-Schübel in einer sanften Seitdehnung im Schneidersitz" formats={['avif', 'webp']} widths={[320, 520, 720]} sizes="(min-width: 52rem) 30vw, 80vw" class="willkommen__bild" />
     <div class="prose">
-      <h2 id="willkommen-titel">Herzlich willkommen!</h2>
-      <p>Ich bin Monika. Seit über {schule.seitJahren} Jahren begleite ich Menschen mit Yoga und Körperarbeit. Dabei geht es nicht um Leistung oder Perfektion, sondern darum, wieder in Kontakt mit sich selbst zu kommen – den eigenen Körper zu spüren, den Atem wahrzunehmen und innere Ruhe zu finden.</p>
-      <p>Mein Unterricht ist individuell ausgerichtet – sanft, achtsam und zugleich lebendig. Ich arbeite in kleinen Gruppen oder im Einzelunterricht, sodass ich auf deine Bedürfnisse eingehen kann.</p>
+      <h2 id="willkommen-titel">Hallo, ich bin Monika.</h2>
+      <p>Bei mir musst du nichts können und nichts leisten. Wir üben in kleinen Gruppen, langsam und mit dem Atem. So sehe ich, was dein Körper heute mitmacht, und zeige dir eine Variante, die zu dir passt.</p>
+      <p>Ich unterrichte in meinem Yogaraum in Rabel, in Eckernförde und live über Zoom – auf Wunsch auch einzeln.</p>
       <p><a href="/ueber-mich/">Mehr über mich und meinen Weg zum Yoga</a></p>
     </div>
   </section>
 
 
   <section class="anders" aria-labelledby="anders-titel">
-    <div class="huelle">
-      <h2 id="anders-titel">Was meinen Unterricht anders macht</h2>
-      <p class="anders__lead">Yoga habe ich über Jahre bei meinen Lehrern gelernt und im Studium der Gesundheitspädagogik wissenschaftlich vertieft. Dazu kommen die Altenpflege und viele Jahre Körperarbeit mit Menschen mit Handicap. Dieses Wissen fließt in jede Stunde ein.</p>
-      <dl class="anders__liste">
-        <div><dt>Yoga seit 1983, Lehrerin seit 1988</dt><dd>Ausgebildet von Gerda Rahlff auf Fehmarn, einer Schülerin von Selvarajan Yesudian. Meine ersten Schritte habe ich bei Johannes Jäger an der Neusser Yogaschule gemacht. Unterrichtet habe ich unter anderem an Volkshochschulen und in der Rehaklinik Damp.</dd></div>
-        <div><dt>Diplom-Gesundheitspädagogin</dt><dd>Studium mit Medizin, Krankheitslehre, Psychologie, Yoga und Atemtherapie nach Middendorf; meine Diplomarbeit habe ich über Yoga geschrieben. Ich verstehe, was im Körper passiert – und erkläre es auch.</dd></div>
-        <div><dt>Staatlich anerkannte Altenpflegerin</dt><dd>Ich weiß, wie sich der Körper im Älterwerden verändert, und passe jede Übung daran an.</dd></div>
-        <div><dt>15 Jahre Inklusionsarbeit</dt><dd>In einer Werkstatt für behinderte Menschen habe ich körpertherapeutisch gearbeitet. Bei mir ist jeder willkommen, so wie er ist.</dd></div>
-      </dl>
+    <div class="huelle anders__raster">
+      <div class="anders__kopf">
+        <h2 id="anders-titel">Was meinen Unterricht anders macht</h2>
+        <p class="anders__lead">Yoga hat mir selbst den Weg gezeigt. Was ich seitdem gelernt habe, steckt heute in jeder Stunde.</p>
+        <Picture src={portrait} alt="Monika Dia-Schübel lehnt lächelnd an einem Geländer, im Hintergrund eine Sommerwiese" formats={['avif', 'webp']} widths={[320, 480]} sizes="(min-width: 60rem) 22vw, 60vw" class="anders__bild" />
+      </div>
+      <ol class="weg" role="list">
+        {weg.map((w, i) => (
+          <li class="weg__schritt" style={`--i:${i}`}>
+            <span class="weg__jahr">{w.jahr}</span>
+            <svg class="weg__kachel" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={KACHEL[['rabel', 'eck', 'online'][i % 3]][0]} /><path d={KACHEL[['rabel', 'eck', 'online'][i % 3]][1]} /></svg>
+            <p>{w.text}</p>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 
   <section class="aelter" aria-labelledby="aelter-titel">
     <div class="huelle aelter__raster">
-      <div class="prose">
-        <h2 id="aelter-titel">Beweglich und gelassen älter werden</h2>
-        <p>In meinen Gruppen üben auch Menschen über 80 mit. Wir üben so, wie es dein Körper heute möchte:</p>
-        <ul>
-          <li>im Liegen, im Sitzen oder im Stehen – jede Übung lässt sich anpassen</li>
-          <li>sanft und langsam, ohne Vergleich und ohne Leistungsdruck</li>
-          <li>mit Atem- und Gleichgewichtsübungen für mehr Sicherheit im Alltag</li>
-        </ul>
-        <p>Dienstags und freitags vormittags gibt es in Eckernförde eigene Gruppen für aktive Senior:innen, dienstags abends eine in Rabel.</p>
-        <p><a href="/yoga-eckernfoerde/senioren/">Yoga für Senioren in Eckernförde</a> · <a href="/ueber-yoga/yoga-im-aelterwerden/">Mehr über Yoga im Älterwerden</a></p>
-      </div>
-      <div class="aelter__seite">
-        <Picture src={senioren} alt="Monika Dia-Schübel im Drehsitz, ruhig und aufrecht" formats={['avif', 'webp']} widths={[320, 520]} sizes="(min-width: 52rem) 26vw, 70vw" class="aelter__bild" />
+      <div class="aelter__text">
+        <div class="prose">
+          <h2 id="aelter-titel">Beweglich und gelassen älter werden</h2>
+          <p>In meinen Gruppen üben auch Menschen über 80 mit. Wir üben so, wie es dein Körper heute möchte:</p>
+          <ul>
+            <li>im Liegen, im Sitzen oder im Stehen – jede Übung lässt sich anpassen</li>
+            <li>sanft und langsam, ohne Vergleich und ohne Leistungsdruck</li>
+            <li>mit Atem- und Gleichgewichtsübungen für mehr Sicherheit im Alltag</li>
+          </ul>
+          <p>Dienstags und freitags vormittags gibt es in Eckernförde eigene Gruppen für aktive Senioren, dienstags abends eine in Rabel.</p>
+          <p><a href="/yoga-eckernfoerde/senioren/">Yoga für Senioren in Eckernförde</a> · <a href="/ueber-yoga/yoga-im-aelterwerden/">Mehr über Yoga im Älterwerden</a></p>
+        </div>
         <Presse />
       </div>
+      <Picture src={senioren} alt="Monika Dia-Schübel im Drehsitz, ruhig und aufrecht" formats={['avif', 'webp']} widths={[320, 520, 720]} sizes="(min-width: 60rem) 34vw, 80vw" class="aelter__bild" />
     </div>
+    <Mosaik seed={11} class="aelter__fuge" />
   </section>
 
   <section class="huelle wo" aria-labelledby="wo-titel">
-    <h2 id="wo-titel">Wann und wo?</h2>
-    <ul class="wo__liste">
-      {orte.map((o) => (
-        <li class="wo__ort" data-stadt={o.stadt}>
-          <h3><a href={o.href}>{o.titel}</a></h3>
-          <p class="wo__zusatz">{o.zusatz}</p>
-          <ul class="wo__zeiten">
-            {stadtKurse(o.stadt).map((k) => (
-              <li>
-                <span>{k.tag}</span> <span class="uhr"><time>{k.von}</time>–<time>{k.bis}</time></span>
-                {info(k, o.stadt) && <span class="wo__info">{info(k, o.stadt)}</span>}
+    <div class="wo__kopf">
+      <h2 id="wo-titel">Wann und wo?</h2>
+      <p class="wo__lead">Jede Gruppe trifft sich einmal in der Woche. Die erste Stunde ist kostenlos, danach kostet deine Gruppe <span class="nowrap">{monatsbeitrag} im Monat</span>.</p>
+    </div>
+    <ol class="plan" role="list">
+      {plan.map((t) => (
+        <li class="plan__tag">
+          <h3>{t.tag}</h3>
+          <ul role="list">
+            {t.kurse.map((k) => (
+              <li class="plan__kurs" data-tag={k.tag} data-ort={farbe(k)}>
+                <svg class="plan__kachel" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={KACHEL[farbe(k)][0]} /><path d={KACHEL[farbe(k)][1]} /></svg>
+                <span class="uhr"><time>{k.von}</time>–<time>{k.bis}</time></span>
+                <span class="plan__was">
+                  <span class="plan__ort">{ortText(k)}{k.online && <span class="plan__auch"><Icon name="kamera" />auch online</span>}</span>
+                  {k.titel && <span class="plan__titel">{k.titel}</span>}
+                </span>
               </li>
             ))}
           </ul>
         </li>
       ))}
+    </ol>
+    <ul class="orte" role="list">
+      {ortsliste.map((o) => (
+        <li data-ort={o.f}>
+          <svg class="plan__kachel" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={KACHEL[o.f][0]} /><path d={KACHEL[o.f][1]} /></svg>
+          <div>
+            <a href={o.href}><strong>{o.name}</strong> · {o.raum}</a>
+            {o.adresse && <span class="orte__adresse">{o.adresse}</span>}
+            {o.hinweis && <span class="orte__hinweis">{o.hinweis}</span>}
+          </div>
+        </li>
+      ))}
     </ul>
-    <p class="wo__mehr">Die Gruppen in Rabel ({tageAdverb(praesenzOnline)}) kannst du auch online mitmachen. <a href="/termine-und-preise/">Alle Zeiten, Orte und Preise</a></p>
+    <p class="wo__mehr"><a href="/termine-und-preise/">Alle Zeiten, Orte und Preise</a></p>
   </section>
 
-  <section class="hilft auf-farbe" aria-labelledby="hilft-titel">
-    <div class="huelle">
-      <h2 id="hilft-titel">Mein Yoga kann dich unterstützen</h2>
-      <ul class="hilft__liste">
-        <li>bei körperlichen Beschwerden</li>
-        <li>bei Stress und Erschöpfung</li>
-        <li>als Weg zu mehr innerer Ruhe und Stabilität</li>
-        <li>als bewusste Zeit für dich selbst</li>
-      </ul>
-      <p class="hilft__fuss">Wenn du unsicher bist, ob mein Angebot zu dir passt, melde dich gerne. Wir schauen gemeinsam, was für dich stimmig ist.</p>
-    </div>
-  </section>
-
-  <KontaktBand />
+  <KontaktBand titel="Passt das zu mir?" text="Wenn du unsicher bist, ruf mich einfach an. Wir sprechen kurz über deine Gesundheit und darüber, was dir guttut – dann weißt du, welche Gruppe passt. Die erste Stunde ist kostenlos." />
 </Base>
 
 <style>
@@ -146,43 +185,107 @@ const orte = [
   .willkommen { display: grid; gap: var(--space-l); align-items: center; padding-block: var(--space-xl); }
   @media (min-width: 52rem) { .willkommen { grid-template-columns: 0.8fr 1.4fr; } }
   .willkommen h2, .aelter h2, .wo h2 { font-size: var(--step-3); color: var(--smaragd); margin: 0; }
-  .willkommen :global(.willkommen__bild img), .aelter :global(.aelter__bild img) {
+  .willkommen :global(img.willkommen__bild), .aelter :global(img.aelter__bild) {
     display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--radius);
     border: 0.5rem solid var(--rose); box-shadow: var(--shadow);
   }
 
+  .held__gratis { margin-top: var(--space-s); font-size: var(--step-1); font-weight: 700; color: var(--safran); }
+
+  /* the path to yoga: a thread of years with one glass tile per step */
   .anders { background: var(--apricot); padding-block: var(--space-xl); }
+  .anders__raster { display: grid; gap: var(--space-l); }
+  @media (min-width: 60rem) {
+    .anders__raster { grid-template-columns: minmax(16rem, 0.8fr) 1.6fr; align-items: start; }
+    .anders__kopf { position: sticky; top: var(--space-l); }
+  }
   .anders h2 { font-size: var(--step-3); color: var(--tinte); }
-  .anders__lead { margin-top: var(--space-m); font-size: var(--step-1); max-width: 52ch; }
-  .anders__liste { margin: var(--space-l) 0 0; display: grid; gap: var(--space-m); grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); }
-  .anders__liste > div { background: var(--grund); border-radius: var(--radius); padding: var(--space-m); box-shadow: var(--shadow); }
-  .anders__liste dt { font-family: var(--font-display); font-weight: 700; font-size: var(--step-1); line-height: 1.2; color: var(--smaragd); }
-  .anders__liste dd { margin: 0.5rem 0 0; }
-  .aelter { background: var(--rose); padding-block: var(--space-xl); }
+  .anders__lead { margin-top: var(--space-s); font-size: var(--step-1); max-width: 30ch; }
+  .anders :global(img.anders__bild) {
+    display: block; margin-top: var(--space-m); width: min(100%, 20rem); height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 30% 20%;
+    border-radius: var(--radius); border: 0.5rem solid var(--weiss); box-shadow: var(--shadow);
+  }
+  /* phone: tile on the thread, year and text beside it; wider: years in their own column */
+  .weg { list-style: none; margin: 0; padding: 0; position: relative; --spalte: 0rem; --lage: 0.95rem; }
+  @media (min-width: 40rem) { .weg { --spalte: clamp(4.5rem, 3.5rem + 4vw, 7.5rem); --lage: calc(var(--spalte) + var(--space-s) + 0.95rem); } }
+  .weg::before {
+    content: ''; position: absolute; left: var(--lage); top: 0.6rem; bottom: 0.6rem; width: 3px;
+    background: var(--smaragd); border-radius: 3px; transform-origin: top; translate: -50% 0;
+  }
+  .weg__schritt { display: grid; grid-template-columns: 2rem 1fr; grid-template-areas: 'kachel jahr' '. text'; column-gap: var(--space-s); row-gap: 0.3rem; align-items: start; padding-block: 0 var(--space-m); }
+  @media (min-width: 40rem) { .weg__schritt { grid-template-columns: var(--spalte) 2rem 1fr; grid-template-areas: 'jahr kachel text'; } }
+  .weg__jahr { grid-area: jahr; font-family: var(--font-display); font-weight: 800; font-size: var(--step-2); line-height: 1; color: var(--smaragd); font-variant-numeric: tabular-nums; padding-top: 0.15rem; }
+  @media (min-width: 40rem) { .weg__jahr { text-align: right; } }
+  .weg__kachel { grid-area: kachel; }
+  .weg__schritt p { grid-area: text; }
+  .weg__kachel { width: 2rem; height: 2rem; position: relative; }
+  .weg__kachel path { stroke: var(--apricot); stroke-width: 1.4; }
+  .weg__schritt:nth-child(3n+1) .weg__kachel path:first-child { fill: var(--smaragd); }
+  .weg__schritt:nth-child(3n+1) .weg__kachel path:last-child { fill: var(--glas); }
+  .weg__schritt:nth-child(3n+2) .weg__kachel path:first-child { fill: var(--magenta); }
+  .weg__schritt:nth-child(3n+2) .weg__kachel path:last-child { fill: var(--rot); }
+  .weg__schritt:nth-child(3n) .weg__kachel path:first-child { fill: var(--safran); }
+  .weg__schritt:nth-child(3n) .weg__kachel path:last-child { fill: var(--weiss); }
+  .weg__schritt p { max-width: 52ch; }
+  .weg__schritt:last-child { padding-bottom: 0; }
+  .weg__schritt:last-child .weg__jahr { font-size: var(--step-1); padding-top: 0.25rem; }
+
+  /* scroll-linked: the thread draws down, tiles set in, years slide into place.
+     Only transform and scale, so the text is never faded and stays readable at every point. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .weg::before { animation: weg-faden linear both; animation-timeline: view(); animation-range: entry 10% cover 70%; }
+      .weg__kachel { animation: weg-kachel var(--ease-out) both; animation-timeline: view(); animation-range: entry 20% entry 90%; }
+      .weg__jahr { animation: weg-jahr var(--ease-out) both; animation-timeline: view(); animation-range: entry 10% entry 80%; }
+      @keyframes weg-faden { from { transform: scaleY(0); } }
+      @keyframes weg-kachel { from { transform: scale(0.2) rotate(-35deg); } }
+      @keyframes weg-jahr { from { transform: translateX(-1.2rem); } }
+    }
+  }
+
+  .aelter { background: var(--rose); padding-top: var(--space-xl); --fuge: var(--rose); }
   .aelter h2 { color: var(--tinte); }
-  .aelter__raster { display: grid; gap: var(--space-l); align-items: start; }
-  @media (min-width: 60rem) { .aelter__raster { grid-template-columns: 1.2fr 1fr; } }
-  .aelter__seite { display: grid; gap: var(--space-m); }
-  .aelter :global(.aelter__bild img) { border-color: var(--weiss); aspect-ratio: 4 / 3; }
+  .aelter__raster { display: grid; gap: var(--space-l); align-items: start; padding-bottom: var(--space-xl); }
+  @media (min-width: 60rem) { .aelter__raster { grid-template-columns: 1.3fr 1fr; } }
+  .aelter__text { display: grid; gap: var(--space-l); }
+  .aelter :global(img.aelter__bild) { border-color: var(--weiss); aspect-ratio: 4 / 5; }
+  .aelter :global(.aelter__fuge) { --mosaik-hoehe: 1.1rem; }
 
+  /* the week as one timetable: days down, groups across, the place as a glass tile */
   .wo { padding-block: var(--space-xl) 0; }
-  .wo__liste { list-style: none; padding: 0; margin: var(--space-m) 0 0; display: grid; gap: var(--space-m); grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); }
-  .wo__ort { --akzent: var(--smaragd); border-radius: var(--radius); padding: var(--space-m); background: color-mix(in oklab, var(--akzent) 12%, var(--weiss)); border-top: 0.6rem solid var(--akzent); }
-  .wo__ort[data-stadt='Eckernförde'] { --akzent: var(--magenta); }
-  .wo__ort[data-stadt='Online'] { --akzent: var(--safran); }
-  .wo__ort h3 { font-size: var(--step-2); }
-  .wo__ort h3 a { color: var(--tinte); }
-  .wo__zusatz { margin-top: 0.3rem; color: var(--tinte-leise); }
-  .wo__zeiten { list-style: none; padding: 0; margin: var(--space-s) 0 0; display: grid; gap: 0.3rem; }
-  .wo__info { flex-basis: 100%; font-weight: 400; font-size: var(--step--1); color: var(--tinte-leise); margin-top: -0.2rem; }
-  .wo__zeiten li { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 1rem; font-weight: 600; border-bottom: 1px dashed color-mix(in oklab, var(--tinte) 25%, transparent); padding-block: 0.35rem; }
+  .wo__kopf { display: grid; gap: var(--space-s); }
+  .wo__lead { font-size: var(--step-1); max-width: 46ch; }
+  .plan { list-style: none; padding: 0; margin: var(--space-l) 0 0; border-top: 2px solid var(--tinte); }
+  .plan__tag { display: grid; gap: var(--space-xs) var(--space-m); padding-block: var(--space-s); border-bottom: 1px solid color-mix(in oklab, var(--tinte) 45%, transparent); }
+  @media (min-width: 48rem) { .plan__tag { grid-template-columns: 10rem 1fr; } }
+  .plan__tag h3 { font-size: var(--step-1); color: var(--smaragd); padding-top: 0.3rem; }
+  .plan__tag ul { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-xs); }
+  .plan__kurs { display: grid; grid-template-columns: 2rem auto 1fr; gap: 0.2rem var(--space-s); align-items: start; padding-block: 0.35rem; }
+  @media (min-width: 48rem) { .plan__kurs { grid-template-columns: 2rem 10.5rem 1fr; } }
+  .plan__kachel { width: 2rem; height: 2rem; flex: none; }
+  .plan__kachel path { stroke: var(--grund); stroke-width: 1.4; }
+  [data-ort='rabel'] > .plan__kachel path:first-child { fill: var(--smaragd); }
+  [data-ort='rabel'] > .plan__kachel path:last-child { fill: var(--glas); }
+  [data-ort='eck'] > .plan__kachel path:first-child { fill: var(--magenta); }
+  [data-ort='eck'] > .plan__kachel path:last-child { fill: var(--rot); }
+  [data-ort='online'] > .plan__kachel path:first-child { fill: var(--safran); }
+  [data-ort='online'] > .plan__kachel path:last-child { fill: var(--apricot); }
+  .plan__kurs .uhr { font-size: var(--step-1); font-weight: 700; line-height: 1.3; white-space: nowrap; }
+  .plan__was { display: grid; grid-column: 2 / -1; line-height: 1.35; gap: 0.1rem; }
+  @media (min-width: 48rem) { .plan__was { grid-column: auto; padding-top: 0.15rem; } }
+  .plan__ort { font-weight: 700; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.6rem; }
+  .plan__titel { color: var(--tinte-leise); }
+  .plan__auch {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    padding: 0.1rem 0.7rem; border-radius: 999px; background: color-mix(in oklab, var(--safran) 30%, var(--weiss)); font-size: var(--step--1); font-weight: 600;
+  }
+  .plan__auch :global(svg) { width: 1.1em; height: 1.1em; }
   .uhr { font-family: var(--font-display); font-variant-numeric: tabular-nums; }
-  .wo__mehr { margin-top: var(--space-m); font-size: var(--step-1); }
 
-  .hilft { background: var(--safran); color: var(--tinte); padding-block: var(--space-xl); margin-top: var(--space-xl); }
-  .hilft + :global(.kontaktband) { margin-top: 0; }
-  .hilft h2 { font-size: var(--step-3); }
-  .hilft__liste { list-style: none; padding: 0; margin: var(--space-l) 0 0; display: grid; gap: var(--space-m); grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); }
-  .hilft__liste li { font-family: var(--font-display); font-weight: 700; font-size: var(--step-2); line-height: 1.2; padding-top: var(--space-s); border-top: 4px solid var(--tinte); }
-  .hilft__fuss { margin-top: var(--space-l); font-size: var(--step-1); max-width: 46ch; }
+  .orte { list-style: none; padding: 0; margin: var(--space-l) 0 0; display: grid; gap: var(--space-m) var(--space-l); grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr)); }
+  .orte li { display: flex; gap: var(--space-s); align-items: start; }
+  .orte li > div { display: grid; gap: 0.15rem; }
+  .orte a { color: var(--tinte); }
+  .orte__adresse, .orte__hinweis { color: var(--tinte-leise); }
+  .wo__mehr { margin-top: var(--space-l); font-size: var(--step-1); }
 </style>
