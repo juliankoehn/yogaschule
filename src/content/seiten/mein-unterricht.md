@@ -5,7 +5,7 @@ description: Fortlaufende Yogagruppen, Einzelstunden und Seminare in Rabel bei K
 h1: Mein Unterricht
 lead: Ich arbeite nicht mit festgelegten Übungsfolgen, sondern begleite Prozesse. Die Stunde entwickelt sich aus dem Atem, dem Körper und dem Moment heraus.
 bild: ../../assets/fotos/monika-baumhaltung-yogaraum.jpg
-bildAlt: Monika Dia-Schübel in der Baumhaltung in einem hellen Übungsraum mit roten Matten
+bildAlt: Monika Dia-Schübel steht mit gestreckten Armen über dem Kopf in einem hellen Übungsraum mit roten Matten und Spiegelwand
 ---
 
 Fortlaufende Gruppen und Wochenendseminare gibt es in der [Yogaschule in Rabel bei Kappeln](/yoga-kappeln/) und in [Eckernförde](/yoga-eckernfoerde/). Wenn du nicht persönlich kommen kannst, kannst du auch [online teilnehmen](/webinare-ueber-zoom-online/) – ruf mich einfach an. Ich arbeite auch online nur in kleinen, vertrauten Gruppen und biete Einzelarbeit für den persönlichen Bedarf an.

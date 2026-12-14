@@ -16,7 +16,7 @@ Meine Arbeit richtet sich besonders an Menschen, die sich in ihrem Körper wiede
 
 <div class="galerie">
 
-![Monika Dia-Schübel in der Baumhaltung im hellen Übungsraum mit roten Matten](../../assets/fotos/monika-baumhaltung-yogaraum.jpg)
+![Monika Dia-Schübel steht mit gestreckten Armen über dem Kopf in einem hellen Übungsraum mit roten Matten und Spiegelwand](../../assets/fotos/monika-baumhaltung-yogaraum.jpg)
 
 ![Monika Dia-Schübel im Drehsitz auf einer Matte, neben ihr eine Buddha-Figur](../../assets/fotos/monika-drehsitz.jpg)
 
