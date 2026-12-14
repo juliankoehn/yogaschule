@@ -109,7 +109,7 @@ a:hover { text-decoration-thickness: 0.16em; }
   background: var(--rose); border-radius: var(--radius);
 }
 .prose blockquote > * + * { margin-top: 0.6em; }
-.prose img { border-radius: var(--radius); display: block; }
+.prose img { display: block; height: auto; border-radius: var(--radius); border: 0.45rem solid var(--weiss); box-shadow: var(--shadow); }
 .prose hr { border: 0; height: 2px; background: var(--apricot); }
 .galerie { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr)); gap: var(--space-s); max-width: none; }
 .galerie > p { margin: 0; }

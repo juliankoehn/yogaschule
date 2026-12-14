@@ -110,3 +110,19 @@ test('Gerda Rahlff steht als Ausbilderin vorn', () => {
   assert.match(sichtbar(html('/')), /Ausbildung bei Gerda Rahlff/);
   assert.match(html('/ueber-mich/'), /Yogaausbildung bei Gerda Rahlff/);
 });
+
+test('Bildrahmen-Regeln treffen das img selbst (Picture setzt die Klasse aufs img)', () => {
+  for (const p of seiten) {
+    const css = [...html(p).matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n');
+    for (const [, k] of html(p).matchAll(/<img\b[^>]*class="([^"]*__bild)"/g)) {
+      assert.doesNotMatch(css, new RegExp(`\\.${k}(\\[[^\\]]*\\])* img`), `${p}: Rahmen für ${k} greift nie`);
+      assert.match(css, new RegExp(`img\\.${k}`), `${p}: ${k} ohne Rahmen`);
+    }
+  }
+});
+
+test('Fotos im Fließtext haben denselben Rahmen wie die Startseite', () => {
+  const css = [...html('/ueber-mich/').matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n');
+  assert.match(css, /\.prose img\{[^}]*border:[^}]*solid/);
+  assert.match(css, /\.prose img\{[^}]*box-shadow/);
+});
