@@ -1,6 +1,6 @@
 ---
 path: /mein-unterricht/
-title: Mein Unterricht – sanftes Yoga in Kappeln/Rabel & Eckernförde
+title: Mein Unterricht – Yoga in Kappeln/Rabel & Eckernförde
 description: Fortlaufende Yogagruppen, Einzelstunden und Seminare in Rabel bei Kappeln und Eckernförde – für Einsteiger, Fortgeschrittene, Ältere und Menschen mit Handicap.
 h1: Mein Unterricht
 lead: Ich arbeite nicht mit festgelegten Übungsfolgen, sondern begleite Prozesse. Die Stunde entwickelt sich aus dem Atem, dem Körper und dem Moment heraus.

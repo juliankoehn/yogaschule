@@ -1,6 +1,6 @@
 ---
 path: /ueber-fussreflexzonen/
-title: Fußreflexzonen – Wellnessmassage & Seminare in Rabel bei Kappeln
+title: Fußreflexzonen-Wellnessmassage & Seminare in Rabel
 description: Fußreflexzonen-Wellnessmassage mit Fußbad in Rabel bei Kappeln und Seminare zum Selbst- und Partnerlernen – entspannend, achtsam und ohne Heilversprechen.
 h1: Über Fußreflexzonen
 lead: Die Füße tragen uns durch das ganze Leben. Eine achtsame Fußreflexzonen-Wellnessmassage kann zu tiefer Entspannung beitragen.

@@ -3,10 +3,15 @@ import Base from '../../layouts/Base.astro';
 import SeitenKopf from '../../components/SeitenKopf.astro';
 import Kurszeiten from '../../components/Kurszeiten.astro';
 import KontaktBand from '../../components/KontaktBand.astro';
+import Fragen from '../../components/Fragen.astro';
 import { Picture } from 'astro:assets';
+import { fragenKappeln } from '../../data/fragen';
+import { faqLd, kursLd } from '../../lib/jsonld';
 import { kontakt, schule, kurseAn, ortVon, zahlwort } from '../../data/schule';
 const rabelOnline = kurseAn('rabel').filter((k) => k.online);
 const alleOnline = rabelOnline.length === kurseAn('rabel').length;
+const fragen = fragenKappeln();
+const ld = [kursLd('Yoga in Kappeln/Rabel', 'Sanftes Yoga in kleinen Gruppen mit Monika Dia-Schübel im Yogaraum in Rabel bei Kappeln, auch online über Zoom.', kurseAn('rabel')), faqLd(fragen)];
 import bild from '../../assets/fotos/yogaraum-rabel-abendlicht.jpg';
 import sofa from '../../assets/fotos/yogaraum-rabel-sofa.jpg';
 ---
@@ -14,6 +19,7 @@ import sofa from '../../assets/fotos/yogaraum-rabel-sofa.jpg';
   bild={bild}
   krumen={[{ name: 'Yoga in Kappeln', path: '/yoga-kappeln/' }]}
   title="Yoga in Kappeln – im Yogaraum in Rabel | Monika Dia-Schübel"
+  ld={ld}
   description="Yoga bei Kappeln: kleine Gruppen im eigenen Yogaraum in Rabel, Dorfstraße 4 – dienstags, mittwochs und donnerstags, auch online. Erste Stunde kostenlos."
 >
   <SeitenKopf
@@ -25,7 +31,7 @@ import sofa from '../../assets/fotos/yogaraum-rabel-sofa.jpg';
   <div class="huelle abschnitte">
     <section aria-labelledby="zeiten">
       <h2 id="zeiten">Kurszeiten in Rabel</h2>
-      <p class="einleitung">{alleOnline ? `Alle ${zahlwort(rabelOnline.length)} Gruppen` : `${zahlwort(rabelOnline.length)} der Gruppen`} kannst du auch von zu Hause aus <a href="/webinare-ueber-zoom-online/">online über Zoom</a> mitmachen – zum Beispiel, wenn du krank bist oder der Weg zu weit ist.</p>
+      <p class="einleitung">{alleOnline ? `Alle ${zahlwort(rabelOnline.length)} Gruppen` : `${zahlwort(rabelOnline.length)} der Gruppen`} kannst du auch von zu Hause aus <a href="/webinare-ueber-zoom-online/">online über Zoom</a> mitmachen – zum Beispiel, wenn du nicht persönlich kommen kannst oder der Weg zu weit ist.</p>
       <Kurszeiten nur={['rabel']} />
     </section>
 
@@ -43,6 +49,8 @@ import sofa from '../../assets/fotos/yogaraum-rabel-sofa.jpg';
       </div>
       <Picture src={sofa} alt="Sitzecke im Yogaraum Rabel mit einem bunten Sofa unter einem Wandtuch" formats={['avif', 'webp']} widths={[360, 560, 800]} sizes="(min-width: 56rem) 34vw, 100vw" class="zwei__bild" />
     </section>
+
+    <Fragen fragen={fragen} />
 
     <section aria-labelledby="wer" class="prose">
       <h2 id="wer">Für wen?</h2>

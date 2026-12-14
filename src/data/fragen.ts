@@ -48,6 +48,22 @@ export function fragenEckernfoerde(): Frage[] {
   ];
 }
 
+export function fragenKappeln(): Frage[] {
+  const r = ort('rabel');
+  const online = kurseAn('rabel').filter((k) => k.online);
+  return [
+    { frage: 'Wo genau ist der Yogaraum?', antwort: `Im ${r.name}, ${r.strasse}, ${r.plz} ${r.ort}. ${r.hinweis}` },
+    mitbringen('rabel'),
+    {
+      frage: 'Kann ich auch online mitmachen?',
+      antwort: `Ja. ${gross(tageAdverb(online))} kannst du die Gruppen in Rabel auch von zu Hause aus über Zoom mitmachen, zum Beispiel wenn du nicht persönlich kommen kannst oder der Weg zu weit ist. Beim Einrichten helfe ich dir gern.`,
+    },
+    vorkenntnisse,
+    kosten,
+    anmeldung,
+  ];
+}
+
 export function fragenSenioren(gruppen: Kurs[], abend?: Kurs): Frage[] {
   const t = ort(gruppen[0].ortId);
   return [

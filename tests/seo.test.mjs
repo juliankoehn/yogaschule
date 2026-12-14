@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { DIST, LEGACY_PATHS, allPages, html } from './helpers.mjs';
+import { execSync } from 'node:child_process';
+import { kurseAn } from '../src/data/schule.ts';
 
 const SITE = 'https://yoga-kappeln-eckernfoerde.de';
 const REDIRECTS = ['/webinare-ueber-zoom-online/yoga-online/'];
@@ -10,12 +12,12 @@ const seiten = allPages().filter((p) => !REDIRECTS.includes(p));
 const attr = (s, re) => s.match(re)?.[1];
 const decode = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
 
-test('Title 30–65 Zeichen, Description 70–160 Zeichen', () => {
+test('Title 30–60 Zeichen, Description 70–160 Zeichen', () => {
   for (const p of seiten) {
     const s = html(p);
     const t = decode(attr(s, /<title>([^<]*)<\/title>/) ?? '');
     const d = decode(attr(s, /<meta name="description" content="([^"]*)"/) ?? '');
-    assert.ok(t.length >= 30 && t.length <= 65, `${p} title ${t.length}: ${t}`);
+    assert.ok(t.length >= 30 && t.length <= 60, `${p} title ${t.length}: ${t}`);
     assert.ok(d.length >= 70 && d.length <= 160, `${p} description ${d.length}`);
   }
 });
@@ -56,8 +58,10 @@ test('alle JSON-LD-Blöcke sind gültiges JSON', () => {
 test('Startseite beschreibt das Yogastudio als LocalBusiness', () => {
   const blocks = [...html('/').matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
   const graph = blocks.flatMap((b) => b['@graph'] ?? [b]);
-  const studio = graph.find((n) => [].concat(n['@type']).includes('YogaStudio'));
-  assert.ok(studio, 'YogaStudio fehlt');
+  const studio = graph.find((n) => [].concat(n['@type']).includes('SportsActivityLocation'));
+  assert.ok(studio, 'SportsActivityLocation fehlt');
+  assert.ok(!graph.some((n) => [].concat(n['@type']).includes('YogaStudio')), 'YogaStudio ist kein schema.org-Typ');
+  assert.match(studio.hasMap ?? '', /^https:\/\//, 'hasMap fehlt');
   assert.equal(studio.telephone, '+49 4642 965668');
   assert.equal(studio.address.postalCode, '24376');
   assert.ok(studio.areaServed.some((a) => (a.name ?? a) === 'Eckernförde'));
@@ -132,4 +136,38 @@ test('Netlify-Subdomain und Alias-Domains leiten per 301 auf die Hauptdomain', (
     assert.deepEqual(zeilen[i].slice(1), [`${SITE}/:splat`, '301!'], host);
     assert.ok(erste < 0 || i < erste, `${host} muss vor den Pfadregeln stehen`);
   }
+});
+
+const ldVon = (p) => [...html(p).matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+  .map((m) => JSON.parse(m[1])).flatMap((b) => b['@graph'] ?? [b]);
+const kursVon = (p) => ldVon(p).find((n) => n['@type'] === 'Course');
+
+test('Kappeln hat Kurs- und FAQ-Daten wie Eckernförde', () => {
+  const kurs = kursVon('/yoga-kappeln/');
+  assert.ok(kurs, 'Course fehlt');
+  assert.equal(kurs.hasCourseInstance.length, kurseAn('rabel').length);
+  const faq = ldVon('/yoga-kappeln/').find((n) => n['@type'] === 'FAQPage');
+  assert.ok(faq, 'FAQPage fehlt');
+  assert.ok(faq.mainEntity.some((q) => /online/i.test(q.name)), 'Frage zum Online-Mitmachen fehlt');
+});
+
+test('Kursarten: Rabel-Gruppen blended, reine Online-Gruppe online mit VirtualLocation', () => {
+  for (const i of kursVon('/yoga-kappeln/').hasCourseInstance) assert.equal(i.courseMode, 'blended');
+  const stuhl = kursVon('/webinare-ueber-zoom-online/online-yoga-auf-dem-stuhl-fuer-menschen-mit-handicap/');
+  assert.ok(stuhl, 'Stuhl-Seite ohne Course');
+  assert.equal(stuhl.hasCourseInstance.length, 1);
+  assert.equal(stuhl.hasCourseInstance[0].courseMode, 'online');
+  assert.equal(stuhl.hasCourseInstance[0].location['@type'], 'VirtualLocation');
+  const zoom = kursVon('/webinare-ueber-zoom-online/');
+  assert.ok(zoom, 'Zoom-Seite ohne Course');
+  assert.ok(zoom.hasCourseInstance.every((i) => i.courseMode !== 'onsite'), 'Zoom-Seite listet reine Präsenzkurse');
+});
+
+const flach = execSync('git rev-parse --is-shallow-repository', { encoding: 'utf8' }).trim() === 'true';
+test('Sitemap: jede Seite mit Änderungsdatum aus git', { skip: flach && 'flacher Klon' }, () => {
+  const xml = readFileSync(join(DIST, 'sitemap-0.xml'), 'utf8');
+  const locs = xml.match(/<loc>/g).length;
+  const mods = [...xml.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((m) => m[1]);
+  assert.equal(mods.length, locs);
+  for (const d of mods) assert.ok(!Number.isNaN(Date.parse(d)) && Date.parse(d) <= Date.now(), d);
 });

@@ -91,7 +91,7 @@ test('Impressum: Name und Straße der verantwortlichen Person auf eigenen Zeilen
 
 test('JSON-LD: keine fremden Adressen als eigene Filialen, Angeln ist keine Stadt', () => {
   const ld = JSON.parse(html('/').match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
-  const studio = ld['@graph'].find((n) => [].concat(n['@type']).includes('YogaStudio'));
+  const studio = ld['@graph'].find((n) => [].concat(n['@type']).includes('SportsActivityLocation'));
   assert.equal(studio.department, undefined);
   assert.ok(studio.location?.length >= 3, 'Unterrichtsorte als location');
   assert.notEqual(studio.areaServed.find((a) => a.name === 'Angeln')?.['@type'], 'City');
@@ -157,7 +157,7 @@ test('keine Gesundheitsangaben über Dritte', () => {
 });
 
 test('Online-Teilnahme heißt „wenn du nicht persönlich kommen kannst“, nicht Krankheitsfall', () => {
-  for (const p of alle) assert.doesNotMatch(html(p), /Krankheitsfall|wenn ich krank bin/, p);
+  for (const p of alle) assert.doesNotMatch(html(p), /Krankheitsfall|wenn ich krank bin|wenn du krank bist/, p);
   assert.match(sichtbar(html('/mein-unterricht/')), /wenn du nicht persönlich kommen kannst/i);
 });
 
@@ -212,4 +212,13 @@ test('Seitenwechsel blenden über, aber nur ohne „Bewegung reduzieren“; der 
     assert.doesNotMatch(ohneNoPreference(css), /@view-transition/, `${p}: View Transition auch bei reduce`);
     assert.match(css, /\.kopf\s*\{[^}]*view-transition-name:\s*kopf/, `${p}: Kopf nicht benannt`);
   }
+});
+
+test('Yoga auf dem Stuhl: Suchbegriff vorn, genug Inhalt', () => {
+  const s = html('/webinare-ueber-zoom-online/online-yoga-auf-dem-stuhl-fuer-menschen-mit-handicap/');
+  assert.match(s.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1], /^\s*Yoga auf dem Stuhl/);
+  assert.match(s.match(/<title>([^<]*)/)[1], /^Yoga auf dem Stuhl/);
+  const prose = sichtbar(s.match(/<div class="prose"[^>]*>([\s\S]*?)<\/article>/)[1]);
+  assert.match(prose.slice(0, 600), /Yoga auf dem Stuhl/, 'Suchbegriff fehlt am Anfang');
+  assert.ok(prose.split(/\s+/).filter(Boolean).length >= 400, 'zu wenig Text');
 });

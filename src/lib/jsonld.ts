@@ -25,12 +25,13 @@ export function personLd() {
 
 export function yogaStudioLd(bildUrl: string) {
   return {
-    '@type': ['YogaStudio', 'LocalBusiness'], '@id': ID.studio,
+    '@type': 'SportsActivityLocation', '@id': ID.studio,
     name: schule.name, alternateName: 'Yoga in Kappeln/Rabel & Eckernförde',
     description: 'Sanftes, individuelles Yoga in kleinen Gruppen in Rabel bei Kappeln, Eckernförde und online – mit Diplom-Gesundheitspädagogin Monika Dia-Schübel.',
     url: `${SITE}/`, telephone: kontakt.telefon, email: kontakt.email, image: bildUrl,
     priceRange: '20–140 €', currenciesAccepted: 'EUR',
     address: adresse(kontakt.strasse, kontakt.plz, kontakt.ort),
+    hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${schule.name}, ${kontakt.strasse}, ${kontakt.plz} ${kontakt.ort}`)}`,
     areaServed: [
       ...['Kappeln', 'Rabel', 'Eckernförde'].map((name) => ({ '@type': 'City', name })),
       { '@type': 'Place', name: 'Angeln' },
@@ -66,9 +67,13 @@ export function kursLd(name: string, beschreibung: string, ks: Kurs[]) {
     },
     hasCourseInstance: ks.map((k) => {
       const o = orte.find((x) => x.id === k.ortId)!;
+      const nurOnline = k.ortId === 'online';
       return {
-        '@type': 'CourseInstance', courseMode: 'onsite', instructor: { '@id': ID.person },
-        location: { '@type': 'Place', name: o.name, address: adresse(o.strasse!, o.plz!, o.ort!) },
+        // blended: in person, and the same group can be joined over Zoom
+        '@type': 'CourseInstance', courseMode: nurOnline ? 'online' : k.online ? 'blended' : 'onsite', instructor: { '@id': ID.person },
+        location: nurOnline
+          ? { '@type': 'VirtualLocation', name: 'Zoom', url: `${SITE}/webinare-ueber-zoom-online/` }
+          : { '@type': 'Place', name: o.name, address: adresse(o.strasse!, o.plz!, o.ort!) },
         courseSchedule: {
           '@type': 'Schedule', repeatFrequency: 'P1W', byDay: `https://schema.org/${WOCHENTAG[k.tag]}`,
           startTime: k.von, endTime: k.bis, scheduleTimezone: 'Europe/Berlin',

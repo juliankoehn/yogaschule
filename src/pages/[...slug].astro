@@ -5,7 +5,8 @@ import SeitenKopf from '../components/SeitenKopf.astro';
 import KontaktBand from '../components/KontaktBand.astro';
 import Presse from '../components/Presse.astro';
 import Kurszeiten from '../components/Kurszeiten.astro';
-import { preise } from '../data/schule';
+import { kurseAn, preise } from '../data/schule';
+import { kursLd } from '../lib/jsonld';
 
 export async function getStaticPaths() {
   const seiten = await getCollection('seiten');
@@ -18,12 +19,17 @@ const { seite } = Astro.props;
 const { Content } = await render(seite);
 const d = seite.data;
 const rechtlich = ['/impressum/', '/datenschutz/'].includes(d.path);
+// online pages describe the groups you can join over Zoom; other pages only show the times
+const onlineSeite = d.path.startsWith('/webinare-ueber-zoom-online/');
+const ld = d.kurszeiten && onlineSeite
+  ? [kursLd(d.h1, d.description, kurseAn(...d.kurszeiten).filter((k) => k.ortId === 'online' || k.online))]
+  : [];
 const massage = preise.find((p) => p.bezeichnung.startsWith('Fußreflexzonen-Wellnessmassage'));
 const band = d.kontaktband === 'massage' && massage
   ? { titel: 'Lust auf eine Wellnessmassage?', text: `Die Fußreflexzonen-Wellnessmassage dauert 60 Minuten mit Fußbad und kostet ${massage.betrag}. Ruf mich an – wir finden einen Termin in Rabel.` }
   : {};
 ---
-<Base title={d.title} description={d.description} bild={d.bild} noindex={d.noindex} krumen={[...d.breadcrumb, { name: d.h1, path: d.path }]}>
+<Base title={d.title} description={d.description} bild={d.bild} noindex={d.noindex} ld={ld} krumen={[...d.breadcrumb, { name: d.h1, path: d.path }]}>
   <SeitenKopf h1={d.h1} lead={d.lead} bild={d.bild} bildAlt={d.bildAlt} breadcrumb={d.breadcrumb} />
   <article class="huelle inhalt">
     <div class="prose"><Content /></div>

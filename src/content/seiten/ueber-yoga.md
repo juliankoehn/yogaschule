@@ -1,6 +1,6 @@
 ---
 path: /ueber-yoga/
-title: Über Yoga – Wirkung von Hatha-Yoga auf Körper, Geist und Seele
+title: Über Yoga – Hatha-Yoga für Körper, Geist und Seele
 description: Wie Hatha-Yoga wirkt – auf Wirbelsäule, Atem, Nerven- und Hormonsystem. Warum Yoga so individuell ist wie die Menschen und für wen es sich eignet.
 h1: Über Yoga
 lead: Yoga ist der in Indien entstandene Übungsweg zu größerer Bewusstheit und Gesundheit des Menschen.
