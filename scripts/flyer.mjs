@@ -127,11 +127,11 @@ li::before { content: ''; position: absolute; left: 0; top: 1.9mm; width: 2.1mm;
 <section class="seite aussen">
   <div class="p o1">
     <h2>Was meinen Unterricht anders macht</h2>
-    <p>Ich bin nicht „nur“ Yogalehrerin. Mein Wissen aus Pflege und Gesundheitspädagogik fließt in jede Stunde ein.</p>
+    <p>Yoga habe ich über Jahre bei meinen Lehrern gelernt und im Studium der Gesundheitspädagogik wissenschaftlich vertieft.</p>
     <dl>
-      <dt>Diplom-Gesundheitspädagogin</dt><dd>Ich verstehe, was im Körper passiert – und erkläre es auch.</dd>
+      <dt>Yoga seit 1983, Lehrerin seit 1988</dt><dd>Gelernt bei Johannes Jäger und Gerda Rahlff, einer Schülerin von Selvarajan Yesudian. Über ${schule.seitJahren} Jahre Unterricht, u. a. an Volkshochschulen und in der Rehaklinik Damp.</dd>
+      <dt>Diplom-Gesundheitspädagogin</dt><dd>Mit Yoga und Atemtherapie nach Middendorf im Studium. Ich verstehe, was im Körper passiert – und erkläre es auch.</dd>
       <dt>Staatlich anerkannte Altenpflegerin</dt><dd>Ich weiß, wie sich der Körper im Älterwerden verändert, und passe jede Übung daran an.</dd>
-      <dt>Yoga seit 1983, Lehrerin seit 1988</dt><dd>Über ${schule.seitJahren} Jahre Erfahrung, in kleinen Gruppen ohne Leistungsdruck.</dd>
     </dl>
     <div class="person"><img src="${foto('monika-portrait.jpg')}" alt=""><p>${esc(schule.lehrerin)}<br><span style="font-weight:400;color:#fff">Ich freue mich auf dich!</span></p></div>
     <p class="presse"><b>Aus der Presse:</b> Die Eckernförder Zeitung hat meine Seniorengruppe besucht – „${esc(shz.titel)}“, shz.de, ${new Date(shz.datum + 'T12:00:00Z').toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' })}.</p>
@@ -159,7 +159,7 @@ li::before { content: ''; position: absolute; left: 0; top: 1.9mm; width: 2.1mm;
     <div class="cover-text">
       <p class="marke">${esc(schule.kurzname)}</p>
       <h1>Yoga <em>ab 45</em></h1>
-      <p class="unter">Sanft, achtsam und in kleinen Gruppen – mit ${esc(schule.lehrerin)}, Diplom-Gesundheitspädagogin und Yogalehrerin.</p>
+      <p class="unter">Sanft, achtsam und in kleinen Gruppen – mit ${esc(schule.lehrerin)}, Yogalehrerin seit 1988 und Diplom-Gesundheitspädagogin.</p>
       <p class="orte">Eckernförde · Rabel bei Kappeln · online</p>
     </div>
   </div>
