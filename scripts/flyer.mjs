@@ -127,11 +127,11 @@ li::before { content: ''; position: absolute; left: 0; top: 1.9mm; width: 2.1mm;
 <section class="seite aussen">
   <div class="p o1">
     <h2>Was meinen Unterricht anders macht</h2>
-    <p>Nach einem schweren Autounfall 1983 habe ich zum Yoga gefunden – es hat mein Leben neu ausgerichtet. Seither lerne ich bei meinen Lehrern und habe es im Studium wissenschaftlich vertieft.</p>
+    <p>1983 kam ich nach einem schweren Autounfall zum Yoga. Es hat mein Leben neu ausgerichtet – und mir gezeigt, wie viel ein behutsamer Umgang mit dem eigenen Körper ausmacht.</p>
     <dl>
-      <dt>Yoga seit 1983, Lehrerin seit 1988</dt><dd>Ausgebildet von Gerda Rahlff, einer Schülerin von Selvarajan Yesudian. Über ${schule.seitJahren} Jahre Unterricht, u. a. an Volkshochschulen und in der Rehaklinik Damp.</dd>
-      <dt>Diplom-Gesundheitspädagogin</dt><dd>Mit Yoga und Atemtherapie nach Middendorf im Studium. Ich verstehe, was im Körper passiert – und erkläre es auch.</dd>
-      <dt>Staatlich anerkannte Altenpflegerin</dt><dd>Ich weiß, wie sich der Körper im Älterwerden verändert, und passe jede Übung daran an.</dd>
+      <dt>Klassischer Hatha-Yoga, Lehrerin seit 1988</dt><dd>Ausgebildet von Gerda Rahlff, einer Schülerin von Selvarajan Yesudian. Ruhig, mit dem Atem, ohne Leistungsdruck – über ${schule.seitJahren} Jahre Erfahrung, u. a. an Volkshochschulen und in der Rehaklinik Damp.</dd>
+      <dt>Diplom-Gesundheitspädagogin</dt><dd>Ich erkläre, was im Körper passiert und warum eine Übung guttut – so kannst du vieles auch zu Hause allein weiterüben.</dd>
+      <dt>Staatlich anerkannte Altenpflegerin</dt><dd>Ich kenne die Veränderungen im Älterwerden und passe jede Übung an – auch wenn Knie, Hüfte oder Rücken nicht mehr alles mitmachen.</dd>
     </dl>
     <div class="person"><img src="${foto('monika-portrait.jpg')}" alt=""><p>${esc(schule.lehrerin)}<br><span style="font-weight:400;color:#fff">Ich freue mich auf dich!</span></p></div>
     <p class="presse"><b>Aus der Presse:</b> Die Eckernförder Zeitung hat meine Seniorengruppe besucht – „${esc(shz.titel)}“, shz.de, ${new Date(shz.datum + 'T12:00:00Z').toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' })}.</p>
@@ -189,7 +189,7 @@ li::before { content: ''; position: absolute; left: 0; top: 1.9mm; width: 2.1mm;
     <ol class="schritte"><li>Ruf mich an unter <b>${kontakt.telefonAnzeige}</b> oder schreib mir eine E-Mail.</li>
       <li>Im kurzen Vorgespräch klären wir, was dir guttut. Bestehende Erkrankungen besprechen wir vorher.</li>
       <li>Komm zur kostenlosen Probestunde.</li></ol>
-    <h3 style="margin-top:6mm">Was bringe ich mit?</h3>
+    <h3 style="margin-top:6mm">Das brauchst du</h3>
     <ul>${mitbringen}</ul>
     <div class="preise">
       <p><span>Probestunde</span><span>kostenlos</span></p>
