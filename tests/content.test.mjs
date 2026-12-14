@@ -45,6 +45,13 @@ test('Wochenplan der Startseite: jede Gruppe einmal, nach Tag, mit Ort; Rabel-Gr
   assert.match(sichtbar(plan), /ImPulse/);
 });
 
+test('die Abendgruppe ab 45 heißt nirgends Senioren', () => {
+  const abend = kurse.find((k) => k.tag === 'Dienstag' && k.ortId === 'rabel');
+  assert.doesNotMatch(abend.titel ?? '', /Senior/);
+  assert.match(abend.titel ?? '', /ab 45/);
+  assert.doesNotMatch(sichtbar(html('/')), /Senioren am Abend|dienstags abends eine in Rabel/);
+});
+
 test('kein Gender-Doppelpunkt bei Senioren', () => {
   for (const p of seiten) assert.doesNotMatch(sichtbar(html(p)), /Senior:in/, p);
 });
