@@ -233,3 +233,7 @@ test('Gruppen werden nach Tempo beschrieben, nie nach Alter', async () => {
 test('Impressum nennt, wer die Website gebaut hat', () => {
   assert.match(html('/impressum/'), /href="https:\/\/julian\.pro\/?"/);
 });
+
+test('Keine Seite stuft Gruppen nach dem Alter ein', () => {
+  for (const p of allPages()) assert.doesNotMatch(html(p), /ist die ältere|die ältere der|jünger als die Gruppe/, p);
+});
