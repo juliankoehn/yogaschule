@@ -6,3 +6,4 @@ scratch/
 
 # Local Netlify folder
 .netlify
+flyer/*.html

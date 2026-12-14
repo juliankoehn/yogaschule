@@ -9,7 +9,8 @@
     "test": "node --test tests/*.test.mjs",
     "test:a11y": "node --test tests/a11y.spec.mjs",
     "build:pages": "astro build && node scripts/pages-preview.mjs /yogaschule",
-    "test:launch": "node --test tests/launch.check.mjs"
+    "test:launch": "node --test tests/launch.check.mjs",
+    "flyer": "node scripts/flyer.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
@@ -22,6 +23,7 @@
     "@axe-core/playwright": "^4.14.1",
     "@mixmark-io/domino": "^2.3.0",
     "playwright": "^1.66.0",
+    "qrcode": "^1.5.4",
     "turndown": "^7.2.5"
   }
 }
