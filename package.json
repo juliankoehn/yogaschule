@@ -21,6 +21,8 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
+    "@fontsource/atkinson-hyperlegible-next": "^5.3.1",
+    "@fontsource/baloo-2": "^5.3.1",
     "@mixmark-io/domino": "^2.3.0",
     "playwright": "^1.66.0",
     "qrcode": "^1.5.4",

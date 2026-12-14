@@ -222,3 +222,10 @@ test('Yoga auf dem Stuhl: Suchbegriff vorn, genug Inhalt', () => {
   assert.match(prose.slice(0, 600), /Yoga auf dem Stuhl/, 'Suchbegriff fehlt am Anfang');
   assert.ok(prose.split(/\s+/).filter(Boolean).length >= 400, 'zu wenig Text');
 });
+
+test('Gruppen werden nach Tempo beschrieben, nie nach Alter', async () => {
+  const quelle = readFileSync(new URL('../src/data/schule.ts', import.meta.url), 'utf8');
+  const notizen = [...quelle.matchAll(/gruppe: '([^']*)'/g)].map((m) => m[1]);
+  assert.ok(notizen.length >= 3);
+  for (const n of notizen) assert.doesNotMatch(n, /älter|jünger|alt\b|jung/i, n);
+});

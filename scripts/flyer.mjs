@@ -18,6 +18,16 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const gross = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const preis = (n) => preise.find((p) => p.bezeichnung.startsWith(n)).betrag;
 
+// Static font files, one per weight: Chromium embeds variable fonts as Type 3, which print shops dislike.
+const fs = (pkg, name) => (w) => datei(`node_modules/@fontsource/${pkg}/files/${name}-latin-${w}-normal.woff2`);
+const baloo = fs('baloo-2', 'baloo-2');
+const atkinson = fs('atkinson-hyperlegible-next', 'atkinson-hyperlegible-next');
+const fontFaces = () => [
+  ...[400, 700, 800].map((w) => `@font-face { font-family: 'Ziffern'; src: url('${baloo(w)}'); font-weight: ${w}; unicode-range: U+0030-0039; }`),
+  ...[400, 700, 800].map((w) => `@font-face { font-family: 'Atkinson'; src: url('${atkinson(w)}'); font-weight: ${w}; }`),
+  ...[400, 700, 800].map((w) => `@font-face { font-family: 'Baloo'; src: url('${baloo(w)}'); font-weight: ${w}; }`),
+].join('\n');
+
 // --- mosaic band, same recipe as src/components/Mosaik.astro ---
 function mosaik(seed, hoehe = 22, breite = 600) {
   const F = ['#0d5a4b', '#3fa58e', '#f4ab3a', '#a8215a', '#f7c99e', '#c8361e', '#f6c6d6'];
@@ -44,7 +54,7 @@ const kursliste = nachOrt(sanft).map(({ ort, kurse }) => `
     <h3>${esc(ort.name)}</h3>
     <p class="adr">${esc(ort.strasse)}, ${esc(ort.plz)} ${esc(ort.ort)}</p>
     ${kurse.map((k) => `<div class="zeit"><p><b>${k.tag}</b> <span>${k.von}–${k.bis} Uhr</span></p>
-      <p class="klein">${esc(k.gruppe ?? '')}${k.online ? ' Auch online über Zoom.' : ''}</p></div>`).join('')}
+      <p class="klein">${k.titel ? `<strong>${esc(k.titel)}.</strong> ` : ''}${esc(k.gruppe ?? '')}${k.online ? ' Auch online über Zoom.' : ''}</p></div>`).join('')}
   </div>`).join('');
 const weitereSatz = nachOrt(weitere).map(({ ort, kurse }) => `${tageAdverb(kurse)} in ${ort.stadt === 'Rabel' ? 'Rabel' : `Eckernförde (${ort.name})`}`).join(', ');
 const mitbringen = [...new Set(sanft.map((k) => k.ortId))].map((id) => ortVon(id))
@@ -53,9 +63,7 @@ const shz = presse[0];
 const qr = await QRCode.toString(`https://${WEB}/`, { type: 'svg', margin: 0, color: { dark: '#2b1a12', light: '#0000' } });
 
 const html = `<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Flyer Yoga in deinem Tempo</title><style>
-@font-face { font-family: 'Ziffern'; src: url('${datei('src/assets/fonts/ziffern-baloo-2.woff2')}'); font-weight: 400 800; unicode-range: U+0030-0039; }
-@font-face { font-family: 'Atkinson'; src: url('${datei('node_modules/@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2')}'); font-weight: 200 800; }
-@font-face { font-family: 'Baloo'; src: url('${datei('node_modules/@fontsource-variable/baloo-2/files/baloo-2-latin-wght-normal.woff2')}'); font-weight: 400 800; }
+${fontFaces()}
 @page { size: 303mm 216mm; margin: 0; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -110,6 +118,7 @@ li::before { content: ''; position: absolute; left: 0; top: 1.9mm; width: 2.1mm;
 .adr { font-size: 9pt; color: #5b4236; margin-bottom: 1mm; }
 .zeit { border-top: 0.25mm solid #f6c6d6; padding-top: 1.8mm; margin-top: 1.8mm; }
 .zeit p + p { margin-top: 0.6mm; }
+.zeit strong { color: #2b1a12; }
 .zeit b { font: 700 11.5pt 'Baloo', sans-serif; display: inline-block; width: 21mm; }
 .zeit span { font: 700 11.5pt 'Ziffern', 'Baloo', sans-serif; }
 .weitere { margin-top: auto; font-size: 9.5pt; }
@@ -134,7 +143,7 @@ li::before { content: ''; position: absolute; left: 0; top: 1.9mm; width: 2.1mm;
       <dt>Staatlich anerkannte Altenpflegerin</dt><dd>Ich kenne die Veränderungen im Älterwerden und passe jede Übung an – auch wenn Knie, Hüfte oder Rücken nicht mehr alles mitmachen.</dd>
     </dl>
     <div class="person"><img src="${foto('monika-portrait.jpg')}" alt=""><p>${esc(schule.lehrerin)}<br><span style="font-weight:400;color:#fff">Ich freue mich auf dich!</span></p></div>
-    <p class="presse"><b>Aus der Presse:</b> Die Eckernförder Zeitung hat meine Seniorengruppe besucht – „${esc(shz.titel)}“, shz.de, ${new Date(shz.datum + 'T12:00:00Z').toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' })}.</p>
+    <p class="presse"><b>Aus der Presse:</b> Die Eckernförder Zeitung hat meine Gruppe „Yoga im Älterwerden“ besucht – „${esc(shz.titel)}“, shz.de, ${new Date(shz.datum + 'T12:00:00Z').toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' })}.</p>
   </div>
 
   <div class="p o2">
