@@ -54,6 +54,11 @@ test('die Abendgruppe in Rabel wird über ihr Tempo beschrieben, nicht über ein
   }
 });
 
+// Contract terms are agreed on paper, not on the website (also not in the FAQ JSON-LD)
+test('keine Kündigungsfrist auf der Website', () => {
+  for (const p of allPages()) assert.doesNotMatch(html(p), /Kündigung|Quartalsende/, p);
+});
+
 test('kein Gender-Doppelpunkt bei Senioren', () => {
   for (const p of seiten) assert.doesNotMatch(sichtbar(html(p)), /Senior:in/, p);
 });

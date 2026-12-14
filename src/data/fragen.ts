@@ -11,7 +11,7 @@ const gross = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 const kosten: Frage = {
   frage: 'Was kostet Yoga bei dir?',
-  antwort: `Die erste Stunde ist eine kostenlose Probestunde. Danach kostet die fortlaufende Wochengruppe ${preis('Monatsbeitrag')} im Monat, eine einzelne Stunde in der Gruppe ${preis('Einzelstunde')}. Die Kündigungsfrist beträgt 6 Wochen zum Quartalsende.`,
+  antwort: `Die erste Stunde ist eine kostenlose Probestunde. Danach kostet die fortlaufende Wochengruppe ${preis('Monatsbeitrag')} im Monat, eine einzelne Stunde in der Gruppe ${preis('Einzelstunde')}.`,
 };
 const anmeldung: Frage = {
   frage: 'Wie melde ich mich an?',
