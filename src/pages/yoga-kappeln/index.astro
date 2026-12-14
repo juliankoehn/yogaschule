@@ -13,7 +13,7 @@ const alleOnline = rabelOnline.length === kurseAn('rabel').length;
 const fragen = fragenKappeln();
 const ld = [kursLd('Yoga in Kappeln/Rabel', 'Sanftes Yoga in kleinen Gruppen mit Monika Dia-Schübel im Yogaraum in Rabel bei Kappeln, auch online über Zoom.', kurseAn('rabel')), faqLd(fragen)];
 import bild from '../../assets/fotos/yogaraum-rabel-abendlicht.jpg';
-import sofa from '../../assets/fotos/yogaraum-rabel-sofa.jpg';
+import raumTag from '../../assets/fotos/yogaraum-rabel-matten.jpg';
 ---
 <Base
   bild={bild}
@@ -47,7 +47,7 @@ import sofa from '../../assets/fotos/yogaraum-rabel-sofa.jpg';
         </p>
         <p><a href={`https://www.openstreetmap.org/search?query=${encodeURIComponent(`${kontakt.strasse}, ${kontakt.plz} ${kontakt.ort}`)}`} rel="external">Anfahrt auf OpenStreetMap ansehen</a></p>
       </div>
-      <Picture src={sofa} alt="Sitzecke im Yogaraum Rabel mit einem bunten Sofa unter einem Wandtuch" formats={['avif', 'webp']} widths={[360, 560, 800]} sizes="(min-width: 56rem) 34vw, 100vw" class="zwei__bild" />
+      <Picture src={raumTag} alt="Der Yogaraum in Rabel bei Tag: Matten und Kissen auf dem Holzboden, ein Wandtuch mit Sonnenmandala, Blumen am Fenster und ein Korbsessel" formats={['avif', 'webp']} widths={[360, 560, 800]} sizes="(min-width: 56rem) 34vw, 100vw" class="zwei__bild" />
     </section>
 
     <Fragen fragen={fragen} />
