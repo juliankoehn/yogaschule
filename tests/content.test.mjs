@@ -45,11 +45,13 @@ test('Wochenplan der Startseite: jede Gruppe einmal, nach Tag, mit Ort; Rabel-Gr
   assert.match(sichtbar(plan), /ImPulse/);
 });
 
-test('die Abendgruppe ab 45 heißt nirgends Senioren', () => {
+test('die Abendgruppe in Rabel wird über ihr Tempo beschrieben, nicht über ein Alter', () => {
   const abend = kurse.find((k) => k.tag === 'Dienstag' && k.ortId === 'rabel');
-  assert.doesNotMatch(abend.titel ?? '', /Senior/);
-  assert.match(abend.titel ?? '', /ab 45/);
-  assert.doesNotMatch(sichtbar(html('/')), /Senioren am Abend|dienstags abends eine in Rabel/);
+  assert.equal(abend.titel, 'Sanftes Yoga zum Feierabend');
+  for (const p of seiten) {
+    const t = sichtbar(html(p));
+    assert.doesNotMatch(t, /ab 45|Senioren am Abend/, p);
+  }
 });
 
 test('kein Gender-Doppelpunkt bei Senioren', () => {
@@ -125,4 +127,11 @@ test('Fotos im Fließtext haben denselben Rahmen wie die Startseite', () => {
   const css = [...html('/ueber-mich/').matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n');
   assert.match(css, /\.prose img\{[^}]*border:[^}]*solid/);
   assert.match(css, /\.prose img\{[^}]*box-shadow/);
+});
+
+test('Flyer nennt kein Alter und heißt nach dem Tempo', async () => {
+  const { readFileSync } = await import('node:fs');
+  const f = readFileSync(new URL('../scripts/flyer.mjs', import.meta.url), 'utf8');
+  assert.doesNotMatch(f, /ab 45|Zwischen 50 und 60/);
+  assert.match(f, /<h1>Yoga <em>in deinem Tempo<\/em><\/h1>/);
 });

@@ -34,7 +34,7 @@ const fragen = fragenSenioren(gruppen, abend);
     <section aria-labelledby="zeit">
       <h2 id="zeit">Wann und wo?</h2>
       <Kurszeiten nur={[gruppen[0].ortId]} kursFilter={istSenioren} />
-      {abend && <p class="abend">{abend.tag}s abends gibt es außerdem eine Gruppe im Yogaraum in Rabel – die meisten dort sind ab 45, mitmachen kannst du auch online. Mehr unter <a href="/yoga-kappeln/">Yoga in Kappeln/Rabel</a>.</p>}
+      {abend && <p class="abend">{abend.tag}s abends gibt es außerdem „{abend.titel}“ im Yogaraum in Rabel, in ruhigem Tempo – mitmachen kannst du auch online. Mehr unter <a href="/yoga-kappeln/">Yoga in Kappeln/Rabel</a>.</p>}
     </section>
 
     <section aria-labelledby="ueben" class="zwei">

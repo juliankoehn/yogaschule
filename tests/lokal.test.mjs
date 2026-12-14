@@ -56,7 +56,7 @@ test('Seniorenseite zeigt dienstags und freitags in Eckernförde und verweist au
   }
   const abend = kurse.find((k) => k.senioren && k.ortId === 'rabel');
   assert.equal(abend.tag, 'Dienstag');
-  assert.match(t, /ab 45/);
+  assert.match(t, /Sanftes Yoga zum Feierabend/);
   assert.match(html(SENIOREN), /href="\/yoga-kappeln\/"/);
   assert.equal(graph(SENIOREN).find((n) => n['@type'] === 'Course').hasCourseInstance.length, 2);
   assert.doesNotMatch(t, /Mittwoch \d/);

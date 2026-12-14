@@ -1,5 +1,5 @@
-// Folded A4 flyer (roll fold to DIN long) for people 45+, built from src/data/schule.ts.
-// Writes flyer/yoga-ab-45.html and flyer/yoga-ab-45.pdf (2 pages, 303 x 216 mm incl. 3 mm bleed).
+// Folded A4 flyer (roll fold to DIN long) for people who want gentle yoga, built from src/data/schule.ts.
+// Writes flyer/sanftes-yoga.html and flyer/sanftes-yoga.pdf (2 pages, 303 x 216 mm incl. 3 mm bleed).
 // Usage: node scripts/flyer.mjs
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -36,10 +36,10 @@ function mosaik(seed, hoehe = 22, breite = 600) {
 
 // --- course data ---
 const alle = kurseNachTag();
-const ab45 = alle.filter((k) => k.senioren);
+const sanft = alle.filter((k) => k.senioren);
 const weitere = alle.filter((k) => !k.senioren && k.ortId !== 'online' && k.ortId !== null);
 const nachOrt = (ks) => [...new Set(ks.map((k) => k.ortId))].map((id) => ({ ort: ortVon(id), kurse: ks.filter((k) => k.ortId === id) }));
-const kursliste = nachOrt(ab45).map(({ ort, kurse }) => `
+const kursliste = nachOrt(sanft).map(({ ort, kurse }) => `
   <div class="ort">
     <h3>${esc(ort.name)}</h3>
     <p class="adr">${esc(ort.strasse)}, ${esc(ort.plz)} ${esc(ort.ort)}</p>
@@ -47,12 +47,12 @@ const kursliste = nachOrt(ab45).map(({ ort, kurse }) => `
       <p class="klein">${esc(k.gruppe ?? '')}${k.online ? ' Auch online über Zoom.' : ''}</p></div>`).join('')}
   </div>`).join('');
 const weitereSatz = nachOrt(weitere).map(({ ort, kurse }) => `${tageAdverb(kurse)} in ${ort.stadt === 'Rabel' ? 'Rabel' : `Eckernförde (${ort.name})`}`).join(', ');
-const mitbringen = [...new Set(ab45.map((k) => k.ortId))].map((id) => ortVon(id))
+const mitbringen = [...new Set(sanft.map((k) => k.ortId))].map((id) => ortVon(id))
   .map((o) => `<li><b>${o.stadt}:</b> ${esc(o.mitbringen)}</li>`).join('');
 const shz = presse[0];
 const qr = await QRCode.toString(`https://${WEB}/`, { type: 'svg', margin: 0, color: { dark: '#2b1a12', light: '#0000' } });
 
-const html = `<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Flyer Yoga ab 45</title><style>
+const html = `<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Flyer Yoga in deinem Tempo</title><style>
 @font-face { font-family: 'Ziffern'; src: url('${datei('src/assets/fonts/ziffern-baloo-2.woff2')}'); font-weight: 400 800; unicode-range: U+0030-0039; }
 @font-face { font-family: 'Atkinson'; src: url('${datei('node_modules/@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2')}'); font-weight: 200 800; }
 @font-face { font-family: 'Baloo'; src: url('${datei('node_modules/@fontsource-variable/baloo-2/files/baloo-2-latin-wght-normal.woff2')}'); font-weight: 400 800; }
@@ -158,7 +158,7 @@ li::before { content: ''; position: absolute; left: 0; top: 1.9mm; width: 2.1mm;
     ${mosaik(11)}
     <div class="cover-text">
       <p class="marke">${esc(schule.kurzname)}</p>
-      <h1>Yoga <em>ab 45</em></h1>
+      <h1>Yoga <em>in deinem Tempo</em></h1>
       <p class="unter">Sanft, achtsam und in kleinen Gruppen – mit ${esc(schule.lehrerin)}, Yogalehrerin seit 1988 und Diplom-Gesundheitspädagogin.</p>
       <p class="orte">Eckernförde · Rabel bei Kappeln · online</p>
     </div>
@@ -167,8 +167,8 @@ li::before { content: ''; position: absolute; left: 0; top: 1.9mm; width: 2.1mm;
 
 <section class="seite innen">
   <div class="p i1">
-    <h2>Beweglich und gelassen älter werden</h2>
-    <p>Zwischen 50 und 60 merken viele Menschen, dass sich der Körper verändert: Die Muskeln werden schwächer, die Gelenke melden sich, das Gleichgewicht ist nicht mehr selbstverständlich.</p>
+    <h2>Beweglich und gelassen bleiben</h2>
+    <p>Irgendwann merkst du, dass sich dein Körper verändert: Der Rücken meldet sich, die Gelenke werden steifer, das Gleichgewicht ist nicht mehr selbstverständlich.</p>
     <p>Im Yoga nehmen wir diese Veränderungen wahr und gehen freundlich mit ihnen um – gemeinsam mit anderen, denen es ähnlich geht.</p>
     <ul>
       <li>Wir üben liegend, sitzend oder stehend, so wie es für dich heute passt.</li>
@@ -201,14 +201,14 @@ li::before { content: ''; position: absolute; left: 0; top: 1.9mm; width: 2.1mm;
 </body></html>`;
 
 mkdirSync(OUT, { recursive: true });
-const htmlPfad = join(OUT, 'yoga-ab-45.html');
+const htmlPfad = join(OUT, 'sanftes-yoga.html');
 writeFileSync(htmlPfad, html);
 const browser = await chromium.launch({ executablePath: process.env.CHROME ?? '/usr/bin/google-chrome' });
 const page = await browser.newPage();
 await page.goto(pathToFileURL(htmlPfad).href, { waitUntil: 'networkidle' });
 await page.evaluate(() => document.fonts.ready);
-await page.pdf({ path: join(OUT, 'yoga-ab-45.pdf'), width: '303mm', height: '216mm', printBackground: true, preferCSSPageSize: true });
+await page.pdf({ path: join(OUT, 'sanftes-yoga.pdf'), width: '303mm', height: '216mm', printBackground: true, preferCSSPageSize: true });
 await browser.close();
 // previews rendered from the PDF itself, so they show what the printer gets
-execFileSync('pdftoppm', ['-png', '-r', '110', join(OUT, 'yoga-ab-45.pdf'), join(OUT, 'vorschau')]);
-console.log(`flyer: ${join(OUT, 'yoga-ab-45.pdf')}`);
+execFileSync('pdftoppm', ['-png', '-r', '110', join(OUT, 'sanftes-yoga.pdf'), join(OUT, 'vorschau')]);
+console.log(`flyer: ${join(OUT, 'sanftes-yoga.pdf')}`);

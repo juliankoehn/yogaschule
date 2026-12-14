@@ -58,7 +58,7 @@ export function fragenSenioren(gruppen: Kurs[], abend?: Kurs): Frage[] {
     {
       frage: 'Wann und wo treffen sich die Seniorengruppen?',
       antwort: `${gross(gruppen.map(zeit).join(' und ').toLowerCase().replace(/ uhr/g, ' Uhr'))} in der ${t.name}, ${t.strasse}, ${t.plz} ${t.ort}. ${t.hinweis}`
-        + (abend ? ` In Rabel gibt es ${abend.tag.toLowerCase()}s abends eine weitere Gruppe; die meisten dort sind ab 45.` : ''),
+        + (abend ? ` In Rabel gibt es ${abend.tag.toLowerCase()}s abends außerdem „${abend.titel}“, eine ruhige Abendgruppe.` : ''),
     },
     mitbringen(gruppen[0].ortId!),
     erkrankungen,

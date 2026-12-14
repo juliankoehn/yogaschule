@@ -31,6 +31,6 @@ Durch ein gezieltes Yogatraining können wir die Veränderungsprozesse wahrnehme
 
 ## Yoga für aktive Senioren
 
-Die Seniorengruppen treffen sich dienstags und freitags vormittags in der Tanzschule Michele Böhmer in Eckernförde; die Dienstagsgruppe ist die ältere. Zeiten und Anfahrt stehen unten. Dienstags abends übt außerdem in [Rabel](/yoga-kappeln/) eine Gruppe, in der die meisten ab 45 sind – auch online.
+Die Seniorengruppen treffen sich dienstags und freitags vormittags in der Tanzschule Michele Böhmer in Eckernförde; die Dienstagsgruppe ist die ältere. Zeiten und Anfahrt stehen unten. Dienstags abends gibt es außerdem in [Rabel](/yoga-kappeln/) „Sanftes Yoga zum Feierabend“, in ruhigem Tempo – auch online.
 
 Alle Kurszeiten findest du unter [Termine und Preise](/termine-und-preise/), alles zur Gruppe unter [Yoga für Senioren in Eckernförde](/yoga-eckernfoerde/senioren/).
