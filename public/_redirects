@@ -1,3 +1,8 @@
+# Other hosts of this site go to the primary domain (Netlify subdomain, alias domains)
+https://yogaschule.netlify.app/*            https://yoga-kappeln-eckernfoerde.de/:splat  301!
+https://yoga-eckernfoerde-kappeln.de/*      https://yoga-kappeln-eckernfoerde.de/:splat  301!
+https://www.yoga-eckernfoerde-kappeln.de/*  https://yoga-kappeln-eckernfoerde.de/:splat  301!
+
 /sitemap.xml                              /sitemap-index.xml              301
 /sitemap_index.xml                        /sitemap-index.xml              301
 /page-sitemap.xml                         /sitemap-index.xml              301

@@ -120,3 +120,16 @@ test('übrige alte WordPress-Adressen leiten per 301 um', () => {
     assert.ok(nach.endsWith('.xml') || existsSync(join(DIST, nach, 'index.html')), `Ziel ${nach} existiert nicht`);
   }
 });
+
+// Every other host Netlify serves the site on goes to the primary domain, path kept
+const FREMDE_HOSTS = ['yogaschule.netlify.app', 'yoga-eckernfoerde-kappeln.de', 'www.yoga-eckernfoerde-kappeln.de'];
+test('Netlify-Subdomain und Alias-Domains leiten per 301 auf die Hauptdomain', () => {
+  const zeilen = readFileSync(join(DIST, '_redirects'), 'utf8').split('\n').map((z) => z.trim().split(/\s+/));
+  const erste = zeilen.findIndex((z) => z[0]?.startsWith('/'));
+  for (const host of FREMDE_HOSTS) {
+    const i = zeilen.findIndex((z) => z[0] === `https://${host}/*`);
+    assert.ok(i >= 0, `${host} fehlt`);
+    assert.deepEqual(zeilen[i].slice(1), [`${SITE}/:splat`, '301!'], host);
+    assert.ok(erste < 0 || i < erste, `${host} muss vor den Pfadregeln stehen`);
+  }
+});
