@@ -84,7 +84,7 @@ li::before { content: ''; position: absolute; left: 0; top: 1.9mm; width: 2.1mm;
 .o1 dt { font: 700 11.5pt/1.2 'Baloo', sans-serif; color: #f7c99e; margin-top: 3.4mm; }
 .o1 dd { font-size: 9.8pt; }
 .person { display: flex; gap: 4mm; align-items: center; margin-top: auto; }
-.person img { width: 27mm; height: 27mm; border-radius: 50%; object-fit: cover; object-position: center 35%; border: 0.8mm solid #f4ab3a; }
+.person img { width: 27mm; height: 27mm; border-radius: 50%; object-fit: cover; object-view-box: inset(0% 26% 36% 26%); border: 0.8mm solid #f4ab3a; }
 .person p { font: 700 11pt/1.2 'Baloo', sans-serif; color: #f7c99e; }
 .o1 .presse { margin-top: 5mm; border-top: 0.3mm solid #3fa58e; padding-top: 3mm; font-size: 9.3pt; }
 .o1 .presse b { color: #f4ab3a; }
