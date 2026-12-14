@@ -5,7 +5,7 @@ description: Monika Dia-Schübel begleitet Menschen seit über 35 Jahren mit Yog
 h1: Über mich
 lead: Ich bin Diplom-Gesundheitspädagogin, Altenpflegerin und Yogalehrerin – und begleite Menschen seit über 35 Jahren achtsam und individuell durch Yoga.
 bild: ../../assets/fotos/monika-portrait.jpg
-bildAlt: Porträt von Monika Dia-Schübel, lächelnd, mit lockigem Haar
+bildAlt: Porträt von Monika Dia-Schübel, lächelnd, mit grauen Locken und grünem Oberteil vor einer warmen, hellbraunen Wand
 ---
 
 Yoga ist für mich kein Trainingsprogramm, sondern ein Weg, den eigenen Körper wieder zu spüren, zur Ruhe zu kommen und sich selbst neu zu begegnen.
