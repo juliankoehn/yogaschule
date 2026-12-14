@@ -34,11 +34,13 @@ Im Jahr 1983 fand ich durch einen schweren Autounfall und ein abgebrochenes Tanz
 
 Seit 1988 unterrichte ich mit zunehmender Erfahrung und Ausbildung – zunächst nebenberuflich drei bis vier Yogagruppen wöchentlich für Frauenzentren, die Rehaklinik in Damp und Volkshochschulen.
 
-## Mein beruflicher Hintergrund
+## Ausbildung und Beruf
 
-- Staatlich anerkannte Altenpflegerin
-- Yogalehrerin seit 1988
-- Diplom-Gesundheitspädagogin
+- **Yoga seit 1983:** gelernt bei Johannes Jäger an der Neusser Yogaschule und von 1984 bis 1987 bei Gerda Rahlff auf Fehmarn, in der Tradition von Selvarajan Yesudian
+- **Yogalehrerin seit 1988:** unter anderem an Volkshochschulen, in Frauenzentren und in der Rehaklinik Damp, seit 2002 in meiner eigenen Yogaschule
+- **Diplom in Gesundheitspädagogik (2000):** Studium u. a. mit Medizin, Krankheitslehre, Psychologie, Yoga und Atemtherapie nach Middendorf; Diplomarbeit über Körperarbeit und Yoga mit Frauen
+- **Staatlich anerkannte Altenpflegerin**
+- **15 Jahre körpertherapeutische Arbeit** mit Menschen mit Handicap in einer Werkstatt für behinderte Menschen
 - Systemische, konstruktivistische Erwachsenenbildnerin
 - Dozentin für soziale Berufe
 

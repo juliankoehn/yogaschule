@@ -18,7 +18,7 @@ export function personLd() {
       { '@type': 'EducationalOccupationalCredential', credentialCategory: 'degree', name: 'Diplom-Gesundheitspädagogin' },
       { '@type': 'EducationalOccupationalCredential', credentialCategory: 'certificate', name: 'Staatlich anerkannte Altenpflegerin' },
     ],
-    knowsAbout: ['Hatha-Yoga', 'Yoga für Senioren', 'Atemtherapie', 'Gesundheitspädagogik', 'Fußreflexzonenmassage'],
+    knowsAbout: ['Hatha-Yoga', 'Yoga nach Selvarajan Yesudian', 'Yoga für Senioren', 'Atemtherapie nach Middendorf', 'Gesundheitspädagogik', 'Fußreflexzonenmassage'],
     worksFor: { '@id': ID.studio }, url: `${SITE}/ueber-mich/`,
   };
 }
