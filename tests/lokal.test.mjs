@@ -14,7 +14,7 @@ test('Seniorenseite für Eckernförde existiert und zielt auf die Suche', () => 
   assert.ok(exists(SENIOREN));
   const s = html(SENIOREN);
   assert.match(s.match(/<title>([^<]*)/)[1], /Senioren.*Eckernförde/);
-  assert.match(s.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1], /Senioren.*Eckernförde/);
+  assert.match(s.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1], /Älterwerden.*Eckernförde/);
   assert.ok(readFileSync(join(DIST, 'sitemap-0.xml'), 'utf8').includes(`yoga-kappeln-eckernfoerde.de${SENIOREN}`));
 });
 

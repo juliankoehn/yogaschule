@@ -76,7 +76,7 @@ export type Kurs = {
 
 // Termine ändern sich selten. Offene Punkte: docs/offene-fragen.md
 export const kurse: Kurs[] = [
-  { tag: 'Dienstag', von: '10:30', bis: '12:00', ortId: 'eckernfoerde-tanzschule', titel: 'Yoga für aktive Senioren',
+  { tag: 'Dienstag', von: '10:30', bis: '12:00', ortId: 'eckernfoerde-tanzschule', titel: 'Yoga im Älterwerden',
     senioren: true, gruppe: 'Die ältere der beiden Vormittagsgruppen.' },
   { tag: 'Dienstag', von: '18:30', bis: '20:00', ortId: 'rabel', online: true, titel: 'Sanftes Yoga zum Feierabend',
     senioren: true, gruppe: 'In ruhigem Tempo, ohne Leistungsdruck – du musst nichts können.' },
@@ -84,7 +84,7 @@ export const kurse: Kurs[] = [
   { tag: 'Mittwoch', von: '16:15', bis: '17:45', ortId: 'eckernfoerde-impulse' },
   { tag: 'Donnerstag', von: '12:00', bis: '13:30', ortId: 'online', titel: 'Yoga auf dem Stuhl für Menschen mit Handicap' },
   { tag: 'Donnerstag', von: '18:30', bis: '20:00', ortId: 'rabel', online: true },
-  { tag: 'Freitag', von: '10:30', bis: '12:00', ortId: 'eckernfoerde-tanzschule', titel: 'Yoga für aktive Senioren',
+  { tag: 'Freitag', von: '10:30', bis: '12:00', ortId: 'eckernfoerde-tanzschule', titel: 'Yoga im Älterwerden',
     senioren: true, gruppe: 'Etwas jünger als die Gruppe am Dienstag.' },
 ];
 

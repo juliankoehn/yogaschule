@@ -8,7 +8,7 @@ bild: ../../assets/fotos/yogaraum-rabel-sofa.jpg
 bildAlt: Gemütliche Ecke im Yogaraum Rabel mit rosa-gelbem Sofa unter einem Wandtuch mit Sonnenmotiv
 ---
 
-Fortlaufende Gruppen und Wochenendseminare gibt es in der [Yogaschule in Rabel bei Kappeln](/yoga-kappeln/) und in [Eckernförde](/yoga-eckernfoerde/). Im Krankheitsfall kannst du auch [online teilnehmen](/webinare-ueber-zoom-online/) – ruf mich einfach an. Ich arbeite auch online nur in kleinen, vertrauten Gruppen und biete Einzelarbeit für den persönlichen Bedarf an.
+Fortlaufende Gruppen und Wochenendseminare gibt es in der [Yogaschule in Rabel bei Kappeln](/yoga-kappeln/) und in [Eckernförde](/yoga-eckernfoerde/). Wenn du nicht persönlich kommen kannst, kannst du auch [online teilnehmen](/webinare-ueber-zoom-online/) – ruf mich einfach an. Ich arbeite auch online nur in kleinen, vertrauten Gruppen und biete Einzelarbeit für den persönlichen Bedarf an.
 
 Dabei verbinden sich Bewegung, Atem und Nervensystem zu einem ganzheitlichen Erfahrungsraum. Viele Menschen erleben dabei, wie Atem und Körper ruhiger werden und sie sich insgesamt wohler fühlen.
 

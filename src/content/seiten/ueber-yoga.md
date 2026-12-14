@@ -8,6 +8,12 @@ bild: ../../assets/fotos/buddha-licht.jpg
 bildAlt: Buddha-Figur, die eine leuchtende Kugel in den Händen hält, vor einem Fenster
 ---
 
+## Mehr als Bewegung
+
+Yoga ist für mich ein ganzheitlicher Bildungs- und Entwicklungsweg, der über ein reines Wellnessangebot hinausgeht. Über Bewegung, Atem und Wahrnehmung kann der Mensch lernen, sich selbst besser zu verstehen, bewusster zu handeln und anderen Menschen achtsamer zu begegnen.
+
+Für diesen Weg sind neben der körperlichen Praxis auch philosophische Gespräche und gemeinsame Reflexion wichtig. In meinem Unterricht verbinde ich die Philosophie des Yoga mit der körperlichen Erfahrung und der bewussten Wahrnehmung unserer Gedanken und Gefühle. So kann das auf der Yogamatte Erfahrene auch in den Alltag und in unser Miteinander einfließen.
+
 ## Wirkung des Yoga
 
 Im Westen hat man entdeckt, dass die Körper- und Atemübungen des Hatha-Yoga ein geniales Gesundheitssystem darstellen, weil sie tief in die Körperlichkeit eingreifen und darüber hinaus unser seelisch-geistiges Wesen berühren und günstig beeinflussen.

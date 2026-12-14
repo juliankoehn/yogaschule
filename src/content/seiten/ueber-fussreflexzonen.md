@@ -3,7 +3,7 @@ path: /ueber-fussreflexzonen/
 title: Fußreflexzonen – Wellnessmassage & Seminare in Rabel bei Kappeln
 description: Fußreflexzonen-Wellnessmassage mit Fußbad in Rabel bei Kappeln und Seminare zum Selbst- und Partnerlernen – entspannend, achtsam und ohne Heilversprechen.
 h1: Über Fußreflexzonen
-lead: Die Füße tragen uns durch das ganze Leben – und spiegeln unseren ganzen Körper. Eine achtsame Fußreflexzonen-Massage kann zu tiefer Entspannung beitragen.
+lead: Die Füße tragen uns durch das ganze Leben. Eine achtsame Fußreflexzonen-Wellnessmassage kann zu tiefer Entspannung beitragen.
 bild: ../../assets/fotos/fussreflexzonen-massage.jpg
 bildAlt: Hände massieren eine Fußsohle, der Fuß liegt auf einem weißen Handtuch
 kontaktband: massage
@@ -31,7 +31,7 @@ Es gibt viele sogenannte Dessertgriffe, die eine Tiefenentspannung hervorrufen. 
 
 ## Fußreflexzonen-Wellnessmassage
 
-**60 Minuten mit Fußbad: 60 €** – in der Yogaschule Rabel. Die Behandlung kann unterstützend zu den Yogaeinheiten oder auch unabhängig davon in Anspruch genommen werden.
+**60 Minuten mit Fußbad: 60 €** – in der Yogaschule Rabel. Du kannst sie ergänzend zu den Yogaeinheiten oder auch unabhängig davon buchen.
 
 ## Seminare
 
@@ -43,4 +43,4 @@ Im Seminar lernst du:
 
 Gerne können sich Paare, Freundinnen und Freunde oder Familienmitglieder gemeinsam anmelden. **Ab 3 Personen vereinbaren wir gerne einen individuellen Termin** – ruf einfach an. Aktuelle Seminartermine und Bedingungen findest du unter [Termine und Preise](/termine-und-preise/).
 
-> **Wichtiger Hinweis:** Die Fußreflexzonen-Wellnessmassage dient ausschließlich der Entspannung und dem allgemeinen Wohlbefinden. Sie ist keine medizinische oder therapeutische Behandlung und ersetzt nicht die Diagnose oder Behandlung durch einen Arzt oder Heilpraktiker. Es werden keine Diagnosen gestellt und keine Heilversprechen gegeben.
+> **Wichtiger Hinweis:** Meine Angebote dienen der Gesundheitsbildung, der Förderung der Körper- und Selbstwahrnehmung sowie der Entspannung und dem allgemeinen Wohlbefinden. Sie ersetzen keine medizinische Diagnostik oder Behandlung. Es werden keine Heilversprechen gegeben. Die Fußreflexzonen-Wellnessmassage ist eine Wellnessanwendung, keine Heilbehandlung.

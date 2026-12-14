@@ -140,3 +140,48 @@ test('Flyer nennt kein Alter und heißt nach dem Tempo', async () => {
   assert.doesNotMatch(f, /ab 45|Zwischen 50 und 60/);
   assert.match(f, /<h1>Yoga <em>in deinem Tempo<\/em><\/h1>/);
 });
+
+// Monika's change request of 2026-12-14
+const alle = allPages();
+test('Gründungsjahr 2001, Rabel seit 2007; nirgends 2002', () => {
+  for (const p of alle) assert.doesNotMatch(sichtbar(html(p)), /\b2002\b/, p);
+  const start = sichtbar(html('/'));
+  assert.match(start, /2001[\s\S]{0,200}Eckernförde/, 'Timeline: erste Schule 2001 in Eckernförde');
+  assert.match(start, /2007[\s\S]{0,200}Rabel/, 'Timeline: Yogaraum Rabel seit 2007');
+});
+
+test('keine Gesundheitsangaben über Dritte', () => {
+  for (const p of alle) assert.doesNotMatch(sichtbar(html(p)), /Erkrankung meines|meines jüngsten Sohnes/, p);
+});
+
+test('Online-Teilnahme heißt „wenn du nicht persönlich kommen kannst“, nicht Krankheitsfall', () => {
+  for (const p of alle) assert.doesNotMatch(html(p), /Krankheitsfall|wenn ich krank bin/, p);
+  assert.match(sichtbar(html('/mein-unterricht/')), /wenn du nicht persönlich kommen kannst/i);
+});
+
+test('Kappeln: „mein Yogaraum in Rabel“ statt „kleiner, bunter Yogaraum“', () => {
+  const t = sichtbar(html('/yoga-kappeln/'));
+  assert.match(t, /Drei Kilometer von Kappeln entfernt liegt mein Yogaraum in Rabel/);
+  assert.doesNotMatch(t, /bunter Yogaraum/);
+});
+
+test('„Yoga im Älterwerden“ statt „Yoga für aktive Senioren“', () => {
+  for (const p of alle) assert.doesNotMatch(html(p), /aktive Senioren/, p);
+  assert.match(sichtbar(html('/termine-und-preise/')), /Yoga im Älterwerden/);
+});
+
+test('Fußreflexzonen: einheitliche Begriffe, kein Spiegel-Versprechen, allgemeiner Hinweis', () => {
+  for (const p of alle) {
+    assert.doesNotMatch(html(p), /Fußreflexzonen-Massage|Fußreflexzonen-Behandlung/, p);
+    assert.doesNotMatch(sichtbar(html(p)), /Spiegel des Körpers|spiegeln unseren ganzen Körper/, p);
+  }
+  for (const p of ['/termine-und-preise/', '/ueber-fussreflexzonen/']) {
+    const t = sichtbar(html(p));
+    assert.match(t, /Meine Angebote dienen der Gesundheitsbildung/, p);
+    assert.match(t, /Es werden keine Heilversprechen gegeben\./, p);
+  }
+});
+
+test('Über Yoga: Philosophie und gemeinsame Reflexion', () => {
+  assert.match(sichtbar(html('/ueber-yoga/')), /philosophische Gespräche und gemeinsame Reflexion/);
+});

@@ -37,7 +37,7 @@ Seit 1988 unterrichte ich mit zunehmender Erfahrung und Ausbildung – zunächst
 ## Ausbildung und Beruf
 
 - **Yogaausbildung bei Gerda Rahlff (1984–1987):** auf Fehmarn, in direkter Tradition von Selvarajan Yesudian; erste Schritte 1983 bei Johannes Jäger an der Neusser Yogaschule
-- **Yogalehrerin seit 1988:** unter anderem an Volkshochschulen, in Frauenzentren und in der Rehaklinik Damp, seit 2002 in meiner eigenen Yogaschule
+- **Yogalehrerin seit 1988:** unter anderem an Volkshochschulen, in Frauenzentren und in der Rehaklinik Damp, seit 2001 in meiner eigenen Yogaschule
 - **Diplom-Gesundheitspädagogin (2000):** Studium der Erziehungswissenschaften mit Zusatzstudium Gesundheitspädagogik (vier Semester), u. a. mit Medizin, Krankheitslehre, Psychologie, Yoga und Atemtherapie nach Middendorf; Diplomarbeit über Körperarbeit und Yoga mit Frauen
 - **Staatlich anerkannte Altenpflegerin**
 - **15 Jahre körpertherapeutische Arbeit** mit Menschen mit Handicap in einer Werkstatt für behinderte Menschen
@@ -69,4 +69,4 @@ Meine Studienschwerpunkte waren:
 > **Alles hängt mit allem zusammen und ergibt ein ganzes Bild!**
 > Und genau dieses versuche ich lebendig und lebenspraktisch mit den Yoga- und Atemübungen zu einer immer bewusster werdenden Wahrnehmung zu verbinden.
 
-Durch die schwere Erkrankung meines jüngsten Sohnes wurde Yoga immer mehr zu unserer Existenz, und ich gründete 2002 meine erste Yogaschule in Eckernförde. 2007 kaufte ich ein Haus in Rabel und unterhalte dort eine kleine Yogaschule. Die Yogaschule in Eckernförde siedelte als Inklusionsprojekt in die Werkstatt für behinderte Menschen um, in der ich 15 Jahre lang erfolgreich körpertherapeutisch mit Menschen mit Handicap gearbeitet habe.
+Aus persönlichen Gründen wurde Yoga immer mehr zu unserer Existenz, und ich gründete 2001 meine erste Yogaschule in Eckernförde. 2007 kaufte ich ein Haus in Rabel und unterhalte dort eine kleine Yogaschule. Die Yogaschule in Eckernförde siedelte als Inklusionsprojekt in die Werkstatt für behinderte Menschen um, in der ich 15 Jahre lang erfolgreich körpertherapeutisch mit Menschen mit Handicap gearbeitet habe.

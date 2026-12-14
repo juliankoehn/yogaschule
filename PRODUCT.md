@@ -38,6 +38,11 @@ Booking happens by phone after a short conversation about health; no online book
 - Name: Yogaschule „Kraft aus der Stille“; teacher: Monika Dia-Schübel.
 - Voice: warm, personal, first person, addressing the visitor with „du“ (legal pages use „Sie“).
 - The site is colourful, like her yoga room — this was explicitly requested.
+- Yoga is presented as a holistic path of learning and personal development, not a wellness product. Visibility and reachability, never commercialisation.
+- Values that must stay visible: self-determination, peacefulness, social participation, individual development instead of performance pressure.
+- Internal guideline (never on the site): professionalise the organisation without giving up the pedagogical and social identity.
+- Groups are named by their pace or by „Yoga im Älterwerden“, never by an age.
+- Contract terms (notice periods) are agreed on paper, not on the website.
 
 ## Evidence on Hand
 

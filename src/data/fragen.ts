@@ -22,8 +22,8 @@ const vorkenntnisse: Frage = {
   antwort: 'Nein. Ich arbeite in kleinen Gruppen und gehe auf jeden Menschen einzeln ein. Es gibt keinen Leistungsdruck – jeder wird dort abgeholt, wo er gerade steht.',
 };
 const krank: Frage = {
-  frage: 'Was ist, wenn ich krank bin oder eine Stunde verpasse?',
-  antwort: 'Ruf mich einfach an. Im Krankheitsfall kannst du auch von zu Hause aus in einer der Online-Gruppen über Zoom mitmachen.',
+  frage: 'Was ist, wenn ich einmal nicht kommen kann?',
+  antwort: 'Ruf mich einfach an. Wenn du nicht persönlich kommen kannst, machst du von zu Hause aus in einer der Online-Gruppen über Zoom mit.',
 };
 const erkrankungen: Frage = {
   frage: 'Kann ich mitmachen, wenn ich Beschwerden oder Erkrankungen habe?',
